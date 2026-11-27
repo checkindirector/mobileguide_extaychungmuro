@@ -4,7 +4,7 @@ export const guide = {
     steps: [
       ['15:00에 예약 메시지로 개인 출입번호를 확인하세요. 찰찰보리식빵 건물 옆 골목 안쪽의 은색 대문으로 들어오세요.','Check your booking messages at 15:00 for your access code. Enter through the silver gate in the alley beside the barley bread shop.','15:00に予約メッセージで入館コードをご確認ください。麦食パン店横の路地の奥にある銀色の門から入ります。','15:00 请在预订消息中查收个人门禁码。从大麦吐司店旁小巷内的银色大门进入。','15:00 請在訂房訊息中查收個人門禁碼。從大麥吐司店旁巷內的銀色大門進入。'],
       ['입구 키오스크에서 체크인을 선택하고 예약자 이름을 예약 내역과 똑같이 입력하세요.','Select check-in at the entrance kiosk and enter the guest name exactly as it appears on the booking.','入口の端末でチェックインを選び、予約と同じ氏名を入力してください。','在入口自助机选择入住，输入与预订记录完全一致的姓名。','在入口自助機選擇入住，輸入與訂房紀錄完全相同的姓名。'],
-      ['객실 카드를 받아 안내된 객실로 이동하세요. 카드키는 재발급되지 않으니 잘 보관해 주세요.','Collect your keycard and go to the assigned room. Keep the card safe as replacements are unavailable.','客室カードを受け取り、指定された客室へ。カードは再発行できませんので大切に保管してください。','领取房卡后前往指定客房。房卡无法补发，请妥善保管。','領取房卡後前往指定客房。房卡無法補發，請妥善保管。'],
+      ['객실 카드를 받아 안내된 객실로 이동하세요.','Collect your keycard and go to the assigned room.','客室カードを受け取り、案内された客室へお進みください。','领取房卡后前往指定客房。','領取房卡後前往指定客房。'],
     ],
   },
   checkout: {
@@ -19,12 +19,13 @@ export const guide = {
     title: ['짐 보관','Luggage storage','荷物預かり','行李寄存','行李寄存'],
     text: ['체크인 전에는 키오스크 옆 러기지룸을 이용하세요. 체크아웃 후에는 당일에 한해 짐을 보관할 수 있습니다. 얼리 체크인과 레이트 체크아웃은 불가합니다.','Before check-in, use the luggage room next to the kiosk. After check-out, same-day storage is available. Early check-in and late check-out are unavailable.','チェックイン前は端末横の荷物室をご利用ください。チェックアウト後は当日のみ預けられます。アーリーチェックインとレイトチェックアウトはできません。','入住前可使用自助机旁的行李室。退房后仅限当天寄存。无法提前入住或延迟退房。','入住前可使用自助機旁的行李室。退房後限當天寄存。無法提前入住或延遲退房。'],
   },
+  keycard: {
+    title: ['카드키 분실','Lost keycard','カードキーの紛失','房卡遗失','房卡遺失'],
+    text: ['카드키를 분실하면 예약하신 플랫폼의 메시지로 연락해 주세요. 재발급 비용은 장당 20,000원입니다.','If you lose a keycard, message us on the platform you booked through. The replacement fee is KRW 20,000 per card.','カードキーを紛失した場合は予約サイトのメッセージからご連絡ください。再発行手数料は1枚につき20,000ウォンです。','如遗失房卡，请通过原预订平台联系。补发费用为每张20,000韩元。','如遺失房卡，請透過原訂房平台聯絡。補發費用為每張20,000韓元。'],
+  },
   entrance: {
     title: ['건물에서 입구 찾기','Finding the entrance','入口の見つけ方','寻找入口','尋找入口'],
-    steps: [
-      ['퇴계로 238의 찰찰보리식빵 간판을 찾으세요. 택시 기사님에게는 “서울 중구 퇴계로 238”을 보여주세요.','Look for the barley bread shop sign at 238 Toegye-ro. Show your taxi driver “서울 중구 퇴계로 238”.','退渓路238の麦食パン店の看板が目印です。タクシーでは「서울 중구 퇴계로 238」をお見せください。','请找退溪路238号的大麦吐司店招牌。搭乘出租车时可向司机出示“서울 중구 퇴계로 238”。','請找退溪路238號的大麥吐司店招牌。搭計程車時可向司機出示「서울 중구 퇴계로 238」。'],
-      ['건물 옆 골목으로 들어가 은색 대문을 찾으세요. 체크인 후 안내받은 객실까지 계단으로 이동해 주세요.','Turn into the alley beside the building and find the silver gate. After check-in, take the stairs to the room shown at the kiosk.','建物横の路地を入り、銀色の門をお探しください。チェックイン後は、案内された客室まで階段でお進みください。','拐进建筑旁的小巷，找到银色大门。入住后请走楼梯前往自助机指示的客房。','轉進建築旁的巷子，找到銀色大門。入住後請走樓梯前往自助機指示的客房。'],
-    ],
+    text: ['퇴계로 238 찰찰보리식빵 건물 옆 골목으로 들어오세요. EXTAY MANSION 간판 아래 은색 대문을 지나 빨간 체크인 키오스크로 오시면 됩니다.','At 238 Toegye-ro, enter the alley beside the barley bread shop. Go through the silver gate below the EXTAY MANSION sign and find the red check-in kiosk.','退渓路238の麦食パン店横の路地に入ります。EXTAY MANSIONの看板の下にある銀色の門を通り、赤いチェックイン端末へお進みください。','在退溪路238号，从大麦吐司店旁的小巷进入。穿过 EXTAY MANSION 招牌下方的银色大门，即可找到红色入住自助机。','在退溪路238號，從大麥吐司店旁的巷子進入。穿過 EXTAY MANSION 招牌下方的銀色大門，即可找到紅色入住自助機。'],
   },
   parking: {
     title: ['주차와 계단 안내','Parking and stairs','駐車場と階段','停车与楼梯','停車與樓梯'],
@@ -78,6 +79,28 @@ export const guide = {
 export const travelLabels = {
   allStop: ['일반열차 시간표','All-stop train timetable','一般列車の時刻表','普通列车时刻表','普通列車時刻表'],
   express: ['직통열차 시간표','Express train timetable','直通列車の時刻表','直达列车时刻表','直達列車時刻表'],
-  exitPhoto: ['건물 외관','Building exterior','建物外観','建筑外观','建築外觀'],
   kioskPhoto: ['체크인 키오스크','Check-in kiosk','チェックイン端末','入住自助机','入住自助機'],
+};
+
+export const entranceSteps = {
+  landmark: {
+    photo: 'arrival-2',
+    title: ['찰찰보리식빵 간판','Barley bread shop sign','麦食パン店の看板','大麦吐司店招牌','大麥吐司店招牌'],
+    text: ['퇴계로 238에서 찰찰보리식빵 간판을 찾으세요.','Look for the barley bread shop at 238 Toegye-ro.','退渓路238の麦食パン店の看板を探します。','在退溪路238号找到大麦吐司店的招牌。','在退溪路238號找到大麥吐司店的招牌。'],
+  },
+  alley: {
+    photo: 'arrival-4',
+    title: ['빵집 옆 골목','Alley beside the bakery','パン店横の路地','面包店旁的小巷','麵包店旁的巷子'],
+    text: ['빵집 옆 골목으로 들어가 EXTAY MANSION 돌출 간판을 찾으세요.','Turn into the alley beside the bakery and look for the projecting EXTAY MANSION sign.','パン店横の路地に入り、EXTAY MANSIONの突き出し看板を探します。','进入面包店旁的小巷，找到伸出墙面的 EXTAY MANSION 招牌。','進入麵包店旁的巷子，找到突出牆面的 EXTAY MANSION 招牌。'],
+  },
+  gate: {
+    photo: 'arrival-gate',
+    title: ['간판 아래 은색 대문','Silver gate below the sign','看板下の銀色の門','招牌下方的银色大门','招牌下方的銀色大門'],
+    text: ['사진 왼쪽 아래, 돌로 된 아치 안의 은색 대문으로 들어오세요.','Enter through the silver gate under the stone arch at the lower left of the photo.','写真の左下、石のアーチの内側にある銀色の門から入ります。','从照片左下方石拱门内的银色大门进入。','從照片左下方石拱門內的銀色大門進入。'],
+  },
+  kiosk: {
+    photo: 'arrival-5',
+    title: travelLabels.kioskPhoto,
+    text: ['계단을 따라 올라가 빨간색 CHECK IN 키오스크를 이용하세요.','Go up the stairs to the red CHECK IN kiosk.','階段を上り、赤いCHECK IN端末をご利用ください。','上楼后使用红色 CHECK IN 自助机办理入住。','上樓後使用紅色 CHECK IN 自助機辦理入住。'],
+  },
 };

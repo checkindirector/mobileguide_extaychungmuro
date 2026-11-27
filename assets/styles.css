@@ -45,6 +45,19 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .hero-panel::before { display: none; }
 .landing-hero .hero-title { font-size: clamp(31px, 10.5vw, 49px) !important; }
 .landing-hero .eyebrow { font-size: clamp(10px, 3.2vw, 13px); }
+.hero-guest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+.hero-booking {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--signature);
+  color: var(--background);
+  font: 700 14px/1.3 var(--font-ko);
+}
+.hero-guest-actions .scroll-cue { margin: 0; min-height: 44px; min-width: 44px; align-content: center; }
 .hero-photo-primary { background-position: 41% center; }
 .hero-photo-secondary { background-position: 49% center; }
 .hero-photo-tertiary { background-position: 59% center; }
@@ -92,6 +105,7 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 }
 .chat-form input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .chat-result-link { border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; min-height: 44px; padding: 6px 12px; display: block; background: #fff; font-size: 14px; }
+.chat-arrival-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 8px; margin-top: 8px; }
 .concierge-launcher > .mi { color: var(--signature); font-size: 29px; }
 .concierge-launcher-caption { font-size: 11px; }
 body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--safe)); }
@@ -102,6 +116,9 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
 .home-support-details, .home-support-booking { background: var(--background); border-color: var(--line); }
 .home-support-card .platform-contact-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .platform-contact-logos .ota-link { color: var(--ink); background: #fff; font: 800 14px/1 var(--font-ko); }
+.platform-contact-logos .ota-link:has(small) { gap: 4px; }
+.platform-contact-logos .ota-link small { font-size: 12px; font-weight: 600; line-height: 1.35; text-align: center; }
+.booking-room-note { margin: 0 0 8px; color: var(--secondary); text-align: center; font: 500 13px/1.5 var(--font-ko); }
 .hotel-footer { margin-top: 18px; }
 .nearby-card-media.place-mark { display: grid; place-items: center; background: #e4e1dc; color: var(--signature); }
 .nearby-card .place-mark .mi { position: static; font-size: 32px; color: inherit; }
@@ -132,11 +149,43 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
 .transport-stack .device { margin: 0; }
 .transport-actions .hotel-btn { min-height: 44px; }
 .transport-actions .hotel-btn > .mi { font-size: 17px; }
+.arrival-taxi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.arrival-taxi p { margin: 0; font: 650 14px/1.5 var(--font-ko); }
+.arrival-taxi .hotel-btn { min-height: 44px; line-height: 1.35; }
+.arrival-stairs { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; color: var(--secondary); font: 600 14px/1.5 var(--font-ko); }
+.arrival-stairs .mi { font-size: 20px; color: var(--accent); }
+#entrance, #luggage, #keycard { scroll-margin-top: calc(88px + var(--safe-top)); }
+.arrival-steps { display: grid; gap: 16px; padding: 16px; margin: 0; list-style: none; }
+.arrival-steps li + li { padding-top: 16px; border-top: 1px solid var(--line); }
+.arrival-step-copy { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 10px; }
+.arrival-step-number { display: grid; place-items: center; min-height: 28px; border-radius: 50%; background: var(--soft); color: var(--signature); font-weight: 800; }
+.arrival-step-copy h4 { margin: 2px 0 4px; color: var(--ink); font: 750 16px/1.4 var(--font-ko); }
+.arrival-step-copy p { margin: 0; color: var(--secondary); font: 500 15px/1.6 var(--font-ko); }
+.arrival-steps .image-zoom { display: block; width: 100%; padding: 0; margin-top: 10px; border: 0; overflow: hidden; background: var(--background); }
+.arrival-steps .image-zoom img { display: block; width: 100%; max-height: 320px; object-fit: contain; }
 .wifi-network-graphic { grid-template-columns: 1fr; }
 .wifi-network-card, .wifi-network-card.featured { min-height: 0; grid-template-columns: 28px minmax(0,1fr) auto; grid-template-areas: "icon copy button"; align-items: center; background: var(--signature); }
 .wifi-network-card .mini-btn { min-height: 44px; }
 .wifi-network-card.featured .wifi-password-hint { white-space: normal; font-weight: 600 !important; }
 
+.is-gallery .concierge-widget { display: none; }
+.gallery-utilities { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; margin: 0 0 12px; }
+.gallery-intro, .gallery-chat { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.gallery-intro summary, .gallery-chat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--signature);
+  font: 650 13px/1.35 var(--font-ko);
+}
+.gallery-intro summary { list-style: none; justify-content: space-between; }
+.gallery-intro summary::-webkit-details-marker { display: none; }
+.gallery-intro[open] summary .mi { transform: rotate(180deg); }
+.gallery-utilities .mi { font-size: 18px; }
+.gallery-intro p { padding: 0 10px 10px; margin: 0; color: var(--secondary); font: 500 14px/1.6 var(--font-ko); }
+#galleryCategoryTabs .gallery-category { min-height: 44px; }
 .gallery-category-tabs { scrollbar-width: thin; background: var(--background); border-color: var(--line); }
 .gallery-category { min-height: 44px; }
 .screen:not([data-screen="home"]) .gallery-category.active { background: var(--signature); box-shadow: inset 0 -3px 0 var(--accent); }
@@ -168,7 +217,7 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
     display: block !important;
     min-height: 0;
   }
-  body.is-guidebook .screen[data-screen="guidebook"], .concierge-widget, .top, .bottom, .guide-card .figure, .guide-device .figure {
+  body.is-guidebook .screen[data-screen="guidebook"], .concierge-widget, .top, .bottom, .guide-card .figure, .guide-device .figure, .arrival-steps .image-zoom {
     display: none !important;
   }
   .guide-card, .guide-device, .transport-card { break-inside: avoid; }

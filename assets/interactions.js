@@ -1,9 +1,11 @@
 const topics = {
+  keycard: /(?:카드\s*키|객실\s*카드).*(?:분실|잃어|재발급)|(?:분실|재발급).*카드|(?:lost|lose|missing|replac).*(?:key[ -]?card|room key)|(?:key[ -]?card|room key).*(?:lost|missing|replac)|(?:カードキー|ルームキー).*(?:紛失|なく|再発行)|(?:遗失|遺失|丢|弄丟).*房卡|房卡.*(?:遗失|遺失|丢|弄丟|补发|補發)/i,
+  luggage: /짐|러기지|\b(?:bags?|luggage|baggage|suitcases?)\b|荷物|行李|寄存/i,
+  entrance: /입구|대문|골목|entrance|front [ -]?(?:door|gate)|where.*kiosk|入口|入り口|玄関|路地|大门|大門|门口|門口/i,
   checkin: /체크인|check[ -]?in|入住|チェックイン|door code|출입|門禁|门禁/i,
   checkout: /체크아웃|check[ -]?out|退房|チェックアウト/i,
   wifi: /wi[ -]?fi|와이파이|internet|ネット|网络|網路|網絡/i,
   transport: /주소|위치|공항|충무로|을지로|가는 길|address|transport|station|subway|airport|アクセス|空港|住所|地址|机场|機場|地铁|捷運/i,
-  luggage: /짐|러기지|luggage|baggage|荷物|行李/i,
   laundry: /세탁|laundry|washer|洗濯|洗衣/i,
   trash: /쓰레기|재활용|trash|garbage|recycl|waste|ごみ|垃圾|回收/i,
   appliances: /난방|냉방|에어컨|기기|주방|appliance|heater|air.?con|kitchen|空調|空调|冷暖房|キッチン|厨房|廚房/i,
@@ -11,8 +13,8 @@ const topics = {
   booking: /예약|문의|연락|contact|reserv|book|予約|預訂|预订|訂房/i,
 };
 
-export function installInteractions({$, all, t, img, ui, guide, network, address, station,
-  sections, sectionName, icon, getScreen, setActiveScreen, navigate, selectLanguage,
+export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, network, address, station,
+  sectionName, getScreen, hasRoute, restoreRoute, navigate, selectLanguage,
   setHero, getHero, selectGallery, filterPlaces, searchPlaces}) {
   const modals = {
     menu: ['#menuPanel','#menuBackdrop','#closeMenu','#menuTop'],
@@ -111,22 +113,25 @@ export function installInteractions({$, all, t, img, ui, guide, network, address
       showToast(t(ui.copyFailed));
     }
   }
-  function chatMessage(message, role, target) {
+  function chatMessage(message, role, target, photo) {
     const log = $('#chatLog');
     const row = document.createElement('div');
     row.className = `msg ${role}`;
     row.textContent = message;
+    if (photo) {
+      const preview = document.createElement('img');
+      preview.className = 'chat-arrival-photo';
+      preview.src = img(photo.photo,true);
+      preview.alt = t(photo.title);
+      row.append(preview);
+    }
     if (target) {
+      const labels = {booking:ui.book, entrance:guide.entrance.title, luggage:guide.luggage.title, keycard:guide.keycard.title};
       const action = document.createElement('button');
       action.className = 'chat-result-link';
       action.type = 'button';
-      if (target === 'booking') {
-        action.dataset.booking = '';
-        action.textContent = t(ui.book);
-      } else {
-        action.dataset.go = target;
-        action.textContent = sectionName(target);
-      }
+      action.dataset.go = target;
+      action.textContent = Object.hasOwn(labels,target) ? t(labels[target]) : sectionName(target);
       row.append(action);
     }
     log.append(row);
@@ -143,16 +148,18 @@ export function installInteractions({$, all, t, img, ui, guide, network, address
       checkin: [() => describe(guide.checkin),'checkin'],
       checkout: [() => describe(guide.checkout),'checkin'],
       wifi: [() => `${network}. ${t(ui.wifiPasswordHelp)}`,'wifi'],
-      transport: [() => `${t(address)}. ${t(station)}. ${t(guide.entrance.steps[1])}`,'transport'],
-      luggage: [() => describe(guide.luggage),'checkin'],
+      transport: [() => `${t(address)}. ${t(station)}. ${t(guide.entrance.text)}`,'transport'],
+      entrance: [() => t(guide.entrance.text),'entrance',entrancePhoto],
+      luggage: [() => t(guide.luggage.text),'luggage'],
+      keycard: [() => t(guide.keycard.text),'keycard'],
       laundry: [() => describe(guide.laundry),'laundry'],
       trash: [() => describe(guide.trash),'trash'],
       appliances: [() => describe(guide.climate),'appliances'],
       rules: [() => describe(guide.rules),'rules'],
       booking: [() => t(ui.contact),'booking'],
     };
-    const [getText, target] = options[key] || [() => t(ui.unknown),'guidebook'];
-    chatMessage(getText(),'bot',target);
+    const [getText, target, photo] = options[key] || [() => t(ui.unknown),'guidebook'];
+    chatMessage(getText(),'bot',target,photo);
   }
   function ask(value, topic) {
     const question = value.trim();
@@ -181,21 +188,26 @@ export function installInteractions({$, all, t, img, ui, guide, network, address
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!event.target.closest('#homeLanguage')) toggleLanguage(false);
+    if (event.target.closest('a[data-booking]') && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      closeModal(false);
+      navigate('booking');
+      scheduleSlides();
+      return;
+    }
     if (!button) {
       if (activeModal && event.target.matches(modals[activeModal][1])) closeModal();
       return;
     }
     const {id, dataset} = button;
-    if (dataset.go && Object.hasOwn(sections,dataset.go)) {
+    if (dataset.go && hasRoute(dataset.go)) {
       closeModal(false);
       navigate(dataset.go);
       scheduleSlides();
       if (dataset.go === 'home') $('.brand-home').focus({preventScroll:true});
-    } else if (Object.hasOwn(dataset,'booking')) {
-      closeModal(false);
-      navigate('home');
-      $('#booking').scrollIntoView({behavior:reduceMotion.matches ? 'instant' : 'smooth',block:'center'});
-      $('#booking a').focus({preventScroll:true});
+    } else if (Object.hasOwn(dataset,'openChat')) {
+      ensureGreeting();
+      openModal('chat',button);
     } else if (dataset.language) {
       selectLanguage(dataset.language);
       toggleLanguage(false,true);
@@ -322,7 +334,7 @@ export function installInteractions({$, all, t, img, ui, guide, network, address
 
   window.addEventListener('popstate', () => {
     closeModal(false);
-    setActiveScreen(getScreen());
+    restoreRoute();
     scheduleSlides();
   });
   document.addEventListener('visibilitychange', scheduleSlides);

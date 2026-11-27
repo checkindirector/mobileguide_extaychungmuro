@@ -1,5 +1,5 @@
 import {address, booking, brand, categories, codes, galleryIntro, languages, maps, network, photoGroups, rail, sections, station, ui} from './data.js';
-import {guide, travelLabels} from './guide.js';
+import {entranceSteps, guide, travelLabels} from './guide.js';
 import {placeCategories, restaurants, tours} from './local.js';
 import {installInteractions} from './interactions.js';
 
@@ -15,6 +15,7 @@ let screen = 'home';
 let gallery = 'all';
 let heroSlide = 0;
 const placeState = {restaurants:{category:'all', query:''}, tours:{category:'all', query:''}};
+const routeAnchors = {booking:'home', entrance:'transport', luggage:'checkin', keycard:'checkin'};
 
 const icon = name => `<span class="mi" aria-hidden="true">${name}</span>`;
 const t = value => Array.isArray(value) ? value[languages.indexOf(language)] : value;
@@ -26,17 +27,32 @@ const link = (label, href, symbol = 'open_in_new', className = '') =>
 const nav = (id, label = sectionName(id), role = 'stay-info-link', symbol = sections[id][0]) =>
   `<button class="${role}" type="button" data-go="${id}">${icon(symbol)}<span>${escape(label)}</span></button>`;
 const mapLinks = className => link(t(ui.naver), maps.naver, 'location_on', className) + link('Google Maps', maps.google, 'map', className);
-const bookingLinks = () => booking.map(([label, href, logo]) => `<a class="ota-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${logo ? `<img src="/assets/images/platforms/${logo}" alt="${label}">` : label}</a>`).join('');
+const bookingLinks = () => booking.map(([label, href, logo]) => {
+  const room = label === 'Airbnb' ? t(ui.airbnbRoom) : '';
+  return `<a class="ota-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${escape(room ? `${label} · ${room}` : label)}">${logo ? `<img src="/assets/images/platforms/${logo}" alt="${label}">` : `<span>${label}</span>`}${room ? `<small>${escape(room)}</small>` : ''}</a>`;
+}).join('');
 const photoButton = (name, label) => `<button type="button" class="image-zoom" data-photo="${name}" data-caption="${escape(label)}" aria-label="${escape(t(ui.photo))}"><img src="${img(name,true)}" alt="${escape(label)}" loading="lazy"></button>`;
 const figure = (name, label) => `<figure class="figure">${photoButton(name,label)}<figcaption>${escape(label)}</figcaption></figure>`;
 const stepList = entry => entry.steps ? `<ol class="steps">${entry.steps.map(step => `<li>${escape(t(step))}</li>`).join('')}</ol>` : `<p>${escape(t(entry.text))}</p>`;
-const card = (entry, symbol, extra = '') => `<article class="checkin-card guide-card">
-  <div class="checkin-card-header"><span class="checkin-card-icon">${icon(symbol)}</span><div class="airport-copy"><h3>${escape(t(entry.title))}</h3></div></div>
+const card = (entry, symbol, extra = '', anchor = '') => `<article class="checkin-card guide-card"${anchor ? ` id="${anchor}"` : ''}>
+  <div class="checkin-card-header"><span class="checkin-card-icon">${icon(symbol)}</span><div class="airport-copy"><h3${anchor ? ' tabindex="-1"' : ''}>${escape(t(entry.title))}</h3></div></div>
   <div class="checkin-card-body guide-card-body">${stepList(entry)}${extra}</div>
 </article>`;
 const detail = (entry, symbol, extra = '') => `<details class="device guide-device"><summary>
   <span class="circle">${icon(symbol)}</span><h3>${escape(t(entry.title))}</h3>${icon('expand_more')}</summary>
   <div class="device-body">${stepList(entry)}${extra}</div></details>`;
+
+function entranceGuide() {
+  const steps = Object.values(entranceSteps).map((step, index) => `<li>
+    <div class="arrival-step-copy"><span class="arrival-step-number" aria-hidden="true">${index + 1}</span><div>
+      <h4>${escape(t(step.title))}</h4><p>${escape(t(step.text))}</p>
+    </div></div>${photoButton(step.photo,t(step.title))}
+  </li>`).join('');
+  return `<article class="checkin-card guide-card" id="entrance">
+    <div class="checkin-card-header"><span class="checkin-card-icon">${icon('directions_walk')}</span><div class="airport-copy"><h3 tabindex="-1">${t(guide.entrance.title)}</h3></div></div>
+    <ol class="arrival-steps">${steps}</ol>
+  </article>`;
+}
 
 function previewPlaces(places, id) {
   const symbols = {food:'restaurant', cafe:'local_cafe', sights:'location_on', markets:'storefront', culture:'museum'};
@@ -77,17 +93,18 @@ function renderHome() {
     <section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">${t(ui.often)}</h2>
       <div class="stay-info-links">${['appliances','laundry','trash','rules','guidebook'].map(id => nav(id)).join('')}
         <article class="home-support-card" id="booking"><div class="home-support-intro"><span class="home-support-icon">${icon('support_agent')}</span><div><small>NEED HELP?</small><h3>${t(ui.help)}</h3></div></div>
-          <div class="home-support-details"><p class="home-help-copy">${t(ui.contact)}</p><div class="home-support-booking"><p class="ota-booking-hint">${t(ui.book)}</p><nav class="ota-link-list platform-contact-logos" aria-label="${t(ui.book)}">${bookingLinks()}</nav></div></div>
+          <div class="home-support-details"><p class="home-help-copy">${t(ui.contact)}</p><div class="home-support-booking"><h3 class="ota-booking-hint" tabindex="-1">${t(ui.book)}</h3><p class="booking-room-note">${t(ui.capsuleNote)}</p><nav class="ota-link-list platform-contact-logos" aria-label="${t(ui.book)}">${bookingLinks()}</nav></div></div>
         </article>
       </div><footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span></footer>
     </section>`;
 }
 
 function renderNavigation() {
-  $('#menuNav').innerHTML = Object.entries(sections).map(([id,[symbol,,title,description]]) =>
+  const links = Object.entries(sections).map(([id,[symbol,,title,description]]) =>
     `<button class="menu-link" type="button" data-go="${id}"><span class="menu-icon">${icon(symbol)}</span>
-    <span class="menu-copy"><strong>${t(title)}</strong><small>${t(description)}</small></span><span class="menu-chevron">${icon('chevron_right')}</span></button>`).join('')
-    + `<button class="menu-link" type="button" data-booking><span class="menu-icon">${icon('event_available')}</span><span class="menu-copy"><strong>${t(ui.book)}</strong><small>Airbnb · Booking.com · Agoda · Trip.com</small></span><span class="menu-chevron">${icon('chevron_right')}</span></button>`;
+    <span class="menu-copy"><strong>${t(title)}</strong><small>${t(description)}</small></span><span class="menu-chevron">${icon('chevron_right')}</span></button>`);
+  links.splice(1,0,`<a class="menu-link" href="#booking" data-booking><span class="menu-icon">${icon('event_available')}</span><span class="menu-copy"><strong>${t(ui.book)}</strong><small>Airbnb · Booking.com · Agoda · Trip.com</small></span><span class="menu-chevron">${icon('chevron_right')}</span></a>`);
+  $('#menuNav').innerHTML = links.join('');
 }
 
 function renderGallery() {
@@ -122,12 +139,16 @@ function placeScreen(id) {
 
 function renderDetails() {
   const times = (label, href) => link(t(label), href, 'schedule','hotel-btn');
-  const airportMaps = `<div class="transport-actions">${mapLinks('hotel-btn')}</div>`;
+  const arrivalActions = `<div class="transport-actions">${mapLinks('hotel-btn')}</div>
+    <div class="arrival-taxi"><p lang="ko">${address[0]}</p><button class="hotel-btn" type="button" data-copy="${escape(address[0])}">${t(ui.copyTaxi)}</button></div>
+    <p class="arrival-stairs">${icon('directions_walk')}<span>${t(ui.arrivalStairs)}</span></p>`;
   const contents = {
-    gallery: `<section class="stay-story"><div class="stay-story-head"><p class="stay-story-kicker">STAY STORY</p></div><h3 class="stay-story-title" lang="en">EXTAY MANSION<br>CHUNGMURO</h3><div class="stay-story-layout"><p class="stay-story-body">${t(galleryIntro)}</p></div></section><div class="gallery-category-tabs" id="galleryCategoryTabs" aria-label="${sectionName('gallery')}"></div><div class="gallery-magazine" id="galleryMagazine"></div>`,
-    checkin: `<div class="checkin-stack">${card(guide.checkin,'login',figure('arrival-1',t(travelLabels.kioskPhoto)))}${card(guide.checkout,'logout')}${card(guide.luggage,'luggage')}${nav('transport')}${nav('rules')}</div>`,
-    transport: `<div class="transport-stack"><article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin">${icon('location_on')}<div><small>DESTINATION</small><b>${t(brand)}</b></div></div><div class="destination-grid"><div class="destination-chip">${icon('pin_drop')}<div><small>ADDRESS</small><b>${t(address)}</b></div></div><div class="destination-chip">${icon('subway')}<div><small>SUBWAY</small><b>${t(station)}</b></div></div></div>${airportMaps}</div></article>
-      ${card(guide.entrance,'directions_walk',figure('arrival-2',t(travelLabels.exitPhoto))+figure('arrival-4','EXTAY MANSION'))}
+    gallery: `<div class="gallery-utilities"><details class="gallery-intro"><summary>${t(ui.aboutStay)} ${icon('expand_more')}</summary><p>${t(galleryIntro)}</p></details>
+      <button class="gallery-chat" type="button" data-open-chat aria-controls="chatPanel" aria-haspopup="dialog">${icon('support_agent')} ${t(ui.concierge)}</button></div>
+      <div class="gallery-category-tabs" id="galleryCategoryTabs" aria-label="${sectionName('gallery')}"></div><div class="gallery-magazine" id="galleryMagazine"></div>`,
+    checkin: `<div class="checkin-stack">${card(guide.checkin,'login',figure('arrival-1',t(travelLabels.kioskPhoto)))}${card(guide.checkout,'logout')}${card(guide.luggage,'luggage','','luggage')}${card(guide.keycard,'key','','keycard')}${nav('transport')}${nav('rules')}</div>`,
+    transport: `<div class="transport-stack"><article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin">${icon('location_on')}<div><small>DESTINATION</small><b>${t(brand)}</b></div></div><div class="destination-grid"><div class="destination-chip">${icon('pin_drop')}<div><small>ADDRESS</small><b>${t(address)}</b></div></div><div class="destination-chip">${icon('subway')}<div><small>SUBWAY</small><b>${t(station)}</b></div></div></div>${arrivalActions}</div></article>
+      ${entranceGuide()}
       ${detail(guide.incheon,'flight_land',`<div class="transport-actions">${link(`T1 ${t(travelLabels.allStop)}`,rail.terminal1,'schedule','hotel-btn')}${link(`T2 ${t(travelLabels.allStop)}`,rail.terminal2,'schedule','hotel-btn')}${times(travelLabels.express,rail.express)}</div>`)}
       ${detail(guide.gimpo,'flight_land',`<div class="transport-actions">${times(travelLabels.allStop,rail.gimpo)}</div>`)}
       ${card(guide.parking,'local_parking')}</div>`,
@@ -174,8 +195,9 @@ function setActiveScreen(id, {moveFocus = false, scroll = true} = {}) {
     element.hidden = !active;
     element.classList.toggle('active', active);
   });
+  const selection = getRoute() === 'booking' ? 'booking' : screen;
   all('.menu-link').forEach(element => {
-    const active = screen === element.dataset.go;
+    const active = selection === (element.hasAttribute('data-booking') ? 'booking' : element.dataset.go);
     element.classList.toggle('active', active);
     if (active) element.setAttribute('aria-current','page');
     else element.removeAttribute('aria-current');
@@ -184,18 +206,31 @@ function setActiveScreen(id, {moveFocus = false, scroll = true} = {}) {
   if (scroll) window.scrollTo({top:0, behavior:'instant'});
   if (moveFocus && screen !== 'home') $(`#${screen}Title`).focus({preventScroll:true});
 }
-const getScreen = () => {
+const hasRoute = id => Object.hasOwn(sections,id) || Object.hasOwn(routeAnchors,id);
+const getRoute = () => {
   const hash = location.hash.slice(1);
-  return Object.hasOwn(sections,hash) ? hash : 'home';
+  return hasRoute(hash) ? hash : 'home';
 };
+const getScreen = () => routeAnchors[getRoute()] || getRoute();
+
+function restoreRoute({moveFocus = false} = {}) {
+  const route = getRoute();
+  const anchor = Object.hasOwn(routeAnchors,route) ? document.getElementById(route) : null;
+  setActiveScreen(getScreen(),{moveFocus:moveFocus && !anchor,scroll:!anchor});
+  if (!anchor) return;
+  anchor.scrollIntoView({block:'start',behavior:'instant'});
+  if (moveFocus) $('[tabindex="-1"]',anchor)?.focus({preventScroll:true});
+}
 function navigate(id) {
-  if (id !== screen) history.pushState(null,'',id === 'home' ? location.pathname : `#${id}`);
-  setActiveScreen(id,{moveFocus:true});
+  const hash = id === 'home' ? '' : `#${id}`;
+  if (hash !== location.hash) history.pushState(null,'',location.pathname + location.search + hash);
+  restoreRoute({moveFocus:true});
 }
 
 function render() {
   document.documentElement.lang = language;
   $('#homeLangText').textContent = codes[languages.indexOf(language)];
+  $('#heroBooking').textContent = t(ui.book);
   all('[data-language]').forEach(button => button.setAttribute('aria-pressed',button.dataset.language === language));
   const labels = {menuTop:ui.menu,menuPanel:ui.menu,homeLangToggle:ui.language,closeMenu:ui.close,closeChat:ui.close,closeImageLightbox:ui.close,imageLightbox:ui.photo,lightboxPrev:ui.prev,lightboxNext:ui.next,openChatFab:ui.ask,chatInput:ui.placeholder,chatSend:ui.send};
   for (const [id, label] of Object.entries(labels)) $(`#${id}`).setAttribute('aria-label',t(label));
@@ -203,7 +238,8 @@ function render() {
   $('#chatSubtitle').textContent = t(ui.prompt);
   $('#chatLauncherCompact').textContent = t(ui.facility);
   $('#chatNote').textContent = t(ui.chatNote);
-  $('#chatSuggestions').innerHTML = ['checkin','wifi','transport'].map(id => `<button type="button" class="suggestion" data-question="${id}">${id === 'checkin' ? t(ui.checkin) : sectionName(id)}</button>`).join('');
+  const suggestions = {checkin:ui.checkin, entrance:guide.entrance.title, luggage:guide.luggage.title, wifi:sections.wifi[2]};
+  $('#chatSuggestions').innerHTML = Object.entries(suggestions).map(([id,label]) => `<button type="button" class="suggestion" data-question="${id}">${t(label)}</button>`).join('');
   renderNavigation();
   renderHome();
   renderHero();
@@ -216,13 +252,15 @@ function selectLanguage(code) {
   language = code;
   try { localStorage.setItem('extay-chungmuro-language', language); } catch {}
   render();
+  if (Object.hasOwn(routeAnchors,getRoute())) restoreRoute();
 }
 
+history.scrollRestoration = 'manual';
 render();
-setActiveScreen(getScreen());
+restoreRoute();
 installInteractions({
-  $ , all, t, img, ui, guide, network, address, station, sections, sectionName, icon,
-  getScreen, setActiveScreen, navigate, selectLanguage, setHero, getHero:() => heroSlide,
+  $, all, t, img, ui, guide, entrancePhoto:entranceSteps.gate, network, address, station, sectionName,
+  getScreen, hasRoute, restoreRoute, navigate, selectLanguage, setHero, getHero:() => heroSlide,
   selectGallery(category) {
     gallery = category;
     renderGallery();

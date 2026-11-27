@@ -3,7 +3,7 @@ import {access, cp, mkdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {categories, languages, photoGroups, sections, ui} from '../assets/data.js';
-import {guide, travelLabels} from '../assets/guide.js';
+import {entranceSteps, guide, travelLabels} from '../assets/guide.js';
 import {placeCategories, restaurants, tours} from '../assets/local.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -27,6 +27,11 @@ for (const item of Object.values(guide)) {
   for (const content of item.steps || [item.text]) verifyLocales(content);
 }
 for (const value of [...Object.values(travelLabels), ...Object.values(placeCategories)]) verifyLocales(value);
+for (const {title,text,photo} of Object.values(entranceSteps)) {
+  verifyLocales(title);
+  verifyLocales(text);
+  await Promise.all(['', '-sm'].map(size => access(resolve(root,`assets/images/${photo}${size}.webp`))));
+}
 for (const place of [...restaurants,...tours]) {
   verifyLocales(place.name);
   verifyLocales(place.text);
