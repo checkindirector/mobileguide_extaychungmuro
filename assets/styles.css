@@ -23,15 +23,28 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .top, body.is-home.hero-scrolled .top { background: rgba(248, 245, 239, .97); }
 .top #menuTop { min-width: 44px; min-height: 44px; }
 .top .brand-name { position: absolute; inset: var(--safe-top) 56px 0; display: grid; place-items: center; pointer-events: none; min-width: 0; }
-.top .brand-home { padding-inline: 0; gap: 6px; min-height: 44px; pointer-events: auto; white-space: nowrap; }
-.top .brand-home span { font: 500 clamp(9px, 2.6vw, 13px)/1 var(--font-main); }
-.top .header-brand-logo { display: block; flex: none; width: 42px; height: auto; }
+.top .brand-home {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.top .header-brand-logo { display: block; flex: none; width: 82px; height: auto; }
+.top .header-branch-name {
+  font: 600 10px/1.2 var(--font-main);
+  letter-spacing: .21em !important;
+}
+body.is-home .top .header-brand-logo { width: 110px; }
+body.is-home .top .header-branch-name { letter-spacing: .28em !important; }
 .top .home-language { display: block; grid-column: 3; justify-self: end; }
 .home-language-menu { background: var(--background); border-color: var(--line); }
 .home-language-btn { min-height: 40px; color: var(--ink); }
 .home-language-option[aria-pressed="true"] { background: var(--soft); box-shadow: inset 3px 0 var(--accent); }
 body.is-home:not(.hero-scrolled) .top { background: transparent; }
-body.is-home:not(.hero-scrolled) .header-brand-logo { filter: brightness(0) invert(1); }
+body.is-home:not(.hero-scrolled) .header-brand-logo { filter: brightness(0) invert(1) drop-shadow(0 1px 4px rgba(20,20,20,.5)); }
+body.is-home:not(.hero-scrolled) .header-branch-name { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: rgba(0,0,0,.19); }
 .menu-panel { overscroll-behavior: contain; background: var(--background); border-color: var(--line); }
 .menu-link { border-color: var(--line); }
@@ -207,9 +220,6 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
 
 @media (max-width: 360px) {
   .top { padding-inline: 12px; }
-  .top .brand-home { gap: 4px; }
-  .top .header-brand-logo { width: 32px; }
-  .top .brand-home span { font-size: 9px; }
 }
 
 @media print {
