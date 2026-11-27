@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {access, cp, mkdir, readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import {categories, languages, photoGroups, sections, ui} from '../assets/data.js';
+import {guide, travelLabels} from '../assets/guide.js';
+import {placeCategories, restaurants, tours} from '../assets/local.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const output = resolve(root,'dist');
+const files = ['index.html','assets','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const verifyLocales = list => {
+  assert.equal(list.length,languages.length);
+  assert(list.every(value => typeof value === 'string' && value.trim()));
+};
+for (const value of Object.values(ui)) verifyLocales(value);
+for (const [, ,title,subtitle] of Object.values(sections)) {
+  verifyLocales(title);
+  verifyLocales(subtitle);
+}
+for (const [name, items] of Object.entries(photoGroups)) {
+  verifyLocales(categories[name]);
+  await Promise.all(items.flatMap(photo => ['', '-sm'].map(size => access(resolve(root,`assets/images/${photo}${size}.webp`)))));
+}
+for (const item of Object.values(guide)) {
+  verifyLocales(item.title);
+  for (const content of item.steps || [item.text]) verifyLocales(content);
+}
+for (const value of [...Object.values(travelLabels), ...Object.values(placeCategories)]) verifyLocales(value);
+for (const place of [...restaurants,...tours]) {
+  verifyLocales(place.name);
+  verifyLocales(place.text);
+}
+const html = await readFile(resolve(root,'index.html'),'utf8');
+const reference = await readFile(resolve(root,'assets/reference.css'),'utf8');
+const styles = await readFile(resolve(root,'assets/styles.css'),'utf8');
+for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) await access(resolve(root,asset.slice(1)));
+for (const [, asset] of (reference + styles).matchAll(/url\(["']?(images\/[^"'\)]+)["']?\)/g)) await access(resolve(root,'assets',asset));
+await mkdir(output,{recursive:true});
+await Promise.all(files.map(file => cp(resolve(root,file),resolve(output,file),{recursive:true})));
+console.log(`Validated ${languages.length} languages and ${Object.values(photoGroups).flat().length} gallery photos.`);

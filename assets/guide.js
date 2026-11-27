@@ -1,0 +1,83 @@
+export const guide = {
+  checkin: {
+    title: ['15:00부터 셀프 체크인','Self check-in from 15:00','15:00からセルフチェックイン','15:00 起自助入住','15:00 起自助入住'],
+    steps: [
+      ['15:00에 예약 메시지로 개인 출입번호를 확인하세요. 찰찰보리식빵 건물 옆 골목 안쪽의 은색 대문으로 들어오세요.','Check your booking messages at 15:00 for your access code. Enter through the silver gate in the alley beside the barley bread shop.','15:00に予約メッセージで入館コードをご確認ください。麦食パン店横の路地の奥にある銀色の門から入ります。','15:00 请在预订消息中查收个人门禁码。从大麦吐司店旁小巷内的银色大门进入。','15:00 請在訂房訊息中查收個人門禁碼。從大麥吐司店旁巷內的銀色大門進入。'],
+      ['입구 키오스크에서 체크인을 선택하고 예약자 이름을 예약 내역과 똑같이 입력하세요.','Select check-in at the entrance kiosk and enter the guest name exactly as it appears on the booking.','入口の端末でチェックインを選び、予約と同じ氏名を入力してください。','在入口自助机选择入住，输入与预订记录完全一致的姓名。','在入口自助機選擇入住，輸入與訂房紀錄完全相同的姓名。'],
+      ['객실 카드를 받아 안내된 객실로 이동하세요. 카드키는 재발급되지 않으니 잘 보관해 주세요.','Collect your keycard and go to the assigned room. Keep the card safe as replacements are unavailable.','客室カードを受け取り、指定された客室へ。カードは再発行できませんので大切に保管してください。','领取房卡后前往指定客房。房卡无法补发，请妥善保管。','領取房卡後前往指定客房。房卡無法補發，請妥善保管。'],
+    ],
+  },
+  checkout: {
+    title: ['11:00까지 체크아웃','Check out by 11:00','11:00までにチェックアウト','11:00 前退房','11:00 前退房'],
+    steps: [
+      ['사용한 주방 물품은 원래 자리에 두고, 사용한 수건은 공용 주방의 타월 수거함에 넣어 주세요. 객실에 두신 수건은 퇴실 후 수거합니다.','Return shared kitchen items to their places. Leave used towels in the kitchen collection bin or in your room for collection after departure.','共用キッチンの備品を元の場所へ。使用済みタオルはキッチンの回収箱か、退室後に回収できるよう客室に置いてください。','请将共用厨房用品归位。用过的毛巾可放入厨房回收箱，也可留在客房供退房后回收。','將共用廚房用品歸位。用過的毛巾可放入廚房回收箱，也可留在客房供退房後回收。'],
+      ['에어컨 전원을 끄고 창문과 현관문이 닫혔는지 확인하세요.','Turn off the air conditioner and check that the windows and door are closed.','エアコンを切り、窓とドアが閉まっているかご確認ください。','关闭空调，并确认窗户和房门已关好。','關閉空調，並確認窗戶與房門已關好。'],
+      ['키오스크에서 체크아웃을 선택하고 화면 아래 반납구에 객실 카드를 넣어 주세요.','Select check-out at the kiosk and return the room card in the slot below the screen.','端末でチェックアウトを選択し、画面下の返却口へ客室カードを入れてください。','在自助机选择退房，将房卡投入屏幕下方的回收口。','在自助機選擇退房，將房卡投入螢幕下方的回收口。'],
+    ],
+  },
+  luggage: {
+    title: ['짐 보관','Luggage storage','荷物預かり','行李寄存','行李寄存'],
+    text: ['체크인 전에는 키오스크 옆 러기지룸을 이용하세요. 체크아웃 후에는 당일에 한해 짐을 보관할 수 있습니다. 얼리 체크인과 레이트 체크아웃은 불가합니다.','Before check-in, use the luggage room next to the kiosk. After check-out, same-day storage is available. Early check-in and late check-out are unavailable.','チェックイン前は端末横の荷物室をご利用ください。チェックアウト後は当日のみ預けられます。アーリーチェックインとレイトチェックアウトはできません。','入住前可使用自助机旁的行李室。退房后仅限当天寄存。无法提前入住或延迟退房。','入住前可使用自助機旁的行李室。退房後限當天寄存。無法提前入住或延遲退房。'],
+  },
+  entrance: {
+    title: ['건물에서 입구 찾기','Finding the entrance','入口の見つけ方','寻找入口','尋找入口'],
+    steps: [
+      ['퇴계로 238의 찰찰보리식빵 간판을 찾으세요. 택시 기사님에게는 “서울 중구 퇴계로 238”을 보여주세요.','Look for the barley bread shop sign at 238 Toegye-ro. Show your taxi driver “서울 중구 퇴계로 238”.','退渓路238の麦食パン店の看板が目印です。タクシーでは「서울 중구 퇴계로 238」をお見せください。','请找退溪路238号的大麦吐司店招牌。搭乘出租车时可向司机出示“서울 중구 퇴계로 238”。','請找退溪路238號的大麥吐司店招牌。搭計程車時可向司機出示「서울 중구 퇴계로 238」。'],
+      ['건물 옆 골목으로 들어가 은색 대문을 찾으세요. 체크인 후 안내받은 객실까지 계단으로 이동해 주세요.','Turn into the alley beside the building and find the silver gate. After check-in, take the stairs to the room shown at the kiosk.','建物横の路地を入り、銀色の門をお探しください。チェックイン後は、案内された客室まで階段でお進みください。','拐进建筑旁的小巷，找到银色大门。入住后请走楼梯前往自助机指示的客房。','轉進建築旁的巷子，找到銀色大門。入住後請走樓梯前往自助機指示的客房。'],
+    ],
+  },
+  parking: {
+    title: ['주차와 계단 안내','Parking and stairs','駐車場と階段','停车与楼梯','停車與樓梯'],
+    text: ['건물에 주차장과 엘리베이터가 없습니다. 차량 이용 시 스타벅스 동국대점 유료주차장의 이용 가능 여부를 확인해 주세요.','The property has no parking or elevator. If you are driving, check availability at the paid lot by Starbucks Dongguk University.','館内に駐車場・エレベーターはありません。お車の場合はスターバックス東国大店の有料駐車場をご確認ください。','本楼无停车场和电梯。自驾旅客请查询星巴克东国大学店的付费停车场。','本樓無停車場及電梯。開車旅客請查詢星巴克東國大學店的收費停車場。'],
+  },
+  incheon: {
+    title: ['인천공항에서','From Incheon Airport','仁川空港から','从仁川机场出发','從仁川機場出發'],
+    steps: [
+      ['제1·2터미널에서 공항철도 안내를 따라 서울역행 일반열차 또는 직통열차를 탑니다.','Follow Airport Railroad signs from Terminal 1 or 2 and board an all-stop or express train to Seoul Station.','第1・第2ターミナルから空港鉄道の案内に従い、ソウル駅行きの一般列車または直通列車に乗ります。','从第1或第2航站楼沿机场铁路标识搭乘首尔站方向的普通列车或直达列车。','從第1或第2航廈沿機場鐵路標示搭乘首爾站方向的普通列車或直達列車。'],
+      ['서울역에서 4호선으로 환승하여 충무로역에서 내립니다. 숙소 지도에서 마지막 도보 구간을 확인하세요.','At Seoul Station, transfer to Line 4 and alight at Chungmuro. Use the property map links for the final walk.','ソウル駅で4号線に乗り換え、忠武路駅で下車。駅からは宿泊施設の地図をご利用ください。','到首尔站换乘4号线，在忠武路站下车。最后的步行路线请查看住宿地图。','到首爾站轉乘4號線，在忠武路站下車。最後的步行路線請查看住宿地圖。'],
+    ],
+  },
+  gimpo: {
+    title: ['김포공항에서','From Gimpo Airport','金浦空港から','从金浦机场出发','從金浦機場出發'],
+    text: ['공항철도 일반열차로 서울역까지 이동한 뒤, 4호선으로 환승해 충무로역에서 내립니다.','Take an all-stop Airport Railroad train to Seoul Station, then transfer to Line 4 and alight at Chungmuro.','空港鉄道の一般列車でソウル駅へ。4号線に乗り換えて忠武路駅で下車します。','乘机场铁路普通列车至首尔站，再换乘4号线至忠武路站。','搭機場鐵路普通列車至首爾站，再轉乘4號線至忠武路站。'],
+  },
+  climate: {
+    title: ['객실 냉난방','Room climate control','客室の冷暖房','客房空调','客房空調'],
+    text: ['객실에 비치된 에어컨 리모컨으로 전원과 온도를 조절하세요. 체크아웃할 때는 전원을 꺼 주세요.','Use the air conditioner remote in your room to adjust power and temperature. Switch it off at check-out.','客室のエアコンリモコンで電源と温度を調整してください。チェックアウト時は電源を切ってください。','请使用客房空调遥控器调整电源和温度，退房时请关闭。','請使用客房空調遙控器調整電源和溫度，退房時請關閉。'],
+  },
+  kitchen: {
+    title: ['공용 주방','Shared kitchen','共用キッチン','共用厨房','共用廚房'],
+    text: ['사용한 물품은 세척해 원래 자리에 두세요. 취사와 기름을 쓰는 조리, 냄새가 강한 음식은 삼가 주세요.','Wash items after use and return them to their places. Please refrain from cooking, using cooking oil, or bringing strong-smelling food.','使った備品は洗って元の場所へ戻してください。調理、油を使う料理、においの強い食品はご遠慮ください。','用完请清洗并归位。请勿烹饪、使用食用油或携带气味强烈的食物。','用完請清洗並歸位。請勿烹煮、使用食用油或攜帶氣味強烈的食物。'],
+  },
+  laundry: {
+    title: ['세탁 이용 문의','Laundry inquiries','洗濯のお問い合わせ','洗衣咨询','洗衣諮詢'],
+    text: ['공용 주방에 세탁기와 건조기가 있습니다. 사용 방법은 현장 안내를 확인하거나 예약 플랫폼 메시지로 문의해 주세요. 사용한 수건은 공용 주방 수거함에 넣거나 체크아웃 시 객실에 두세요.','The washer and dryer are in the shared kitchen. Check the on-site instructions or ask through your booking platform. Place used towels in the kitchen collection bin or leave them in your room at check-out.','洗濯機と乾燥機は共用キッチンにあります。使い方は館内案内または予約サイトのメッセージでご確認ください。使用済みタオルはキッチンの回収箱か客室に置いてください。','洗衣机和烘干机位于共用厨房。请查看现场说明或通过预订平台咨询。用过的毛巾可放入厨房回收箱，或退房时留在客房。','洗衣機和烘乾機位於共用廚房。請查看現場說明或透過訂房平台諮詢。用過的毛巾可放入廚房回收箱，或於退房時留在客房。'],
+  },
+  trash: {
+    title: ['분리배출 안내','Sorting waste','ごみの分別','垃圾分类指南','垃圾分類指南'],
+    steps: [
+      ['일반 쓰레기와 재활용은 공용 주방의 분리수거함에 종류별로 넣어 주세요.','Sort general waste and recyclables into the marked bins in the shared kitchen.','共用キッチンの表示に従い、一般ごみと資源ごみを分別してください。','请将普通垃圾和可回收物分类投入共用厨房的标识垃圾桶。','請將一般垃圾及回收物分類投入共用廚房的標示垃圾桶。'],
+      ['장기 투숙객은 쓰레기를 종류별로 봉투에 담아 오후 2시 전에 대문 안쪽 마당 구석에 놓아 주세요.','For long stays, bag sorted waste and place it in the corner of the courtyard inside the gate before 14:00.','長期滞在の方は分別したごみを袋に入れ、14:00までに門の内側の中庭の隅に置いてください。','长住旅客请将分类垃圾装袋，于14:00 前放到大门内院子的角落。','長住旅客請將分類垃圾裝袋，於14:00 前放到大門內院子的角落。'],
+      ['종량제 봉투는 예약 플랫폼 메시지로 요청해 주세요.','Request a designated rubbish bag through your booking platform.','指定ごみ袋は予約サイトのメッセージでご依頼ください。','如需指定垃圾袋，请通过预订平台留言。','如需專用垃圾袋，請透過訂房平台留言。'],
+    ],
+  },
+  rules: {
+    title: ['모두를 위한 이용 수칙','A comfortable stay for everyone','気持ちよくお過ごしいただくために','住宿守则','住宿守則'],
+    steps: [
+      ['실내는 금연입니다. 반려동물, 예약 인원 외 방문객, 파티는 허용되지 않습니다.','Smoking indoors, pets, unregistered visitors and parties are prohibited.','館内は禁煙です。ペットの同伴、予約者以外の訪問、パーティーはできません。','室内禁烟。禁止携带宠物、接待未登记访客或举办派对。','室內禁菸。禁止攜帶寵物、接待未登記訪客或舉辦派對。'],
+      ['오후 10시 이후에는 소음을 줄여 주세요.','Keep noise down after 22:00.','22:00以降はお静かにお過ごしください。','22:00 后请保持安静。','22:00 後請保持安靜。'],
+      ['상업 촬영은 사전 승인이 필요합니다. 기물이 파손된 경우 숙소에 알려 주세요.','Commercial photography requires prior approval. Please let the property know about any damage.','商業撮影には事前承認が必要です。備品を破損した場合は施設にお知らせください。','商业拍摄须事先获批。如有物品损坏，请联系住宿方。','商業拍攝須事先核准。如有物品損壞，請通知住宿方。'],
+    ],
+  },
+  wifiHelp: {
+    title: ['연결이 안 될 때','If you cannot connect','接続できないとき','无法连接时','無法連線時'],
+    text: ['기기의 Wi-Fi를 껐다 켜고 네트워크를 다시 선택하세요. 연결이 계속 안 되면 예약 메시지로 문의해 주세요.','Turn Wi-Fi off and on, then select the network again. If it still fails, send a message on your booking platform.','端末のWi-Fiを一度オフにして再度オンにし、ネットワークを選び直してください。接続できない場合は予約サイトのメッセージからご連絡ください。','请关闭后重新打开设备的 Wi-Fi，再选择网络。若仍无法连接，请在预订平台留言。','請關閉後重新開啟裝置的 Wi-Fi，再選擇網路。若仍無法連線，請在訂房平台留言。'],
+  },
+};
+
+export const travelLabels = {
+  allStop: ['일반열차 시간표','All-stop train timetable','一般列車の時刻表','普通列车时刻表','普通列車時刻表'],
+  express: ['직통열차 시간표','Express train timetable','直通列車の時刻表','直达列车时刻表','直達列車時刻表'],
+  exitPhoto: ['건물 외관','Building exterior','建物外観','建筑外观','建築外觀'],
+  kioskPhoto: ['체크인 키오스크','Check-in kiosk','チェックイン端末','入住自助机','入住自助機'],
+};
