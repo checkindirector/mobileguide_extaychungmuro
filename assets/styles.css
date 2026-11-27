@@ -109,6 +109,10 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
 
 .screen:not([data-screen="home"]) { min-height: 65vh; padding-bottom: 18px; }
 .screen .screen-summary { overflow-wrap: anywhere; }
+.tours-hero {
+  background-image: linear-gradient(180deg, rgba(25,19,16,.08), rgba(25,19,16,.84)), url("images/menu-heroes/seoul-my-soul-night-hero.webp");
+}
+.checkin-hero { background-position: center 18%; }
 .guide-card { padding: 0; overflow: hidden; background: #fff; border-color: var(--line); }
 .guide-card .checkin-card-header { min-height: 76px; height: auto; background: var(--signature); }
 .guide-card .checkin-card-header h3 { margin: 0; color: #fff; font-size: 18px; }
