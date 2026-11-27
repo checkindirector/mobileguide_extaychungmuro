@@ -1,17 +1,19 @@
+/* The approved EXTAY palette. */
 :root {
-  --background: #f8f5ef;
+  --background: #F8F5EF;
   --bg: var(--background);
   --card: #fff;
   --ink: #141414;
-  --signature: #30302e;
+  --signature: #30302E;
   --secondary: #434343;
-  --accent: #d94b00;
+  --accent: #D94B00;
   --muted: #62605e;
   --line: #e4e1dc;
   --soft: #fdede3;
   --bronze-soft: var(--soft);
 }
 
+body, .app, .gallery-screen { background: var(--background); }
 [hidden] { display: none !important; }
 body.has-modal { overflow: hidden; }
 .app { overflow: clip; }
@@ -25,13 +27,16 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .top .brand-home span { font: 500 clamp(9px, 2.6vw, 13px)/1 var(--font-main); }
 .top .header-brand-logo { display: block; flex: none; width: 42px; height: auto; }
 .top .home-language { display: block; grid-column: 3; justify-self: end; }
-.home-language-menu { background: #fff; border-color: var(--line); }
+.home-language-menu { background: var(--background); border-color: var(--line); }
 .home-language-btn { min-height: 40px; color: var(--ink); }
-.home-language-option[aria-pressed="true"] { background: var(--soft); }
+.home-language-option[aria-pressed="true"] { background: var(--soft); box-shadow: inset 3px 0 var(--accent); }
 body.is-home:not(.hero-scrolled) .top { background: transparent; }
 body.is-home:not(.hero-scrolled) .header-brand-logo { filter: brightness(0) invert(1); }
 body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: rgba(0,0,0,.19); }
-.menu-panel { overscroll-behavior: contain; }
+.menu-panel { overscroll-behavior: contain; background: var(--background); border-color: var(--line); }
+.menu-link { border-color: var(--line); }
+.menu-link.active .menu-icon { background: var(--soft); color: var(--accent); }
+.menu-link.active .menu-chevron { color: var(--accent); }
 .menu-panel-logo { width: 106px; height: auto; object-fit: contain; }
 .menu-footer-note { padding-bottom: calc(18px + var(--safe)); }
 
@@ -57,7 +62,28 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
   100% { opacity: 0; transform: translateY(0); filter: none; }
 }
 
-.concierge-hub { background: var(--signature); }
+.concierge-hub, .getting-card {
+  background: var(--signature);
+  border-color: var(--signature);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--signature) 20%, transparent);
+}
+.concierge-hub::before { background: none; }
+.concierge-kicker, .getting-address, .getting-transit { color: var(--background); }
+.getting-actions a { color: var(--background); border-color: var(--line); }
+.getting-actions a:first-child { color: var(--signature); }
+.concierge-ask button, .chat-form .send-btn,
+.restaurant-actions a.primary, .transport-actions .hotel-btn.primary, .guidebook-index .btn.primary {
+  background: var(--signature);
+  border-color: var(--signature);
+  color: var(--card);
+}
+.chat-head { background: var(--signature); color: var(--card); border-color: var(--signature); }
+.chat-head p { color: var(--background); }
+.chat-close { color: var(--signature); }
+.essentials-grid { background: var(--card); border-color: var(--line); }
+.essential-item:nth-child(odd), .essential-item:nth-child(-n+2) { border-color: var(--line); }
+.essential-icon { color: var(--accent); background: var(--soft); border-color: var(--line); }
+.essential-copy small { color: var(--muted); }
 .concierge-brand-logo { width: 60px; height: auto; object-fit: contain; }
 .concierge-ask input, .chat-form input {
   min-width: 0;
@@ -70,7 +96,10 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .concierge-launcher-caption { font-size: 11px; }
 body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--safe)); }
 .stay-info-links { padding-bottom: 8px; }
-.home-support-card { scroll-margin-top: 90px; }
+.home-support-card { scroll-margin-top: 90px; background: var(--background); border-color: var(--line); }
+.home-support-intro { background: var(--signature); }
+.home-support-intro h3, .home-support-intro small, .home-support-icon { color: var(--card); }
+.home-support-details, .home-support-booking { background: var(--background); border-color: var(--line); }
 .home-support-card .platform-contact-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .platform-contact-logos .ota-link { color: var(--ink); background: #fff; font: 800 14px/1 var(--font-ko); }
 .hotel-footer { margin-top: 18px; }
@@ -100,12 +129,13 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
 .transport-actions .hotel-btn { min-height: 44px; }
 .transport-actions .hotel-btn > .mi { font-size: 17px; }
 .wifi-network-graphic { grid-template-columns: 1fr; }
-.wifi-network-card, .wifi-network-card.featured { min-height: 0; grid-template-columns: 28px minmax(0,1fr) auto; grid-template-areas: "icon copy button"; align-items: center; }
+.wifi-network-card, .wifi-network-card.featured { min-height: 0; grid-template-columns: 28px minmax(0,1fr) auto; grid-template-areas: "icon copy button"; align-items: center; background: var(--signature); }
 .wifi-network-card .mini-btn { min-height: 44px; }
 .wifi-network-card.featured .wifi-password-hint { white-space: normal; font-weight: 600 !important; }
 
-.gallery-category-tabs { scrollbar-width: thin; }
+.gallery-category-tabs { scrollbar-width: thin; background: var(--background); border-color: var(--line); }
 .gallery-category { min-height: 44px; }
+.screen:not([data-screen="home"]) .gallery-category.active { background: var(--signature); box-shadow: inset 0 -3px 0 var(--accent); }
 .gallery-magazine-card::after { display: none; }
 .restaurant-tools { margin: 0 0 12px; }
 .restaurant-search { display: flex; align-items: center; min-height: 48px; gap: 8px; border: 1px solid var(--line); background: #fff; padding-inline: 12px; }
