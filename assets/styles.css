@@ -81,11 +81,18 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .hero-slide-bar::after { content: ""; position: absolute; inset: -12px 0; }
 .hotel-section[id] { scroll-margin-top: 88px; }
 .brand-intro { background: var(--background); pointer-events: none; }
-.brand-intro.is-running img { animation: extay-intro .9s ease both; }
+.brand-intro .brand-intro-mark { width: min(66vw, 280px); }
+.brand-intro.is-running img { animation: extay-intro .68s ease both; }
+.brand-intro.is-leaving { transition: opacity .38s cubic-bezier(.4,0,.2,1) .04s; }
+.brand-intro.is-leaving .brand-intro-mark img {
+  animation-duration: .34s !important;
+  transform: none;
+}
+.brand-intro.is-leaving .brand-intro-mark::before,
+.brand-intro.is-leaving .brand-intro-mark::after { animation-duration: .34s; }
 @keyframes extay-intro {
   0% { opacity: 0; transform: translateY(6px); filter: none; }
-  24%, 72% { opacity: 1; transform: translateY(0); filter: none; }
-  100% { opacity: 0; transform: translateY(0); filter: none; }
+  42%, 100% { opacity: 1; transform: translateY(0); filter: none; }
 }
 
 .concierge-hub, .getting-card {

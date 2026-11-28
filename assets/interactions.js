@@ -185,6 +185,36 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     },5700);
   }
 
+  function showBrandIntro() {
+    if (reduceMotion.matches || getScreen() !== 'home') return;
+    try {
+      const sessionKey = 'extay-chungmuro-intro-v2';
+      if (sessionStorage.getItem(sessionKey)) return;
+      sessionStorage.setItem(sessionKey, '1');
+    } catch {}
+
+    const intro = $('#brandIntro');
+    const image = $('img', intro);
+    const startExit = () => intro.classList.add('is-leaving');
+
+    function finish() {
+      clearTimeout(fallback);
+      image.removeEventListener('animationend', startExit);
+      intro.removeEventListener('transitionend', onFadeEnd);
+      intro.hidden = true;
+      intro.classList.remove('is-running', 'is-leaving');
+    }
+    function onFadeEnd(event) {
+      if (event.target === intro && event.propertyName === 'opacity') finish();
+    }
+
+    const fallback = setTimeout(finish, 1600);
+    image.addEventListener('animationend', startExit, {once:true});
+    intro.addEventListener('transitionend', onFadeEnd);
+    intro.hidden = false;
+    intro.classList.add('is-running');
+  }
+
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!event.target.closest('#homeLanguage')) toggleLanguage(false);
@@ -338,19 +368,6 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     scheduleSlides();
   });
   document.addEventListener('visibilitychange', scheduleSlides);
-  if (!reduceMotion.matches && getScreen() === 'home') {
-    try {
-      if (!sessionStorage.getItem('extay-chungmuro-intro')) {
-        sessionStorage.setItem('extay-chungmuro-intro','1');
-        const intro = $('#brandIntro');
-        intro.hidden = false;
-        intro.classList.add('is-running');
-        setTimeout(() => {
-          intro.classList.remove('is-running');
-          intro.hidden = true;
-        },940);
-      }
-    } catch {}
-  }
+  showBrandIntro();
   scheduleSlides();
 }
