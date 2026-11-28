@@ -847,7 +847,7 @@ body .wifi-network-card strong,body .wifi-network-card strong *{font-weight:800!
 /* Localized copy must remain inside the mobile canvas in every language. */
 .screen,.screen.active,.screen.active *{min-width:0}
 .full-i18n{display:inline;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
-.screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)){max-width:100%;overflow-wrap:anywhere}
+.screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi,.hero-photo)){max-width:100%;overflow-wrap:anywhere}
 html[lang="zh"] .screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)),
 html[lang="ja"] .screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)){word-break:break-word}
 .transport-screen :is(.transport-card,.airport-card,.airport-summary,.airport-card-body,.route-card,.route-infographic,.route-infographic-head,.route-line-map,.route-line-step,.route-line-copy,.destination-graphic,.destination-pin,.destination-grid,.destination-chip,.airport-copy){min-width:0;max-width:100%}
