@@ -80,19 +80,23 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .hero-slide-bar { position: relative; }
 .hero-slide-bar::after { content: ""; position: absolute; inset: -12px 0; }
 .hotel-section[id] { scroll-margin-top: 88px; }
-.brand-intro { background: var(--background); pointer-events: none; }
+.brand-intro {
+  --intro-glitch-duration: 1.02s;
+  background: var(--background);
+  pointer-events: none;
+}
 .brand-intro .brand-intro-mark { width: min(66vw, 280px); }
-.brand-intro.is-running img { animation: extay-intro .68s ease both; }
-.brand-intro.is-leaving { transition: opacity .38s cubic-bezier(.4,0,.2,1) .04s; }
+.brand-intro.is-running img { animation: extay-intro 1.95s cubic-bezier(.4,0,.2,1) both; }
+.brand-intro.is-leaving { transition: opacity 1.2s cubic-bezier(.4,0,.2,1) .12s; }
 .brand-intro.is-leaving .brand-intro-mark img {
-  animation-duration: .34s !important;
+  animation-duration: var(--intro-glitch-duration) !important;
   transform: none;
 }
 .brand-intro.is-leaving .brand-intro-mark::before,
-.brand-intro.is-leaving .brand-intro-mark::after { animation-duration: .34s; }
+.brand-intro.is-leaving .brand-intro-mark::after { animation-duration: var(--intro-glitch-duration); }
 @keyframes extay-intro {
-  0% { opacity: 0; transform: translateY(6px); filter: none; }
-  42%, 100% { opacity: 1; transform: translateY(0); filter: none; }
+  0% { opacity: 0; transform: translateY(8px) scale(.965); filter: blur(3px); }
+  58.26%, 100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
 }
 
 .concierge-hub, .getting-card {

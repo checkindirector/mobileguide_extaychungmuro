@@ -188,18 +188,16 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   function showBrandIntro() {
     if (reduceMotion.matches || getScreen() !== 'home') return;
     try {
-      const sessionKey = 'extay-chungmuro-intro-v2';
+      const sessionKey = 'extay-chungmuro-intro-v3';
       if (sessionStorage.getItem(sessionKey)) return;
       sessionStorage.setItem(sessionKey, '1');
     } catch {}
 
     const intro = $('#brandIntro');
-    const image = $('img', intro);
-    const startExit = () => intro.classList.add('is-leaving');
+    let fallback;
 
     function finish() {
       clearTimeout(fallback);
-      image.removeEventListener('animationend', startExit);
       intro.removeEventListener('transitionend', onFadeEnd);
       intro.hidden = true;
       intro.classList.remove('is-running', 'is-leaving');
@@ -208,11 +206,13 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       if (event.target === intro && event.propertyName === 'opacity') finish();
     }
 
-    const fallback = setTimeout(finish, 1600);
-    image.addEventListener('animationend', startExit, {once:true});
     intro.addEventListener('transitionend', onFadeEnd);
     intro.hidden = false;
     intro.classList.add('is-running');
+    setTimeout(() => {
+      intro.classList.add('is-leaving');
+      fallback = setTimeout(finish, 1440);
+    }, 2000);
   }
 
   document.addEventListener('click', event => {
