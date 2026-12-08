@@ -25,7 +25,19 @@ const quickLabels = ['home','rooms','guide','nearby'];
 const menuOrder = ['home','gallery','airport','transport','checkin','wifi','appliances','facilities','restaurants','tours'];
 const menuParent = {'airport-arrival':'airport','airport-departure':'airport',laundry:'facilities',trash:'facilities',rules:'facilities'};
 
-const icon = name => `<span class="mi" aria-hidden="true">${name}</span>`;
+// The bundled symbol font is a subset. Draw missing glyphs without font ligatures.
+const paths = {
+  flight_takeoff:'M2 20h20M3 13l3 2 14-5a1.6 1.6 0 0 0-1-3l-6 2-6-6-2 .7 4 7-4 1.4-3-1z',
+  airport_shuttle:'M3 16H2V6h14l6 6v4h-2M8 16h7M2 12h20M9 6v6m6-6v6M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m12 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  train:'M8 3h8q4 0 4 4v8q0 3-3 3H7q-3 0-3-3V7q0-4 4-4ZM4 11h16M12 3v8m-4 4h.3m7.4 0h.3M8 18l-3 3m11-3 3 3',
+  local_taxi:'M3 17v-5l2.5-6h13l2.5 6v5H3Zm0-5h18M6 15h1m10 0h1M5 17v2m14-2v2M10 6V3h4v3',
+  payments:'M5 4h17v12H5zM2 8v11h16M16.5 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 10h.1m10.8 0h.1',
+  arrow_back:'M20 12H4m7-7-7 7 7 7',
+  stairs:'M2 20h5v-5h5v-5h5V5h5'
+};
+const icon = name => paths[name]
+  ? `<svg class="mi line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`
+  : `<span class="mi" aria-hidden="true">${name}</span>`;
 const t = value => Array.isArray(value) ? value[languages.indexOf(language)] : value;
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const img = (name, small = false) => `/assets/images/${name}${small ? '-sm' : ''}.webp`;
@@ -110,9 +122,9 @@ function entranceGuide() {
   </article>`;
 }
 
-function previewPlaces(places, id) {
+function previewPlaces(places) {
   const symbols = {food:'restaurant', cafe:'local_cafe', sights:'location_on', markets:'storefront', culture:'museum'};
-  return places.slice(0, 2).map(place => `<button class="nearby-card" type="button" data-go="${id}">
+  return places.slice(0, 2).map(place => `<button class="nearby-card" type="button" data-go="${place.id}">
     <span class="nearby-card-media place-mark">${icon(symbols[place.category])}</span>
     <span class="nearby-card-copy"><small>${escape(t(place.host ? ui.host : placeCategories[place.category]))}</small>
     <strong>${escape(t(place.name))}</strong><span>${escape(t(place.text))}</span></span></button>`).join('');
@@ -127,6 +139,11 @@ function renderHome() {
     ['transport','map',sectionName('transport'),t(guestUI.addressAndEntrance)],
     ['wifi','wifi',sectionName('wifi'),network],
   ];
+  const questions = [
+    ['checkinTime','schedule',guestUI.checkinTime], ['checkin','login',guestUI.checkinHow],
+    ['early','event_available',guestUI.early], ['checkout','logout',guestUI.checkoutTime],
+    ['luggage','luggage',guide.luggage.title], ['supplies','countertops',guestUI.supplies]
+  ];
   const mosaic = [['lounge-1','lounge'],['hall-1','hall'],['suite-3','suite']];
   $('#homeContent').innerHTML = `
     <section class="hotel-section stay-essentials" id="quickAccess">
@@ -137,18 +154,22 @@ function renderHome() {
     <section class="hotel-section">
       <div class="concierge-hub"><div class="concierge-intro"><div><p class="concierge-kicker">EXTAY CONCIERGE</p><h2 class="concierge-heading">${t(ui.ask)}</h2><p class="concierge-greeting">${t(ui.prompt)}</p></div>
       <img class="concierge-brand-logo" src="/assets/images/extay-logo-white.svg" alt="EXTAY"></div>
-      <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(ui.placeholder)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form></div>
+      <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(ui.placeholder)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form>
+      <div class="home-questions-head"><h3>${t(guestUI.faq)}</h3><span>TOP 6</span></div>
+      <div class="quick-access-grid">${questions.map(([id,symbol,label]) =>
+        `<button type="button" class="quick-tile" data-question="${id}" aria-controls="chatPanel" aria-haspopup="dialog">${icon(symbol)}<b>${t(label)}</b></button>`).join('')}</div>
+      </div>
     </section>
     <section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2 lang="en">Stay in<br>Chungmuro.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">${sectionName('gallery')}</p></div>
       <button type="button" data-go="gallery">${t(ui.viewAll)}</button></div>
-      <div class="previous-gallery-mosaic">${mosaic.map(([name,group]) => `<button type="button" data-go="gallery"><img src="${img(name,true)}" alt="${t(categories[group])}" loading="lazy"></button>`).join('')}</div>
+      <div class="previous-gallery-mosaic">${mosaic.map(([name,group]) => `<button type="button" data-go="gallery-${group}"><img src="${img(name,true)}" alt="${t(categories[group])}" loading="lazy"></button>`).join('')}</div>
     </section>
     <section class="hotel-section getting-section">
       <p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">${t(ui.location)}</h2>
       <div class="getting-card"><h3>${t(brand)}</h3><p class="getting-address">${t(address)}</p><p class="getting-transit">${t(station)}</p><div class="getting-actions">${mapLinks('')}</div></div>
       <button class="airport-access-card" type="button" data-go="airport"><span class="airport-access-copy"><small>AIRPORT ACCESS</small><strong>${sectionName('airport')}</strong></span>${icon('arrow_forward')}</button>
-      <div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">${t(ui.nearby)}</h2><div class="nearby-list">${previewPlaces(restaurants,'restaurants')}</div>${browseButton('restaurants',ui.browseFood)}</div>
-      <div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title">${sectionName('tours')}</h2><div class="nearby-list">${previewPlaces(tours,'tours')}</div>${browseButton('tours',ui.browseTours)}</div>
+      <div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">${t(ui.nearby)}</h2><div class="nearby-list">${previewPlaces(restaurants)}</div>${browseButton('restaurants',ui.browseFood)}</div>
+      <div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title">${sectionName('tours')}</h2><div class="nearby-list">${previewPlaces(tours)}</div>${browseButton('tours',ui.browseTours)}</div>
     </section>
     <section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">${t(ui.often)}</h2>
       <div class="stay-info-links">${['appliances','facilities','rules','guidebook'].map(id => nav(id)).join('')}
@@ -186,6 +207,10 @@ function renderGallery() {
 }
 
 const placeData = {restaurants,tours};
+for (const [id,places] of Object.entries(placeData)) {
+  for (const place of places) routeAnchors[place.id] = id;
+}
+for (const group of Object.keys(photoGroups)) routeAnchors['gallery-' + group] = 'gallery';
 function renderPlaceCards(id) {
   const {category,query} = placeState[id];
   const needle = query.trim().toLocaleLowerCase(language);
@@ -193,8 +218,8 @@ function renderPlaceCards(id) {
     && [...place.name,place.address,t(place.text),t(placeCategories[place.category])].join(' ').toLocaleLowerCase(language).includes(needle));
   const getHref = (base, query) => base + encodeURIComponent(query);
   const mapQuery = place => `${place.name[0]} ${place.address}`;
-  $(`#${id}Cards`).innerHTML = matches.map(place => `<article class="restaurant-card${place.host ? ' is-host' : ''}"><div class="restaurant-body">
-    <div class="restaurant-top"><h3 class="restaurant-name">${t(place.name)}</h3><span class="restaurant-badge">${t(place.host ? ui.host : placeCategories[place.category])}</span></div>
+  $(`#${id}Cards`).innerHTML = matches.map(place => `<article id="${place.id}" class="restaurant-card${place.host ? ' is-host' : ''}"><div class="restaurant-body">
+    <div class="restaurant-top"><h3 tabindex="-1" class="restaurant-name">${t(place.name)}</h3><span class="restaurant-badge">${t(place.host ? ui.host : placeCategories[place.category])}</span></div>
     <p class="restaurant-note">${t(place.text)}</p><p class="place-address" lang="ko">${place.address}</p>
     <div class="restaurant-actions">${link('Naver',place.naver || getHref('https://map.naver.com/p/search/',mapQuery(place)), 'location_on','primary')}${link('Google',getHref('https://www.google.com/maps/search/?api=1&query=',mapQuery(place)),'map')}${place.official ? link(t(ui.official),place.official) : ''}</div>
   </div></article>`).join('') || `<p class="empty-result">${t(ui.empty)}</p>`;
@@ -248,7 +273,7 @@ function tripScreen(direction) {
     facts(t(guestUI.fare)+' '+fare(17000),busStop));
   const railFacts = code => {
     const fares = code === 'gmp' ? fare(1750) : `T1 ${fare(4750)} · T2 ${fare(5350)}`;
-    return facts(t(guestUI.trainOnly)+' '+fares,t(guestUI.subwayTransfer));
+    return facts(t(guestUI.trainOnly)+' '+fares,t(arriving ? guestUI.railIn : guestUI.railOut));
   };
   const railroad = code => {
     const arrivalSchedules = {icn:[['T1',rail.terminal1],['T2',rail.terminal2]], gmp:[['GMP',rail.gimpo]]};
@@ -379,17 +404,47 @@ const getRoute = () => {
 };
 const getScreen = () => routeAnchors[getRoute()] || getRoute();
 
-function restoreRoute({moveFocus = false} = {}) {
+function restoreRoute({moveFocus = false, saved = null} = {}) {
   const route = getRoute();
-  const anchor = Object.hasOwn(routeAnchors,route) ? document.getElementById(route) : null;
+  const next = getScreen();
+  const group = route.startsWith('gallery-') ? route.slice(8) : null;
+  if (next === 'gallery') {
+    gallery = saved?.gallery || group || 'all';
+    renderGallery();
+  }
+  if (Object.hasOwn(placeData,next)) {
+    placeState[next] = saved?.filters || {category:'all',query:''};
+    const input = $(`[data-place-search="${next}"]`);
+    input.value = placeState[next].query;
+    all(`[data-place-page="${next}"]`).forEach(button => {
+      const active = button.dataset.placeFilter === placeState[next].category;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',active);
+    });
+    renderPlaceCards(next);
+  }
+  if (Number.isFinite(saved?.y)) {
+    setActiveScreen(next,{scroll:false});
+    window.scrollTo({top:saved.y,behavior:'instant'});
+    return;
+  }
+  const anchor = group ? $('#galleryCategoryTabs') : Object.hasOwn(routeAnchors,route) ? document.getElementById(route) : null;
   setActiveScreen(getScreen(),{moveFocus:moveFocus && !anchor,scroll:!anchor});
   if (!anchor) return;
   anchor.scrollIntoView({block:'start',behavior:'instant'});
-  if (moveFocus) $('[tabindex="-1"]',anchor)?.focus({preventScroll:true});
+  if (moveFocus) $('[tabindex="-1"],[aria-pressed="true"]',anchor)?.focus({preventScroll:true});
+}
+function rememberPage() {
+  history.replaceState({y:window.scrollY, gallery, filters:placeState[screen]},'');
 }
 function navigate(id) {
   const hash = id === 'home' ? '' : `#${id}`;
-  if (hash !== location.hash) history.pushState(null,'',location.pathname + location.search + hash);
+  const url = location.pathname + location.search + hash;
+  if (history.state?.overlay) history.replaceState(null,'',url);
+  else if (hash !== location.hash) {
+    rememberPage();
+    history.pushState(null,'',url);
+  }
   restoreRoute({moveFocus:true});
 }
 
@@ -397,6 +452,7 @@ function render() {
   document.documentElement.lang = language;
   $('#homeLangText').textContent = codes[languages.indexOf(language)];
   $('#heroBooking').textContent = t(ui.book);
+  $('#heroGuide').textContent = t(guestUI.guide);
   all('[data-language]').forEach(button => button.setAttribute('aria-pressed',button.dataset.language === language));
   const labels = {menuTop:ui.menu,menuPanel:ui.menu,homeLangToggle:ui.language,closeMenu:ui.close,closeChat:ui.close,closeImageLightbox:ui.close,imageLightbox:ui.photo,lightboxPrev:ui.prev,lightboxNext:ui.next,openChatFab:ui.ask,chatInput:ui.placeholder,chatSend:ui.send};
   for (const [id, label] of Object.entries(labels)) $(`#${id}`).setAttribute('aria-label',t(label));
@@ -422,11 +478,12 @@ function selectLanguage(code) {
 }
 
 history.scrollRestoration = 'manual';
+if (history.state?.overlay) history.replaceState(null,'');
 render();
 restoreRoute();
 installInteractions({
   $, all, t, img, ui, guide, entrancePhoto:entranceSteps.gate, network, address, station, sectionName,
-  getScreen, hasRoute, restoreRoute, navigate, selectLanguage, setHero, getHero:() => heroSlide,
+  guestUI, rememberPage, getScreen, hasRoute, restoreRoute, navigate, selectLanguage, setHero, getHero:() => heroSlide,
   selectGallery(category) {
     gallery = category;
     renderGallery();

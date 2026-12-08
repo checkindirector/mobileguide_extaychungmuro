@@ -59,7 +59,7 @@ export const ui = {
   placeholder: ['숙소에 대해 물어보세요.','Ask about your stay.','滞在について質問する','询问住宿问题','詢問住宿問題'],
   checkin: ['체크인','Check-in','チェックイン','入住','入住'],
   checkout: ['체크아웃','Check-out','チェックアウト','退房','退房'],
-  facility: ['시설 이용','Facilities','施設案内','设施','設施'],
+  facility: ['숙소 안내','Stay help','宿の案内','住宿帮助','住宿協助'],
   essentials: ['숙소 정보 한눈에 보기','Stay essentials','滞在の基本情報','住宿信息一览','住宿資訊一覽'],
   essentialsSub: ['도착 전에 확인해 주세요.','Check these before you arrive.','到着前にご確認ください。','请在抵达前查看。','請在抵達前查看。'],
   selfCheckin: ['키오스크 무인 체크인','Self check-in kiosk','セルフチェックイン端末','自助入住机','自助入住機'],

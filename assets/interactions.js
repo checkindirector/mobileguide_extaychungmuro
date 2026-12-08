@@ -1,11 +1,15 @@
 const topics = {
   keycard: /(?:카드\s*키|객실\s*카드).*(?:분실|잃어|재발급)|(?:분실|재발급).*카드|(?:lost|lose|missing|replac).*(?:key[ -]?card|room key)|(?:key[ -]?card|room key).*(?:lost|missing|replac)|(?:カードキー|ルームキー).*(?:紛失|なく|再発行)|(?:遗失|遺失|丢|弄丟).*房卡|房卡.*(?:遗失|遺失|丢|弄丟|补发|補發)/i,
+  early: /얼리\s*체크인|레이트\s*체크아웃|조기\s*입실|early check[ -]?in|late check[ -]?out|アーリー|レイトチェック|提前入住|延[迟遲]退房/i,
+  parking: /주차|엘리베이터|계단|parking|elevator|\blift\b|stairs|駐車|エレベーター|階段|停车|停車|电梯|電梯|楼梯|樓梯/i,
+  airport: /공항|인천|김포|airport|incheon|gimpo|\b(icn|gmp|arex)\b|空港|机场|機場|仁川|金浦/i,
+  supplies: /비품|공용\s*주방|shared kitchen|amenities|共用キッチン|共用厨房|共用廚房/i,
   luggage: /짐|러기지|\b(?:bags?|luggage|baggage|suitcases?)\b|荷物|行李|寄存/i,
   entrance: /입구|대문|골목|entrance|front [ -]?(?:door|gate)|where.*kiosk|入口|入り口|玄関|路地|大门|大門|门口|門口/i,
   checkin: /체크인|check[ -]?in|入住|チェックイン|door code|출입|門禁|门禁/i,
   checkout: /체크아웃|check[ -]?out|退房|チェックアウト/i,
   wifi: /wi[ -]?fi|와이파이|internet|ネット|网络|網路|網絡/i,
-  transport: /주소|위치|공항|충무로|을지로|가는 길|address|transport|station|subway|airport|アクセス|空港|住所|地址|机场|機場|地铁|捷運/i,
+  transport: /주소|위치|충무로|을지로|가는 길|address|transport|station|subway|アクセス|住所|地址|地铁|捷運/i,
   laundry: /세탁|laundry|washer|洗濯|洗衣/i,
   trash: /쓰레기|재활용|trash|garbage|recycl|waste|ごみ|垃圾|回收/i,
   appliances: /난방|냉방|에어컨|기기|주방|appliance|heater|air.?con|kitchen|空調|空调|冷暖房|キッチン|厨房|廚房/i,
@@ -14,7 +18,7 @@ const topics = {
 };
 
 export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, network, address, station,
-  sectionName, getScreen, hasRoute, restoreRoute, navigate, selectLanguage,
+  sectionName, guestUI, rememberPage, getScreen, hasRoute, restoreRoute, navigate, selectLanguage,
   setHero, getHero, selectGallery, filterPlaces, searchPlaces}) {
   const modals = {
     menu: ['#menuPanel','#menuBackdrop','#closeMenu','#menuTop'],
@@ -23,6 +27,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     photo: ['#imageLightbox','#imageLightboxBackdrop','#closeImageLightbox'],
   };
   let activeModal = null;
+  let dismissing = false;
   let returnFocus = null;
   let toastTimer;
   let automaticSlide;
@@ -35,7 +40,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   const pointers = new Map();
   let gesture;
 
-  function closeModal(restore = true) {
+  function closeModal(restore = true, fromHistory = false) {
     if (!activeModal) return;
     const [panel,backdrop,,opener] = modals[activeModal];
     $(panel).classList.remove('open');
@@ -46,9 +51,20 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     if (restore && returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
     activeModal = null;
     returnFocus = null;
+    if (restore && !fromHistory && history.state?.overlay) {
+      dismissing = true;
+      history.back();
+    }
   }
-  function openModal(id, trigger) {
+  function openModal(id, trigger, fromHistory = false) {
     closeModal(false);
+    if (!fromHistory) {
+      if (history.state?.overlay) history.replaceState({...history.state,overlay:id},'');
+      else {
+        rememberPage();
+        history.pushState({...history.state,overlay:id},'');
+      }
+    }
     const [panel,backdrop,focus,opener] = modals[id];
     activeModal = id;
     returnFocus = trigger || document.activeElement;
@@ -131,7 +147,8 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       row.append(preview);
     }
     if (target) {
-      const labels = {booking:ui.book, entrance:guide.entrance.title, luggage:guide.luggage.title, keycard:guide.keycard.title};
+      const labels = {booking:ui.book, entrance:guide.entrance.title, luggage:guide.luggage.title, keycard:guide.keycard.title,
+        'checkin-steps':ui.checkin,'checkout-steps':ui.checkout,parking:guide.parking.title,'kitchen-devices':guestUI.supplies};
       const action = document.createElement('button');
       action.className = 'chat-result-link';
       action.type = 'button';
@@ -148,10 +165,20 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   function describe(entry) {
     return [t(entry.title),...(entry.steps || [entry.text]).map(t)].join(' ');
   }
-  function answer(key) {
+  function answer(key, question) {
+    const gimpo = /김포|gimpo|gmp|金浦/i.test(question);
+    const fromAirport = /(?:공항|인천|김포)(?:역)?\s*(?:에서|출발)|공항.{0,12}(?:숙소|충무로)(?:로|까지|역으로)|from\s+(?:the\s+)?(?:incheon|gimpo|airport|icn|gmp)|(?:空港|仁川|金浦)から|[从從].*(?:机场|機場|仁川|金浦)/i.test(question);
+    const toAirport = /(?:공항|인천|김포)(?:역)?\s*(?:으로|로|까지|가|복귀|행)|(?:충무로역?|숙소)에서|(?:to|for)\s+(?:the\s+)?(?:incheon|gimpo|airport|icn|gmp)|(?:空港|仁川|金浦)(?:へ|に)|[去到往].*(?:机场|機場|仁川|金浦)/i.test(question);
     const options = {
-      checkin: [() => describe(guide.checkin),'checkin'],
-      checkout: [() => describe(guide.checkout),'checkin'],
+      checkinTime: [() => t(guide.checkin.title),'checkin-steps'],
+      checkin: [() => describe(guide.checkin),'checkin-steps'],
+      checkout: [() => describe(guide.checkout),'checkout-steps'],
+      early: [() => t(guestUI.earlyAnswer),'luggage'],
+      supplies: [() => [t(guide.laundry.text),t(guide.kitchen.text)].join(' '),'kitchen-devices'],
+      parking: [() => t(guide.parking.text),'parking'],
+      airport: fromAirport ? [() => describe(gimpo ? guide.gimpo : guide.incheon),'airport-arrival']
+        : toAirport ? [() => describe(gimpo ? guide.toGimpo : guide.toIncheon),'airport-departure']
+        : [() => t(guestUI.airportChoice),'airport'],
       wifi: [() => `${network}. ${t(ui.wifiPasswordHelp)}`,'wifi'],
       transport: [() => `${t(address)}. ${t(station)}. ${t(guide.entrance.text)}`,'transport'],
       entrance: [() => t(guide.entrance.text),'entrance',entrancePhoto],
@@ -165,13 +192,16 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     };
     const [getText, target, photo] = options[key] || [() => t(ui.unknown),'guidebook'];
     chatMessage(getText(),'bot',target,photo);
+    if (key === 'airport' && target !== 'airport') {
+      $('#chatLog').lastElementChild.querySelector('button').dataset.airport = gimpo ? 'gmp' : 'icn';
+    }
   }
   function ask(value, topic) {
     const question = value.trim();
     if (!question) return;
     ensureGreeting();
     chatMessage(question,'user');
-    answer(topic || Object.keys(topics).find(key => topics[key].test(question)));
+    answer(topic || Object.keys(topics).find(key => topics[key].test(question)),question);
   }
   function choiceSlide(index) {
     slidesInteracted = true;
@@ -179,6 +209,8 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     setHero(index);
   }
   function scheduleSlides() {
+    // Returning from a screen at y=0 may not trigger a scroll event.
+    updateHeader();
     clearTimeout(automaticSlide);
     if (slidesInteracted || reduceMotion.matches || document.hidden || getScreen() !== 'home') return;
     automaticSlide = setTimeout(() => {
@@ -247,6 +279,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       openBooking(button);
     } else if (dataset.go && hasRoute(dataset.go)) {
       closeModal(false);
+      if (dataset.airport) $(`[data-screen="${dataset.go}"] input[value="${dataset.airport}"]`).checked = true;
       navigate(dataset.go);
       scheduleSlides();
       if (dataset.go === 'home') $('.brand-home').focus({preventScroll:true});
@@ -268,9 +301,8 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     } else if (Object.hasOwn(dataset,'heroSlide')) {
       choiceSlide(Number(dataset.heroSlide));
     } else if (dataset.question) {
-      ask(button.textContent,dataset.question);
-    } else if (dataset.scrollTarget) {
-      $(dataset.scrollTarget)?.scrollIntoView({behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+      if (activeModal !== 'chat') openModal('chat',button);
+      ask(button.querySelector('b')?.textContent || button.textContent,dataset.question);
     } else {
       const handlers = {
         menuTop: () => openModal('menu',button),
@@ -326,9 +358,18 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   });
 
   const hero = $('.landing-hero');
-  const updateHeader = () => document.body.classList.toggle('hero-scrolled', window.scrollY > hero.offsetHeight * .72);
+  let lastY = 0;
+  const updateHeader = () => {
+    const y = Math.max(0,window.scrollY);
+    const crossedHero = document.body.classList.toggle('hero-scrolled', getScreen() === 'home' && y >= hero.offsetHeight - 76);
+    if (y < 12 || (crossedHero && lastY < hero.offsetHeight - 76)) {
+      document.body.classList.remove('reading-down');
+    } else if (Math.abs(y - lastY) < 8) return;
+    else document.body.classList.toggle('reading-down',y > lastY);
+    lastY = y;
+  };
   window.addEventListener('scroll', updateHeader, {passive:true});
-  updateHeader();
+  window.addEventListener('resize',updateHeader);
   let touchStart;
   hero.addEventListener('touchstart', event => {
     if (event.touches.length === 1) touchStart = event.changedTouches[0];
@@ -378,9 +419,17 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     if (!event.target.closest('button')) setZoom(scale > 1 ? 1 : 2);
   });
 
-  window.addEventListener('popstate', () => {
-    closeModal(false);
-    restoreRoute();
+  window.addEventListener('popstate', event => {
+    const saved = event.state;
+    // X/Escape already returned focus. Keep the existing gallery and list nodes.
+    const closing = dismissing || Boolean(activeModal);
+    dismissing = false;
+    closeModal(true,true);
+    if (!closing) restoreRoute({saved});
+    if (saved?.overlay && Object.hasOwn(modals,saved.overlay)) {
+      const id = saved.overlay;
+      if (id !== 'photo' || photos.length) openModal(id,null,true);
+    }
     scheduleSlides();
   });
   document.addEventListener('visibilitychange', scheduleSlides);

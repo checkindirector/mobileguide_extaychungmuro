@@ -38,7 +38,10 @@ for (const {title,text,photo} of Object.values(entranceSteps)) {
   verifyLocales(text);
   await Promise.all(['', '-sm'].map(size => access(resolve(root,`assets/images/${photo}${size}.webp`))));
 }
+const ids = new Set(Object.keys(sections));
 for (const place of [...restaurants,...tours]) {
+  assert(place.id && !ids.has(place.id), 'Each local card needs a unique destination');
+  ids.add(place.id);
   verifyLocales(place.name);
   verifyLocales(place.text);
 }

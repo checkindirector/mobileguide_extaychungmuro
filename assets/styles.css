@@ -70,13 +70,11 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
   color: var(--background);
   font: 700 14px/1.3 var(--font-ko);
 }
-.hero-guest-actions .scroll-cue { margin: 0; min-height: 44px; min-width: 44px; align-content: center; }
 .hero-photo-primary { background-position: 41% center; }
 .hero-photo-secondary { background-position: 49% center; }
 .hero-photo-tertiary { background-position: 59% center; }
 .hero-photo-quaternary { background-image: url("images/capsule-4.webp"); }
 .hero-photo-quinary { background-image: url("images/lounge-4.webp"); }
-.hero-swipe-arrow { min-width: 44px; min-height: 44px; }
 .hero-slide-bar { position: relative; }
 .hero-slide-bar::after { content: ""; position: absolute; inset: -12px 0; }
 .hotel-section[id] { scroll-margin-top: 88px; }
@@ -132,7 +130,7 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .chat-arrival-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 8px; margin-top: 8px; }
 .concierge-launcher > .mi { color: var(--signature); font-size: 29px; }
 .concierge-launcher-caption { font-size: 11px; }
-body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--safe)); }
+body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .stay-info-links { padding-bottom: 8px; }
 .home-support-card { scroll-margin-top: 90px; background: var(--background); border-color: var(--line); }
 .home-support-intro { background: var(--signature); }
@@ -455,3 +453,44 @@ figure[data-guide-spot="return"] { --spot-left: 49%; --spot-top: 61%; --spot-wid
 @media print {
   .quick-nav, .booking-panel, #bookingBackdrop { display: none !important; }
 }
+
+/* Home actions, compact drawer and concierge */
+.mi.line-icon { display: inline-block; width: 1em; height: 1em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.menu-nav .menu-link { min-height: 66px; padding: 8px 0; gap: 9px; grid-template-columns: 36px minmax(0,1fr) 20px; }
+.menu-nav .menu-copy strong { font-size: 16px; }
+.menu-nav .menu-copy small { margin-top: 3px; font-size: 12px; }
+.menu-nav .menu-icon .mi { font-size: 20px; }
+.landing-hero .hero-panel { padding-bottom: calc(58px + var(--safe)); }
+.hero-guest-actions { gap: 10px; }
+.hero-guest-actions .hero-booking { justify-content: center; min-width: 96px; }
+.hero-guest-actions .hero-guide { background: rgba(20,20,20,.30); backdrop-filter: blur(8px); color: #fff; border-color: rgba(255,255,255,.8); }
+.hero-swipe-controls .hero-slide-bars { left: 50%; right: auto; bottom: calc(16px + var(--safe)); transform: translateX(-50%); background: transparent; border: 0; backdrop-filter: none; }
+.hero-swipe-controls .hero-swipe-arrow { width: 34px; height: 34px; min-width: 0; min-height: 0; border-color: rgba(255,255,255,.38); background: rgba(20,20,20,.15); box-shadow: none; backdrop-filter: blur(5px); }
+.hero-swipe-arrow::before { content: ""; position: absolute; inset: -6px; }
+.hero-swipe-arrow .mi { font-size: 20px; }
+.concierge-hub .concierge-brand-logo { width: 86px; max-width: 100%; justify-self: end; }
+.concierge-ask { align-items: center; }
+.home-questions-head { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; color: var(--background); }
+.home-questions-head h3 { font-size: 16px; line-height: 22px; margin: 0; color: inherit; }
+.home-questions-head span { font-size: 11px; letter-spacing: .08em; font-weight: 700; }
+.concierge-hub .quick-access-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 10px; }
+.concierge-hub .quick-tile { min-height: 85px; padding: 9px 3px; border-color: rgba(248,245,239,.32); color: var(--background); background: rgba(248,245,239,.055); }
+.concierge-hub .quick-tile .mi { color: var(--background); font-size: 23px; }
+.concierge-hub .quick-tile b { font-size: 13px; line-height: 1.3; }
+.concierge-hub .quick-tile:active { background: rgba(248,245,239,.18); }
+.concierge-widget .concierge-launcher { width: 50px; height: 50px; padding: 0; }
+.concierge-widget .concierge-launcher > .mi { font-size: 23px; }
+.concierge-widget .concierge-launcher-caption { font-size: 10px; padding: 2px 6px; top: calc(100% + 4px); }
+.concierge-widget { transition: opacity .16s ease, transform .16s ease; }
+body.is-home:not(.hero-scrolled) .concierge-widget,
+body.reading-down .concierge-widget:not(:focus-within) { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
+body.is-home:not(.hero-scrolled) .concierge-launcher,
+body.reading-down .concierge-widget:not(:focus-within) .concierge-launcher { visibility: hidden; }
+.restaurant-card[id], #galleryCategoryTabs { scroll-margin-top: calc(86px + var(--safe-top)); }
+.restaurant-card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 360px) {
+  .concierge-hub .concierge-intro { grid-template-columns: minmax(0,1fr) 68px; gap: 8px; }
+  .concierge-hub .quick-tile b { font-size: 12px; }
+  .hero-guest-actions .hero-booking { min-width: 88px; padding-inline: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .concierge-widget { transition: none; } }
