@@ -1,4 +1,6 @@
-import {address, booking, brand, categories, codes, galleryIntro, languages, maps, network, photoGroups, rail, sections, station, ui} from './data.js';
+import {appliancePage, applianceRoutes, devices} from './appliances.js';
+import {connectStrip} from './photo-strip.js';
+import {address, booking, brand, categories, codes, languages, maps, network, photoGroups, rail, sections, station, ui} from './data.js';
 import {entranceSteps, guide, travelLabels} from './guide.js';
 import {placeCategories, restaurants, tours} from './local.js';
 import {galleryContent, roomLabels} from './rooms.js';
@@ -19,7 +21,8 @@ let galleryFilter = 0;
 let heroSlide = 0;
 const placeState = {restaurants:{category:'all', query:''}, tours:{category:'all', query:''}};
 const routeAnchors = {booking:'home', entrance:'transport', luggage:'checkin', keycard:'checkin', 'checkin-steps':'checkin', 'checkout-steps':'checkin',
-  'station-walk':'transport', parking:'transport', 'room-devices':'appliances', 'kitchen-devices':'appliances'};
+  'station-walk':'transport', parking:'transport'};
+for (const route of applianceRoutes) routeAnchors[route] = 'appliances';
 const quickRoutes = ['home','gallery','guidebook','restaurants'];
 const quickIcons = ['home','photo_library','menu_book','restaurant'];
 const quickLabels = ['home','rooms','guide','nearby'];
@@ -88,18 +91,10 @@ function staySteps(entry, headings, symbol, id, photos = {}) {
     <ol class="stay-steps">${steps}</ol></article>`;
 }
 
-function applianceGuide() {
-  return `<nav class="guide-switch appliance-switch" aria-label="${sectionName('appliances')}">
-      <a href="#room-devices" data-go="room-devices">${t(ui.roomAppliances)}</a>
-      <a href="#kitchen-devices" data-go="kitchen-devices">${t(categories.kitchen)}</a>
-    </nav>
-    <div class="device-card-stack appliance-spaces">
-      <section id="room-devices"><h3 tabindex="-1">${t(ui.roomAppliances)}</h3>${detail(guide.climate,'ac_unit')}</section>
-      <section id="kitchen-devices"><h3 tabindex="-1">${t(categories.kitchen)}</h3>
-        ${detail(guide.kitchen,'countertops',figure('kitchen-2',t(categories.kitchen)))}
-        ${detail(guide.laundry,'local_laundry_service',figure('kitchen-1',t(guestUI.washerPhoto)))}
-      </section>
-    </div>`;
+function renderAppliances(route) {
+  const panel = $('#appliancePanel');
+  panel.innerHTML = appliancePage(route,t,icon,img);
+  connectStrip(panel);
 }
 
 function entranceGuide() {
@@ -215,6 +210,7 @@ function selectGallery(category) {
 function renderGallery(group, filter) {
   $('#galleryTitle').textContent = group === 'all' ? t(roomLabels.allPhotos) : group ? t(categories[group]) : sectionName('gallery');
   $('#roomGallery').innerHTML = galleryContent(group,t,icon,img);
+  connectStrip($('#roomGallery'));
   selectGallery(filter);
 }
 
@@ -334,8 +330,7 @@ function renderDetails() {
     <div class="arrival-taxi"><p lang="ko">${address[0]}</p><button class="hotel-btn" type="button" data-copy="${escape(address[0])}">${t(ui.copyTaxi)}</button></div>
     <p class="arrival-stairs">${icon('directions_walk')}<span>${t(ui.arrivalStairs)}</span></p>`;
   const contents = {
-    gallery: `<div id="roomGallery"></div><div class="gallery-utilities"><details class="gallery-intro"><summary>${t(ui.aboutStay)} ${icon('expand_more')}</summary><p>${t(galleryIntro)}</p></details>
-      <button class="gallery-chat" type="button" data-open-chat aria-controls="chatPanel" aria-haspopup="dialog">${icon('support_agent')} ${t(ui.concierge)}</button></div>`,
+    gallery: '<div id="roomGallery"></div>',
     checkin: `<div class="checkin-stack">${checkinOverview()}
       ${staySteps(guide.checkin,checkinLabels,'login','checkin-steps',{1:['arrival-5',guestUI.kioskControls,'screen']})}
       ${card(guide.luggage,'luggage',figure('arrival-3',t(guestUI.luggagePhoto)),'luggage')}
@@ -350,7 +345,9 @@ function renderDetails() {
       ${card(guide.parking,'local_parking','','parking')}${nav('airport')}</div>`,
     wifi: `<div class="wifi-stack"><article class="wifi-card wifi-network-section"><h3>Wi-Fi</h3><div class="wifi-network-graphic"><div class="wifi-network-card">${icon('router')}<div><span>Network ID</span><strong>${network}</strong></div><button class="mini-btn" type="button" data-copy="${network}">${t(ui.copy)}</button></div>
       <div class="wifi-network-card featured">${icon('vpn_key')}<div><span>${t(ui.password)}</span><strong class="wifi-password-hint">${t(ui.wifiPasswordHelp)}</strong></div></div></div></article>${card(guide.wifiHelp,'wifi')}</div>`,
-    appliances: applianceGuide(),
+    appliances: `<div id="appliancePanel"></div><div class="ap-print">
+      <h2>${sectionName('appliances')}</h2>${Object.values(devices).map(device =>
+        `<section><h3>${t(device.title)}</h3>${stepList(device)}${device.note ? `<p>${t(device.note)}</p>` : ''}</section>`).join('')}</div>`,
     facilities: `${facilityNav('facilities')}<div class="device-card-stack">${card(guide.kitchen,'countertops',figure('kitchen-1',t(categories.kitchen)))}${nav('appliances')}${nav('rules')}</div>`,
     laundry: `${facilityNav('laundry')}<div class="device-card-stack">${card(guide.laundry,'local_laundry_service',figure('kitchen-1',t(categories.kitchen)))}</div>`,
     trash: `${facilityNav('trash')}<div class="device-card-stack">${card(guide.trash,'delete_sweep',figure('kitchen-3',t(categories.kitchen)))}</div>`,
@@ -359,10 +356,10 @@ function renderDetails() {
     tours: placeScreen('tours'),
     guidebook: `<div class="guidebook-index">${['checkin','airport','transport','wifi','appliances','facilities','rules'].map(id => nav(id)).join('')}<button class="btn primary" type="button" id="printGuide">${icon('print')}${t(ui.print)}</button></div>`,
   };
-  const headers = {gallery:'gallery-head',checkin:'checkin-hero',transport:'transport-hero',airport:'transport-hero','airport-arrival':'transport-hero','airport-departure':'transport-hero',facilities:'guide-detail-hero facilities-hero',restaurants:'restaurants-hero',tours:'restaurants-hero tours-hero',wifi:'wifi-hero',appliances:'guide-detail-hero appliances-hero',laundry:'guide-detail-hero laundry-hero',trash:'guide-detail-hero trash-hero',rules:'guide-detail-hero rules-hero',guidebook:'guidebook-hero'};
-  const screenClasses = {gallery:'gallery-screen',transport:'transport-screen',airport:'transport-screen','airport-arrival':'transport-screen','airport-departure':'transport-screen',facilities:'guide-detail-screen',restaurants:'restaurants-screen',tours:'restaurants-screen tours-screen',wifi:'wifi-screen',appliances:'guide-detail-screen',laundry:'guide-detail-screen',trash:'guide-detail-screen',rules:'guide-detail-screen rules-screen',guidebook:'guidebook-screen'};
+  const headers = {gallery:'gallery-head',checkin:'checkin-hero',transport:'transport-hero',airport:'transport-hero','airport-arrival':'transport-hero','airport-departure':'transport-hero',facilities:'guide-detail-hero facilities-hero',restaurants:'restaurants-hero',tours:'restaurants-hero tours-hero',wifi:'wifi-hero',laundry:'guide-detail-hero laundry-hero',trash:'guide-detail-hero trash-hero',rules:'guide-detail-hero rules-hero',guidebook:'guidebook-hero'};
+  const screenClasses = {gallery:'gallery-screen',transport:'transport-screen',airport:'transport-screen','airport-arrival':'transport-screen','airport-departure':'transport-screen',facilities:'guide-detail-screen',restaurants:'restaurants-screen',tours:'restaurants-screen tours-screen',wifi:'wifi-screen',appliances:'appliance-guide',laundry:'guide-detail-screen',trash:'guide-detail-screen',rules:'guide-detail-screen rules-screen',guidebook:'guidebook-screen'};
   $('#detailScreens').innerHTML = Object.entries(contents).map(([id,content]) => `<section class="screen ${screenClasses[id] || ''}" data-screen="${id}" aria-labelledby="${id}Title" hidden>
-    <article class="${headers[id]}"><p class="section-kicker">${sections[id][1]}</p><h2 class="page-title" id="${id}Title" tabindex="-1">${sectionName(id)}</h2><p class="screen-summary">${t(sections[id][3])}</p></article>${content}</section>`).join('');
+    ${headers[id] ? `<article class="${headers[id]}"><p class="section-kicker">${sections[id][1]}</p><h2 class="page-title" id="${id}Title" tabindex="-1">${sectionName(id)}</h2><p class="screen-summary">${t(sections[id][3])}</p></article>` : ''}${content}</section>`).join('');
   renderPlaceCards('restaurants');
   renderPlaceCards('tours');
 }
@@ -420,6 +417,7 @@ function restoreRoute({moveFocus = false, saved = null} = {}) {
   const route = getRoute();
   const next = getScreen();
   const group = route.startsWith('gallery-') ? route.slice(8) : null;
+  if (next === 'appliances') renderAppliances(route);
   if (next === 'gallery') {
     renderGallery(group,saved?.galleryFilter ?? 0);
   }
@@ -484,7 +482,7 @@ function selectLanguage(code) {
   language = code;
   try { localStorage.setItem('extay-chungmuro-language', language); } catch {}
   render();
-  if (screen === 'gallery' || Object.hasOwn(routeAnchors,getRoute())) restoreRoute({saved:{galleryFilter}});
+  if (screen === 'gallery' || screen === 'appliances' || Object.hasOwn(routeAnchors,getRoute())) restoreRoute({saved:{galleryFilter}});
 }
 
 history.scrollRestoration = 'manual';

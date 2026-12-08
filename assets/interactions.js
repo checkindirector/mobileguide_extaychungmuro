@@ -113,7 +113,10 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     setZoom(1);
   }
   function openPhoto(trigger) {
-    const group = trigger.hasAttribute('data-gallery-photo') ? all('.room-album:not([hidden]) [data-gallery-photo]') : [trigger];
+    const strip = trigger.closest('.strip-track');
+    let group = [trigger];
+    if (strip) group = all('[data-photo]',strip);
+    else if (trigger.hasAttribute('data-gallery-photo')) group = all('.room-album:not([hidden]) [data-gallery-photo]');
     photos = group.map(node => ({name:node.dataset.galleryPhoto || node.dataset.photo, caption:node.dataset.caption}));
     openModal('photo',trigger);
     showPhoto(group.indexOf(trigger));

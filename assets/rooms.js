@@ -1,7 +1,10 @@
-import {categories, photoGroups, ui} from './data.js';
+import {photoStrip} from './photo-strip.js';
+import {categories, galleryIntro, photoGroups, ui} from './data.js';
 import {guestUI} from './guest-extras.js';
 
 export const roomLabels = {
+  stairs: ['계단에서 바라본 라운지','Lounge from the stairs','階段から見たラウンジ','从楼梯俯瞰休息区','從樓梯俯瞰交誼廳'],
+  table: ['라운지 테이블','Lounge table','ラウンジのテーブル','休息区长桌','交誼廳長桌'],
   browse: ['객실별 사진','View rooms','客室別の写真','按房型查看','按房型查看'],
   back: ['객실 목록으로','All rooms','客室一覧へ','返回客房列表','返回客房清單'],
   spaces: ['공용 공간과 입구','Shared spaces & entrance','共用スペースと入口','公共空间与入口','公共空間與入口'],
@@ -59,14 +62,6 @@ export const rooms = {
   },
 };
 
-const signs = ['<svg class="room-sign" width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" focusable="false"><g id="room-sign-woman"><circle cx="10" cy="4" r="2.6"/><path d="m2 19 3.1-8.2a3 3 0 0 1 2.8-2h4.2a3 3 0 0 1 2.8 2L18 19M8 14l-3.1 9.6h10.2L12 14M8 24v8m4-8v8"/></g></svg>', '<svg class="room-sign" width="41" height="34" viewBox="0 0 41 34" aria-hidden="true" focusable="false"><use href="#room-sign-woman"/><g transform="translate(21)"><circle cx="10" cy="4" r="2.6"/><path d="M3.5 19v-6.6a3.6 3.6 0 0 1 3.6-3.6h5.8a3.6 3.6 0 0 1 3.6 3.6V19M6.7 14v18m6.6-18v18M10 21v11"/></g></svg>'];
-const beds = {
-  single: '<svg class="room-bed" viewBox="0 0 70 48" width="70" height="48" aria-hidden="true" focusable="false"><path d="M21 25V12a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v13M21 23h24l5 12H16l5-12ZM16 35v5h34v-5M18 40v3m30-3v3"/><rect x="26" y="15" width="14" height="6" rx="2"/><path d="M19 29h28"/></svg>',
-  double: '<svg class="room-bed" viewBox="0 0 70 48" width="70" height="48" aria-hidden="true" focusable="false"><path d="M13 25V12a2 2 0 0 1 2-2h39a2 2 0 0 1 2 2v13M13 23h43l6 12H7l6-12ZM7 35v5h55v-5M10 40v3m49-3v3"/><rect x="17" y="15" width="15" height="6" rx="2"/><rect x="36" y="15" width="15" height="6" rx="2"/><path d="M10 29h49"/></svg>',
-  bunk: '<svg class="room-bed" viewBox="0 0 70 48" aria-hidden="true"><path d="M7 4v40M63 4v40M7 15h56v5H7zm0 19h56v5H7zM44 5v38M55 5v38M44 26h11M44 10h11"/><rect x="11" y="10" width="16" height="5" rx="2"/><rect x="11" y="29" width="16" height="5" rx="2"/></svg>',
-};
-beds.bedding = beds.double + beds.double;
-
 // Lead with the beds or the entrance and pair photos of similar proportions.
 const order = {
   suite: [3,1,2,4,5], deluxe: [2,1,3], double: [2,1,3], capsule: [4,1,2,3],
@@ -85,19 +80,26 @@ function spaceLinks(t, current) {
     `<a href="#gallery-${id}" data-go="gallery-${id}" ${id === current ? 'aria-current="page"' : ''}>${t(label(id))}</a>`).join('')}</nav>`;
 }
 
-function roomIndex(t, icon) {
+function roomIndex(t, icon, img) {
   const card = id => {
     const {bed,capacity} = rooms[id];
     const name = id === 'capsule' ? roomLabels.pod : categories[id];
     return `<a class="room-choice" href="#gallery-${id}" data-go="gallery-${id}">
-      ${icon('chevron_right')}<span class="room-beds">${beds[bed]}</span>
-      <strong>${t(name)}</strong><small>${t(roomLabels[bed])}</small>
-      <small>${capacity === 1 ? t(roomLabels.oneGuest) : t(roomLabels.maxGuests).replace('{n}',capacity)}</small></a>`;
+      <img src="${img(album(id)[0],true)}" alt="" loading="lazy">
+      <span><strong>${t(name)}</strong><small>${t(roomLabels[bed])}</small>
+      <small>${capacity === 1 ? t(roomLabels.oneGuest) : t(roomLabels.maxGuests).replace('{n}',capacity)}</small></span>
+      ${icon('chevron_right')}</a>`;
   };
-  const group = (heading, bath, ids, sign) => `<section class="room-group">
-    <h3>${sign}<span>${t(heading)} <small>(${t(bath)})</small></span></h3>${ids.map(card).join('')}</section>`;
-  return `${group(guestUI.womenOnly, guestUI.sharedBath, ['capsule'], signs[0])}
-    ${group(guestUI.privateRooms, guestUI.privateBath, ['suite','premium','deluxe','double'], signs[1])}
+  const group = (heading,bath,ids) => `<section class="room-group">
+    <h3>${t(heading)} <small>${t(bath)}</small></h3>${ids.map(card).join('')}</section>`;
+  const tour = [
+    ['lounge-3',categories.lounge],['lounge-4',roomLabels.stairs],['lounge-2',roomLabels.table],
+    ['lounge-1',categories.lounge],['kitchen-2',categories.kitchen],
+  ];
+  return `${photoStrip(tour,t,img)}
+    <p class="room-lead">${t(galleryIntro)}</p>
+    ${group(guestUI.privateRooms,guestUI.privateBath,['suite','premium','deluxe','double'])}
+    ${group(guestUI.womenOnly,guestUI.sharedBath,['capsule'])}
     <h3 class="space-title">${t(roomLabels.spaces)}</h3>${spaceLinks(t)}`;
 }
 
@@ -117,7 +119,7 @@ function photoSection(title, photos, img, t) {
 }
 
 export function galleryContent(group, t, icon, img) {
-  if (!group) return roomIndex(t,icon);
+  if (!group) return roomIndex(t,icon,img);
   const room = rooms[group];
   const shared = group === 'capsule';
   const back = `<a class="room-back" href="#gallery" data-go="gallery">${icon('arrow_back')}${t(roomLabels.back)}</a>`;

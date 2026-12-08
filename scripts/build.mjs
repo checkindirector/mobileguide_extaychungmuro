@@ -1,3 +1,4 @@
+import {applianceLabels, devices} from '../assets/appliances.js';
 import assert from 'node:assert/strict';
 import {access, cp, mkdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,17 @@ const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
 };
-for (const value of [...Object.values(ui), ...Object.values(roomLabels), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
+for (const value of [...Object.values(ui), ...Object.values(roomLabels), ...Object.values(applianceLabels), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
+for (const device of Object.values(devices)) {
+  verifyLocales(device.title);
+  if (device.quick) verifyLocales(device.quick);
+  if (device.note) verifyLocales(device.note);
+  device.steps.forEach(verifyLocales);
+  for (const [name,caption] of device.photos) {
+    verifyLocales(caption);
+    await access(resolve(root,`assets/images/${name}.webp`));
+  }
+}
 for (const [id,room] of Object.entries(rooms)) {
   verifyLocales(room.description);
   assert(photoGroups[id] && roomLabels[room.bed] && room.capacity > 0);

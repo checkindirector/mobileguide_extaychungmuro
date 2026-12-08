@@ -24,8 +24,8 @@ export const restaurants = [
   {
     category:'cafe',
     id:'coffee-hanyakbang', photoCredit:["Naver Blog · j_y_j_y_j_y","https://blog.naver.com/j_y_j_y_j_y/224505252157"],
-    name:['커피한약방','Coffee Hanyakbang','コーヒーハニャクバン','咖啡韩药房','咖啡韓藥房'],
-    address:'서울 중구 삼일대로12길 16-6', official:'https://love.seoul.go.kr/articles/5697',
+    name:['커피한약방 을지로 본점','Coffee Hanyakbang · Euljiro','コーヒーハニャクバン 乙支路本店','咖啡韩药房 乙支路总店','咖啡韓藥房 乙支路本店'],
+    address:'서울 중구 삼일대로12길 16-6', naver:'https://m.place.naver.com/restaurant/1614417324/home', official:'https://korean.visitseoul.net/restaurants/coffeehanyakbang/KOPyiaqhs',
     text:['옛 한약방을 떠올리게 하는 을지로 골목의 커피집입니다.','An Euljiro alley café styled like an old herbal medicine shop.','昔の漢方薬店を思わせる乙支路の路地のカフェです。','藏在乙支路小巷，装潢仿传统韩药铺的咖啡馆。','藏在乙支路巷內，裝潢仿傳統韓藥鋪的咖啡館。'],
   },
 ];

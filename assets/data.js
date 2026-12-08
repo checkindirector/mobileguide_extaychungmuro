@@ -79,8 +79,6 @@ export const ui = {
   book: ['객실 예약','Book your stay','客室を予約','预订住宿','預訂住宿'],
   airbnbRoom: ['더블룸 D2','Double room D2','ダブルルーム D2','双人房 D2','雙人房 D2'],
   capsuleNote: ['캡슐룸은 여성 전용입니다.','Capsule rooms are for women only.','カプセルルームは女性専用です。','胶囊房仅限女性入住。','膠囊房僅限女性入住。'],
-  aboutStay: ['숙소 소개','About the hostel','宿泊施設について','旅舍简介','旅舍簡介'],
-  concierge: ['컨시어지','Concierge','コンシェルジュ','住客问答','住客問答'],
   copyTaxi: ['택시용 주소 복사','Copy address for taxi','タクシー用の住所をコピー','复制出租车用地址','複製計程車用地址'],
   arrivalStairs: ['계단을 이용해 주세요. 엘리베이터는 없습니다.','Access is by stairs. There is no elevator.','階段をご利用ください。エレベーターはありません。','请走楼梯。楼内无电梯。','請走樓梯。樓內無電梯。'],
   naver: ['네이버 지도','Naver Map','Naverマップ','Naver 地图','Naver 地圖'],
@@ -118,4 +116,10 @@ const photoCounts = { suite:5, premium:4, deluxe:3, double:3, capsule:4, lounge:
 export const photoGroups = Object.fromEntries(Object.entries(photoCounts).map(([group, count]) => [
   group, Array.from({length:count}, (_, index) => `${group}-${index+1}`),
 ]));
-export const galleryIntro = ['충무로에서 쉬어가는 아늑한 호스텔입니다. 캡슐 투숙객은 공용 욕실을 이용하고 일반 객실에는 각각 전용 욕실이 있습니다. 라운지와 주방은 투숙객이 함께 이용합니다.', 'A cozy hostel in Chungmuro. Capsule guests use a shared bathroom, and each private room has its own bathroom. The lounge and kitchen are shared by guests.', '忠武路にある居心地の良いホステルです。カプセルには共用バスルーム、個室には専用バスルームがあります。ラウンジとキッチンは共用です。', '位于忠武路的温馨旅舍。胶囊床位住客使用共用浴室，独立客房各有浴室。休息区和厨房供住客共用。', '位於忠武路的溫馨旅舍。膠囊床位旅客使用共用浴室，獨立客房各有浴室。交誼廳與廚房供旅客共用。'];
+export const galleryIntro = [
+  '붉은 계단 아래 라운지에는 벽난로 앞에 긴 테이블이 놓여 있어요. 라운지와 주방은 모든 투숙객이 함께 이용합니다. 일반 객실에는 전용 욕실이 있고, 여성 전용 캡슐은 별도의 공용 욕실을 사용합니다.',
+  'Take a seat at the long table by the fireplace, just below the red stairs. The lounge and kitchen are open to all guests. Private rooms have en suite bathrooms. Women-only capsules share a separate bathroom.',
+  '赤い階段を下りると、暖炉の前に長いテーブルがあるラウンジが広がります。ラウンジとキッチンは皆様でご利用ください。個室は専用バスルーム付きで、女性専用カプセルには専用の共用バスルームがあります。',
+  '红色楼梯下，壁炉旁的长桌是大家休息的地方。所有住客均可使用休息区和公共厨房。独立客房设有专用浴室，女性专用胶囊的住客共用另一间浴室。',
+  '紅色樓梯下，壁爐旁的長桌是大家休息的地方。所有旅客均可使用交誼廳和共用廚房。獨立客房附專用浴室，女性專用膠囊的旅客共用另一間浴室。',
+];
