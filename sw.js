@@ -1,4 +1,4 @@
-const key = 'extay-chungmuro-v7';
+const key = 'extay-chungmuro-v8';
 const shell = [
   '/', '/assets/reference.css', '/assets/styles.css', '/assets/app.js',
   '/assets/interactions.js', '/assets/data.js', '/assets/guide.js', '/assets/local.js',

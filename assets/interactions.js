@@ -218,11 +218,15 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!event.target.closest('#homeLanguage')) toggleLanguage(false);
-    if (event.target.closest('a[data-booking]') && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    const routeLink = event.target.closest('a[data-go], a[data-booking]');
+    if (routeLink && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      const route = routeLink.dataset.go || 'booking';
+      if (!hasRoute(route)) return;
       event.preventDefault();
       closeModal(false);
-      navigate('booking');
+      navigate(route);
       scheduleSlides();
+      if (route === 'home') $('.brand-home').focus({preventScroll:true});
       return;
     }
     if (!button) {

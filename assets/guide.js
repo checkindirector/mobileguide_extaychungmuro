@@ -42,6 +42,39 @@ export const guide = {
     title: ['김포공항에서','From Gimpo Airport','金浦空港から','从金浦机场出发','從金浦機場出發'],
     text: ['공항철도 일반열차로 서울역까지 이동한 뒤, 4호선으로 환승해 충무로역에서 내립니다.','Take an all-stop Airport Railroad train to Seoul Station, then transfer to Line 4 and alight at Chungmuro.','空港鉄道の一般列車でソウル駅へ。4号線に乗り換えて忠武路駅で下車します。','乘机场铁路普通列车至首尔站，再换乘4号线至忠武路站。','搭機場鐵路普通列車至首爾站，再轉乘4號線至忠武路站。'],
   },
+  toIncheon: {
+    title: ['공항철도 · 지하철','Airport Railroad & subway','空港鉄道・地下鉄','机场铁路与地铁','機場鐵路與地鐵'],
+    steps: [
+      ['충무로역에서 지하철 4호선을 타고 서울역에서 내립니다.','Take subway Line 4 from Chungmuro to Seoul Station.','忠武路駅で地下鉄4号線に乗り、ソウル駅で降ります。','从忠武路站搭乘地铁4号线到首尔站。','從忠武路站搭乘地鐵4號線到首爾站。'],
+      ['서울역에서 공항철도 일반열차 또는 직통열차로 환승하고 항공편에 맞는 터미널에서 하차합니다.','At Seoul Station, change to an all-stop or express Airport Railroad train and get off at your flight terminal.','ソウル駅で空港鉄道の一般列車または直通列車に乗り換え、利用するターミナルで降ります。','在首尔站换乘机场铁路普通列车或直达列车，在航班对应的航站楼下车。','在首爾站轉乘機場鐵路普通列車或直達列車，在航班對應的航廈下車。'],
+    ],
+  },
+  toGimpo: {
+    title: ['공항철도 · 지하철','Airport Railroad & subway','空港鉄道・地下鉄','机场铁路与地铁','機場鐵路與地鐵'],
+    text: ['충무로역에서 4호선을 타고 서울역으로 이동한 뒤 공항철도 일반열차로 환승해 김포공항역에서 내립니다.','Take Line 4 from Chungmuro to Seoul Station, then transfer to an all-stop Airport Railroad train for Gimpo Airport.','忠武路駅から4号線でソウル駅へ行き、空港鉄道の一般列車に乗り換えて金浦空港駅で降ります。','从忠武路站搭乘4号线到首尔站，再换乘机场铁路普通列车到金浦机场站。','從忠武路站搭乘4號線到首爾站，再轉乘機場鐵路普通列車到金浦機場站。'],
+  },
+  airportBusIn: {
+    title: ['공항버스 6015 · 6001','Airport bus 6015 or 6001','空港バス 6015・6001','机场巴士 6015 或 6001','機場巴士 6015 或 6001'],
+    steps: [
+      ['6015번은 제1터미널 1층 5B-2 또는 제2터미널 지하 1층 28번에서 타고, PJ호텔(충무로역)에서 내립니다. 정류장은 충무로역 8번 출구 쪽입니다.','Board 6015 at Terminal 1, level 1, stop 5B-2 or at Terminal 2, level B1, stop 28. Get off at PJ Hotel (Chungmuro Station), near Exit 8.','6015番は第1ターミナル1階5B-2、または第2ターミナル地下1階28番から乗車。忠武路駅8番出口側のPJホテル（忠武路駅）で降ります。','6015路从第1航站楼1层5B-2或第2航站楼地下1层28号站台出发，在忠武路站8号出口附近的PJ酒店（忠武路站）下车。','6015路從第1航廈1樓5B-2或第2航廈地下1樓28號月台出發，在忠武路站8號出口附近的PJ飯店（忠武路站）下車。'],
+      ['6001번은 제1터미널 1층 5B-4 또는 제2터미널 지하 1층 29번에서 타고, 충무로역 2번 출구 앞 정류장(02153)에서 내립니다.','Board 6001 at Terminal 1, level 1, stop 5B-4 or at Terminal 2, level B1, stop 29. Get off at Chungmuro Station, by Exit 2 (stop 02153).','6001番は第1ターミナル1階5B-4、または第2ターミナル地下1階29番から乗車。忠武路駅2番出口前（02153）で降ります。','6001路从第1航站楼1层5B-4或第2航站楼地下1层29号站台出发，在忠武路站2号出口前的02153站下车。','6001路從第1航廈1樓5B-4或第2航廈地下1樓29號月台出發，在忠武路站2號出口前的02153站下車。'],
+    ],
+  },
+  airportBusOut: {
+    title: ['공항버스 6015 · 6001','Airport bus 6015 or 6001','空港バス 6015・6001','机场巴士 6015 或 6001','機場巴士 6015 或 6001'],
+    steps: [
+      ['충무로역 8번 출구 쪽 PJ호텔(충무로역) 정류장(02679)에서 공항행 6015번 또는 6001번을 탑니다.','Take the airport-bound 6015 or 6001 from PJ Hotel (Chungmuro Station), stop 02679, near Exit 8.','忠武路駅8番出口側のPJホテル（忠武路駅）停留所（02679）から空港行き6015番または6001番に乗ります。','在忠武路站8号出口附近的PJ酒店（忠武路站）02679站搭乘前往机场的6015路或6001路。','在忠武路站8號出口附近的PJ飯店（忠武路站）02679站搭乘前往機場的6015路或6001路。'],
+      ['두 노선 모두 인천공항 제1터미널을 거쳐 제2터미널로 갑니다. 탑승할 때 기사에게 이용할 터미널을 알려 주세요.','Both routes stop at Terminal 1 before Terminal 2. Tell the driver which terminal you need when boarding.','どちらも仁川空港第1ターミナルを経由して第2ターミナルへ行きます。乗車時に利用するターミナルを運転手に伝えてください。','两条路线均先到仁川机场第1航站楼，再到第2航站楼。上车时请告知司机所需的航站楼。','兩條路線均先到仁川機場第1航廈，再到第2航廈。上車時請告知司機所需的航廈。'],
+    ],
+  },
+  airportTaxiIn: {
+    title: ['택시','Taxi','タクシー','出租车','計程車'],
+    text: ['공항의 공식 택시 승차장에서 탑승해 기사에게 숙소 주소를 보여 주세요. 찰찰보리식빵 건물 옆 골목으로 들어오시면 됩니다.','Use the airport taxi rank and show the driver the property address. The hostel entrance is in the alley beside the barley bread shop.','空港のタクシー乗り場から乗車し、運転手に宿の住所を見せてください。入口は麦パン店の横の路地にあります。','请从机场正规出租车乘车处上车并向司机出示住宿地址。入口位于大麦吐司店旁的小巷内。','請從機場正式計程車乘車處上車並向司機出示住宿地址。入口位於大麥吐司店旁的小巷內。'],
+  },
+  airportTaxiOut: {
+    title: ['택시','Taxi','タクシー','出租车','計程車'],
+    text: ['큰길의 퇴계로 238 찰찰보리식빵 건물 앞을 승차 위치로 지정하고, 기사에게 공항과 터미널을 알려 주세요.','Set the pickup point at the barley bread shop at 238 Toegye-ro on the main road. Tell the driver your airport and terminal.','大通りの退渓路238の麦パン店前を乗車場所に指定し、運転手に空港とターミナルを伝えてください。','请将大路上退溪路238号的大麦吐司店门前设为上车点，并告知司机机场和航站楼。','請將大路上退溪路238號的大麥吐司店門前設為上車點，並告知司機機場和航廈。'],
+  },
   climate: {
     title: ['객실 냉난방','Room climate control','客室の冷暖房','客房空调','客房空調'],
     text: ['객실에 비치된 에어컨 리모컨으로 전원과 온도를 조절하세요. 체크아웃할 때는 전원을 꺼 주세요.','Use the air conditioner remote in your room to adjust power and temperature. Switch it off at check-out.','客室のエアコンリモコンで電源と温度を調整してください。チェックアウト時は電源を切ってください。','请使用客房空调遥控器调整电源和温度，退房时请关闭。','請使用客房空調遙控器調整電源和溫度，退房時請關閉。'],
@@ -77,6 +110,14 @@ export const guide = {
 };
 
 export const travelLabels = {
+  direction: ['이동 방향','Direction','移動方向','出行方向','出行方向'],
+  chooseAirport: ['이용 공항','Select an airport','利用空港','选择机场','選擇機場'],
+  incheon: ['인천공항','Incheon Airport','仁川空港','仁川机场','仁川機場'],
+  gimpo: ['김포공항','Gimpo Airport','金浦空港','金浦机场','金浦機場'],
+  train: ['공항철도 · 지하철','Airport Railroad & subway','空港鉄道・地下鉄','机场铁路与地铁','機場鐵路與地鐵'],
+  airportBack: ['이동 방향 다시 선택','Choose another direction','移動方向を選び直す','重新选择出行方向','重新選擇出行方向'],
+  railInfo: ['공항철도 공식 노선도','Official AREX route map','空港鉄道公式路線図','机场铁路官方线路图','機場鐵路官方路線圖'],
+  busInfo: ['공식 노선·시간표','Official route & schedule','公式路線・時刻表','官方线路与时刻表','官方路線與時刻表'],
   allStop: ['일반열차 시간표','All-stop train timetable','一般列車の時刻表','普通列车时刻表','普通列車時刻表'],
   express: ['직통열차 시간표','Express train timetable','直通列車の時刻表','直达列车时刻表','直達列車時刻表'],
   kioskPhoto: ['체크인 키오스크','Check-in kiosk','チェックイン端末','入住自助机','入住自助機'],

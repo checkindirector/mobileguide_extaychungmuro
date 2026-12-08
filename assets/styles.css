@@ -243,3 +243,71 @@ body.is-home:not(.hero-scrolled) .concierge-widget { bottom: calc(70px + var(--s
   }
   .guide-card, .guide-device, .transport-card { break-inside: avoid; }
 }
+
+.trip-choices { display: grid; gap: 12px; padding: 16px var(--page-gutter); }
+.trip-choice {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.trip-choice-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--signature); }
+.trip-choice strong, .trip-choice small { display: block; }
+.trip-choice small { margin-top: 4px; color: var(--muted); line-height: 1.5; }
+.trip-methods { display: grid; gap: 12px; }
+.airport-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.airport-picker legend { margin-bottom: 8px; font-weight: 700; }
+.airport-picker label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14px;
+  cursor: pointer;
+}
+.airport-picker label:has(input:checked) { border-color: var(--signature); background: var(--soft); }
+.airport-picker input { margin: 0; accent-color: var(--signature); }
+.airport-picker small { color: var(--muted); }
+.trip-options:has(input[value="icn"]:checked) [data-airport-option="gmp"],
+.trip-options:has(input[value="gmp"]:checked) [data-airport-option="icn"] { display: none; }
+.guide-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px var(--page-gutter) 0; }
+.guide-switch a, .checkin-overview a {
+  display: grid;
+  min-height: 44px;
+  place-content: center;
+  padding: 8px 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.guide-switch a[aria-current="page"] { background: var(--signature); color: #fff; border-color: var(--signature); }
+.facilities-hero {
+  background-image: linear-gradient(rgba(20,20,20,.2), rgba(20,20,20,.75)), url("images/kitchen-1.webp");
+  background-position: center;
+}
+.checkin-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.checkin-overview a { min-height: 68px; gap: 3px; }
+.checkin-overview .mi { margin-inline: auto; font-size: 18px; }
+.checkin-overview strong { color: var(--signature); }
+.appliance-spaces > section > h3 { margin: 0 0 8px; font-size: 17px; }
+.appliance-spaces > section .device { margin-top: 0; }
+.menu-booking { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
