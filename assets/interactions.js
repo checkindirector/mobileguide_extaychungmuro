@@ -18,6 +18,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   setHero, getHero, selectGallery, filterPlaces, searchPlaces}) {
   const modals = {
     menu: ['#menuPanel','#menuBackdrop','#closeMenu','#menuTop'],
+    booking: ['#bookingPanel','#bookingBackdrop','#closeBooking'],
     chat: ['#chatPanel','#chatBackdrop','#chatInput','#openChatFab'],
     photo: ['#imageLightbox','#imageLightboxBackdrop','#closeImageLightbox'],
   };
@@ -57,6 +58,10 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     if (opener) $(opener).setAttribute('aria-expanded','true');
     document.body.classList.add('has-modal');
     $(focus).focus({preventScroll:true});
+  }
+  function openBooking(trigger) {
+    const opener = activeModal ? returnFocus : trigger;
+    openModal('booking',opener);
   }
   function toggleLanguage(visible, restore = false) {
     $('#homeLangMenu').hidden = !visible;
@@ -223,6 +228,10 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       const route = routeLink.dataset.go || 'booking';
       if (!hasRoute(route)) return;
       event.preventDefault();
+      if (route === 'booking') {
+        openBooking(routeLink);
+        return;
+      }
       closeModal(false);
       navigate(route);
       scheduleSlides();
@@ -234,7 +243,9 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       return;
     }
     const {id, dataset} = button;
-    if (dataset.go && hasRoute(dataset.go)) {
+    if (dataset.go === 'booking') {
+      openBooking(button);
+    } else if (dataset.go && hasRoute(dataset.go)) {
       closeModal(false);
       navigate(dataset.go);
       scheduleSlides();
@@ -265,6 +276,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
         menuTop: () => openModal('menu',button),
         closeMenu: () => closeModal(),
         closeChat: () => closeModal(),
+        closeBooking: () => closeModal(),
         closeImageLightbox: () => closeModal(),
         homeLangToggle: () => toggleLanguage($('#homeLangMenu').hidden),
         openChatFab: () => { ensureGreeting(); openModal('chat',button); },

@@ -60,9 +60,9 @@
           <div class="hero-swipe-controls" id="heroControls"></div>
           <div class="hero-panel">
             <p class="eyebrow" lang="en">A TRAVEL TO EXPERIENCE ENJOY</p>
-            <h1 class="hero-title" id="heroTitle" lang="en">EXTAY MANSION<br>CHUNGMURO</h1>
+            <h1 class="hero-title" id="heroTitle" lang="en" aria-label="EXTAY MANSION CHUNGMURO">EXTAY MANSION<br><span class="hero-branch">CHUNGMURO</span></h1>
             <div class="hero-guest-actions">
-              <a class="hero-booking" id="heroBooking" href="#booking" data-booking>객실 예약</a>
+              <a class="hero-booking" id="heroBooking" href="#booking" data-booking aria-haspopup="dialog" aria-controls="bookingPanel">객실 예약</a>
               <button class="scroll-cue" type="button" data-scroll-target="#quickAccess" lang="en">SCROLL<span class="mi" aria-hidden="true">keyboard_arrow_down</span></button>
             </div>
           </div>
@@ -73,12 +73,18 @@
       <div id="detailScreens"></div>
     </main>
   </div>
+  <nav class="quick-nav" id="quickNav"></nav>
   <div class="menu-backdrop" id="menuBackdrop"></div>
   <aside class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
     <div class="menu-panel-head"><img class="menu-panel-logo" src="/assets/images/extay-logo.svg" alt="EXTAY"><button class="icon-btn" id="closeMenu" type="button" aria-label="닫기"><span class="mi" aria-hidden="true">close</span></button></div>
     <nav class="menu-nav" id="menuNav"></nav>
-    <div class="menu-footer-note"><span>EXTAY MANSION CHUNGMURO</span><small>SEOUL, KOREA</small><a class="menu-booking" href="#booking" data-booking id="menuBookingLabel"></a></div>
+    <div class="menu-footer-note"><span>EXTAY MANSION CHUNGMURO</span><small>SEOUL, KOREA</small><a class="menu-booking" href="#booking" data-booking id="menuBookingLabel" aria-haspopup="dialog" aria-controls="bookingPanel"></a></div>
   </aside>
+  <div class="chat-backdrop" id="bookingBackdrop"></div>
+  <section class="booking-panel" id="bookingPanel" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" inert>
+    <header class="booking-head"><h2 id="bookingTitle"></h2><button class="icon-btn" id="closeBooking" type="button"><span class="mi" aria-hidden="true">close</span></button></header>
+    <div id="bookingOptions"></div>
+  </section>
   <div class="image-lightbox-backdrop" id="imageLightboxBackdrop"></div>
   <section class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" inert>
     <button class="image-lightbox-close" id="closeImageLightbox" type="button" aria-label="닫기"><span class="mi" aria-hidden="true">close</span></button>

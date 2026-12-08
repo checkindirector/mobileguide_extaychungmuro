@@ -30,31 +30,31 @@ export const restaurants = [
 export const tours = [
   {
     category:'sights', host:true,
-    name:['N서울타워','N Seoul Tower','Nソウルタワー','N首尔塔','N首爾塔'],
+    id:'n-seoul-tower', name:['N서울타워','N Seoul Tower','Nソウルタワー','N首尔塔','N首爾塔'],
     address:'서울 용산구 남산공원길 105', official:'https://www.nseoultower.co.kr/',
     text:['남산 정상에서 서울 도심을 내려다볼 수 있는 전망대입니다.','An observatory with views over central Seoul from the top of Namsan.','南山の頂上からソウル中心部を眺められる展望台です。','位于南山山顶，可俯瞰首尔市中心的观景台。','位於南山山頂，可俯瞰首爾市中心的觀景台。'],
   },
   {
     category:'culture',
-    name:['남산골한옥마을','Namsangol Hanok Village','南山コル韓屋村','南山谷韩屋村','南山谷韓屋村'],
+    id:'hanok', name:['남산골한옥마을','Namsangol Hanok Village','南山コル韓屋村','南山谷韩屋村','南山谷韓屋村'],
     address:'서울 중구 퇴계로34길 28', official:'https://www.hanokmaeul.co.kr/',
     text:['전통 한옥과 정원을 함께 둘러볼 수 있습니다.','Explore traditional Korean houses and gardens.','伝統韓屋と庭園を見学できます。','可以参观传统韩屋和庭园。','可以參觀傳統韓屋和庭園。'],
   },
   {
     category:'markets',
-    name:['중부건어물시장','Jungbu Dried Seafood Market','中部乾物市場','中部干货市场','中部乾貨市場'],
+    id:'jungbu', name:['중부건어물시장','Jungbu Dried Seafood Market','中部乾物市場','中部干货市场','中部乾貨市場'],
     address:'서울 중구 오장동 일대', official:'https://www.jungbumarket.co.kr/',
     text:['건어물과 마른 식재료를 파는 오장동 전통시장입니다.','A traditional Ojang-dong market for dried seafood and ingredients.','乾物を扱う五壮洞の伝統市場です。','五壮洞售卖干海产和干货的传统市场。','五壯洞販售乾海產和乾貨的傳統市場。'],
   },
   {
     category:'culture',
-    name:['동대문디자인플라자','Dongdaemun Design Plaza','東大門デザインプラザ','东大门设计广场','東大門設計廣場'],
+    id:'ddp', name:['동대문디자인플라자','Dongdaemun Design Plaza','東大門デザインプラザ','东大门设计广场','東大門設計廣場'],
     address:'서울 중구 을지로 281', official:'https://www.seoul.go.kr/policy/view.do?id=99&lan=KO',
     text:['곡선형 건축과 전시를 함께 만날 수 있는 동대문 문화 공간입니다.','A cultural hub in Dongdaemun with striking curved architecture and exhibitions.','曲線的な建物と展示を楽しめる東大門の文化施設です。','东大门的文化空间，以流线型建筑和展览著称。','東大門的文化空間，以流線型建築和展覽著稱。'],
   },
   {
     category:'markets',
-    name:['광장시장','Gwangjang Market','広蔵市場','广藏市场','廣藏市場'],
+    id:'gwangjang', name:['광장시장','Gwangjang Market','広蔵市場','广藏市场','廣藏市場'],
     address:'서울 종로구 창경궁로 88', official:'https://korean.visitseoul.net/Tourist-Attractions-list1/광장시장/KOP000286',
     text:['빈대떡과 떡볶이 등 시장 먹거리를 만날 수 있는 전통시장입니다.','A traditional market for street food such as mung bean pancakes and tteokbokki.','緑豆チヂミやトッポッキなどが楽しめる伝統市場です。','可品尝绿豆煎饼和辣炒年糕等小吃的传统市场。','可品嚐綠豆煎餅和辣炒年糕等小吃的傳統市場。'],
   },

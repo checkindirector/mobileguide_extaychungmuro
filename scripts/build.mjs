@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {categories, languages, photoGroups, sections, ui} from '../assets/data.js';
 import {entranceSteps, guide, travelLabels} from '../assets/guide.js';
 import {placeCategories, restaurants, tours} from '../assets/local.js';
+import {guestUI, checkinLabels, checkoutLabels, courses} from '../assets/guest-extras.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
@@ -13,7 +14,12 @@ const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
 };
-for (const value of Object.values(ui)) verifyLocales(value);
+for (const value of [...Object.values(ui), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
+for (const course of courses) {
+  verifyLocales(course.title);
+  verifyLocales(course.note);
+  for (const stop of course.stops) assert(tours.some(tour => tour.id === stop));
+}
 for (const [, ,title,subtitle] of Object.values(sections)) {
   verifyLocales(title);
   verifyLocales(subtitle);
