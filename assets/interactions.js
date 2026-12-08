@@ -113,7 +113,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
     setZoom(1);
   }
   function openPhoto(trigger) {
-    const group = trigger.hasAttribute('data-gallery-photo') ? all('[data-gallery-photo]') : [trigger];
+    const group = trigger.hasAttribute('data-gallery-photo') ? all('.room-album:not([hidden]) [data-gallery-photo]') : [trigger];
     photos = group.map(node => ({name:node.dataset.galleryPhoto || node.dataset.photo, caption:node.dataset.caption}));
     openModal('photo',trigger);
     showPhoto(group.indexOf(trigger));

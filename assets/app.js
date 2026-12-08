@@ -1,6 +1,7 @@
 import {address, booking, brand, categories, codes, galleryIntro, languages, maps, network, photoGroups, rail, sections, station, ui} from './data.js';
 import {entranceSteps, guide, travelLabels} from './guide.js';
 import {placeCategories, restaurants, tours} from './local.js';
+import {galleryContent, roomLabels} from './rooms.js';
 import {installInteractions} from './interactions.js';
 import {guestUI, checkinLabels, checkoutLabels, courses, stationWalkMap} from './guest-extras.js';
 
@@ -14,7 +15,7 @@ const savedLanguage = readLanguage();
 const homeTitle = document.title;
 let language = languages.includes(savedLanguage) ? savedLanguage : 'ko';
 let screen = 'home';
-let gallery = 'all';
+let galleryFilter = 0;
 let heroSlide = 0;
 const placeState = {restaurants:{category:'all', query:''}, tours:{category:'all', query:''}};
 const routeAnchors = {booking:'home', entrance:'transport', luggage:'checkin', keycard:'checkin', 'checkin-steps':'checkin', 'checkout-steps':'checkin',
@@ -87,15 +88,6 @@ function staySteps(entry, headings, symbol, id, photos = {}) {
     <ol class="stay-steps">${steps}</ol></article>`;
 }
 
-function roomComparison() {
-  return `<div class="room-comparison"><table>
-    <caption>${t(guestUI.roomComparison)}</caption>
-    <thead><tr><td></td><th scope="col">${t(guestUI.privateRooms)}</th><th scope="col">${t(categories.capsule)}</th></tr></thead>
-    <tbody><tr><th scope="row">${t(guestUI.bath)}</th><td>${t(guestUI.privateBath)}</td><td>${t(guestUI.sharedBath)}</td></tr>
-      <tr><th scope="row">${t(guestUI.occupancy)}</th><td>${t(guestUI.bookingOccupancy)}</td><td>${t(guestUI.womenOnly)}</td></tr></tbody>
-  </table></div>`;
-}
-
 function applianceGuide() {
   return `<nav class="guide-switch appliance-switch" aria-label="${sectionName('appliances')}">
       <a href="#room-devices" data-go="room-devices">${t(ui.roomAppliances)}</a>
@@ -157,7 +149,7 @@ function renderHome() {
     ['early','event_available',guestUI.early], ['checkout','logout',guestUI.checkoutTime],
     ['luggage','luggage',guide.luggage.title], ['supplies','countertops',guestUI.supplies]
   ];
-  const mosaic = [['lounge-1','lounge'],['hall-1','hall'],['suite-3','suite']];
+  const mosaic = [['suite-3','suite'],['capsule-3','capsule'],['lounge-2','lounge']];
   $('#homeContent').innerHTML = `
     <section class="hotel-section stay-essentials" id="quickAccess">
       <div class="essentials-head"><h2 class="essentials-title">${t(ui.essentials)}</h2></div>
@@ -173,9 +165,10 @@ function renderHome() {
         `<button type="button" class="quick-tile" data-question="${id}" aria-controls="chatPanel" aria-haspopup="dialog">${icon(symbol)}<b>${t(label)}</b></button>`).join('')}</div>
       </div>
     </section>
-    <section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2 lang="en">Stay in<br>Chungmuro.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">${sectionName('gallery')}</p></div>
-      <button type="button" data-go="gallery">${t(ui.viewAll)}</button></div>
-      <div class="previous-gallery-mosaic">${mosaic.map(([name,group]) => `<button type="button" data-go="gallery-${group}"><img src="${img(name,true)}" alt="${t(categories[group])}" loading="lazy"></button>`).join('')}</div>
+    <section class="hotel-section room-preview"><header><h2>${sectionName('gallery')}</h2>
+      <a href="#gallery" data-go="gallery">${t(roomLabels.browse)}${icon('chevron_right')}</a></header>
+      <div class="room-mosaic">${mosaic.map(([name,group]) => `<a href="#gallery-${group}" data-go="gallery-${group}">
+        <img src="${img(name,true)}" alt="" loading="lazy"><span>${t(categories[group])}</span></a>`).join('')}</div>
     </section>
     <section class="hotel-section getting-section">
       <p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">${t(ui.location)}</h2>
@@ -211,19 +204,25 @@ function renderNavigation() {
     <nav class="ota-link-list" aria-label="${t(ui.book)}">${bookingLinks()}</nav><p class="booking-contact">${t(ui.contact)}</p>`;
 }
 
-function renderGallery() {
-  const groups = gallery === 'all' ? Object.keys(photoGroups) : [gallery];
-  $('#galleryCategoryTabs').innerHTML = Object.entries({all:ui.all,...categories}).map(([id,label]) =>
-    `<button class="gallery-category${id === gallery ? ' active' : ''}" type="button" data-category="${id}" aria-pressed="${id === gallery}">${t(label)}</button>`).join('');
-  $('#galleryMagazine').innerHTML = groups.flatMap(group => photoGroups[group].map(name =>
-    `<button class="gallery-magazine-card" type="button" data-gallery-photo="${name}" data-caption="${t(categories[group])}" aria-label="${t(categories[group])} · ${t(ui.photo)}"><img src="${img(name,true)}" alt="${t(categories[group])}" loading="lazy" decoding="async"></button>`)).join('');
+function selectGallery(category) {
+  galleryFilter = Number(category);
+  all('#roomGallery [data-category]').forEach((button,i) => button.setAttribute('aria-pressed', i === galleryFilter));
+  all('#roomGallery .room-album').forEach((album,i) => {
+    album.hidden = galleryFilter !== 0 && galleryFilter !== i + 1;
+  });
+}
+
+function renderGallery(group, filter) {
+  $('#galleryTitle').textContent = group === 'all' ? t(roomLabels.allPhotos) : group ? t(categories[group]) : sectionName('gallery');
+  $('#roomGallery').innerHTML = galleryContent(group,t,icon,img);
+  selectGallery(filter);
 }
 
 const placeData = {restaurants,tours};
 for (const [id,places] of Object.entries(placeData)) {
   for (const place of places) routeAnchors[place.id] = id;
 }
-for (const group of Object.keys(photoGroups)) routeAnchors['gallery-' + group] = 'gallery';
+for (const group of ['all',...Object.keys(photoGroups)]) routeAnchors['gallery-' + group] = 'gallery';
 function renderPlaceCards(id) {
   const {category,query} = placeState[id];
   const needle = query.trim().toLocaleLowerCase(language);
@@ -335,9 +334,8 @@ function renderDetails() {
     <div class="arrival-taxi"><p lang="ko">${address[0]}</p><button class="hotel-btn" type="button" data-copy="${escape(address[0])}">${t(ui.copyTaxi)}</button></div>
     <p class="arrival-stairs">${icon('directions_walk')}<span>${t(ui.arrivalStairs)}</span></p>`;
   const contents = {
-    gallery: `${roomComparison()}<div class="gallery-utilities"><details class="gallery-intro"><summary>${t(ui.aboutStay)} ${icon('expand_more')}</summary><p>${t(galleryIntro)}</p></details>
-      <button class="gallery-chat" type="button" data-open-chat aria-controls="chatPanel" aria-haspopup="dialog">${icon('support_agent')} ${t(ui.concierge)}</button></div>
-      <div class="gallery-category-tabs" id="galleryCategoryTabs" aria-label="${sectionName('gallery')}"></div><div class="gallery-magazine" id="galleryMagazine"></div>`,
+    gallery: `<div id="roomGallery"></div><div class="gallery-utilities"><details class="gallery-intro"><summary>${t(ui.aboutStay)} ${icon('expand_more')}</summary><p>${t(galleryIntro)}</p></details>
+      <button class="gallery-chat" type="button" data-open-chat aria-controls="chatPanel" aria-haspopup="dialog">${icon('support_agent')} ${t(ui.concierge)}</button></div>`,
     checkin: `<div class="checkin-stack">${checkinOverview()}
       ${staySteps(guide.checkin,checkinLabels,'login','checkin-steps',{1:['arrival-5',guestUI.kioskControls,'screen']})}
       ${card(guide.luggage,'luggage',figure('arrival-3',t(guestUI.luggagePhoto)),'luggage')}
@@ -365,7 +363,6 @@ function renderDetails() {
   const screenClasses = {gallery:'gallery-screen',transport:'transport-screen',airport:'transport-screen','airport-arrival':'transport-screen','airport-departure':'transport-screen',facilities:'guide-detail-screen',restaurants:'restaurants-screen',tours:'restaurants-screen tours-screen',wifi:'wifi-screen',appliances:'guide-detail-screen',laundry:'guide-detail-screen',trash:'guide-detail-screen',rules:'guide-detail-screen rules-screen',guidebook:'guidebook-screen'};
   $('#detailScreens').innerHTML = Object.entries(contents).map(([id,content]) => `<section class="screen ${screenClasses[id] || ''}" data-screen="${id}" aria-labelledby="${id}Title" hidden>
     <article class="${headers[id]}"><p class="section-kicker">${sections[id][1]}</p><h2 class="page-title" id="${id}Title" tabindex="-1">${sectionName(id)}</h2><p class="screen-summary">${t(sections[id][3])}</p></article>${content}</section>`).join('');
-  renderGallery();
   renderPlaceCards('restaurants');
   renderPlaceCards('tours');
 }
@@ -424,8 +421,7 @@ function restoreRoute({moveFocus = false, saved = null} = {}) {
   const next = getScreen();
   const group = route.startsWith('gallery-') ? route.slice(8) : null;
   if (next === 'gallery') {
-    gallery = saved?.gallery || group || 'all';
-    renderGallery();
+    renderGallery(group,saved?.galleryFilter ?? 0);
   }
   if (Object.hasOwn(placeData,next)) {
     placeState[next] = saved?.filters || {category:'all',query:''};
@@ -443,14 +439,14 @@ function restoreRoute({moveFocus = false, saved = null} = {}) {
     window.scrollTo({top:saved.y,behavior:'instant'});
     return;
   }
-  const anchor = group ? $('#galleryCategoryTabs') : Object.hasOwn(routeAnchors,route) ? document.getElementById(route) : null;
+  const anchor = Object.hasOwn(routeAnchors,route) ? document.getElementById(route) : null;
   setActiveScreen(getScreen(),{moveFocus:moveFocus && !anchor,scroll:!anchor});
   if (!anchor) return;
   anchor.scrollIntoView({block:'start',behavior:'instant'});
   if (moveFocus) $('[tabindex="-1"],[aria-pressed="true"]',anchor)?.focus({preventScroll:true});
 }
 function rememberPage() {
-  history.replaceState({y:window.scrollY, gallery, filters:placeState[screen]},'');
+  history.replaceState({y:window.scrollY, galleryFilter, filters:placeState[screen]},'');
 }
 function navigate(id) {
   const hash = id === 'home' ? '' : `#${id}`;
@@ -488,7 +484,7 @@ function selectLanguage(code) {
   language = code;
   try { localStorage.setItem('extay-chungmuro-language', language); } catch {}
   render();
-  if (Object.hasOwn(routeAnchors,getRoute())) restoreRoute();
+  if (screen === 'gallery' || Object.hasOwn(routeAnchors,getRoute())) restoreRoute({saved:{galleryFilter}});
 }
 
 history.scrollRestoration = 'manual';
@@ -498,11 +494,7 @@ restoreRoute();
 installInteractions({
   $, all, t, img, ui, guide, entrancePhoto:entranceSteps.gate, network, address, station, sectionName,
   guestUI, rememberPage, getScreen, hasRoute, restoreRoute, navigate, selectLanguage, setHero, getHero:() => heroSlide,
-  selectGallery(category) {
-    gallery = category;
-    renderGallery();
-    all('[data-category]').find(button => button.dataset.category === category)?.focus();
-  },
+  selectGallery,
   filterPlaces(id,category) {
     placeState[id].category = category;
     all(`[data-place-page="${id}"]`).forEach(button => {

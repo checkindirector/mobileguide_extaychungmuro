@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {access, cp, mkdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {roomLabels, rooms} from '../assets/rooms.js';
 import {categories, languages, photoGroups, sections, ui} from '../assets/data.js';
 import {entranceSteps, guide, travelLabels} from '../assets/guide.js';
 import {placeCategories, restaurants, tours} from '../assets/local.js';
@@ -14,7 +15,11 @@ const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
 };
-for (const value of [...Object.values(ui), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
+for (const value of [...Object.values(ui), ...Object.values(roomLabels), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
+for (const [id,room] of Object.entries(rooms)) {
+  verifyLocales(room.description);
+  assert(photoGroups[id] && roomLabels[room.bed] && room.capacity > 0);
+}
 for (const course of courses) {
   verifyLocales(course.title);
   verifyLocales(course.note);

@@ -9,21 +9,21 @@ export const placeCategories = {
 export const restaurants = [
   {
     category:'food', host:true,
-    id:'oooa', photoCredit:["OOOA","https://m.place.naver.com/restaurant/2008867740/menu"],
+    id:'oooa', photoCredit:["Naver Blog · annaazzang17","https://blog.naver.com/annaazzang17/224506304653"],
     name:['OOOA 피자','OOOA Pizza','OOOA ピザ','OOOA 披萨','OOOA 披薩'],
     address:'서울 중구 서애로 2, 1층', naver:'https://naver.me/GwfKOoDp',
     text:['숙소에서 도보 약 1분. 피자를 즐길 수 있는 이탈리안 레스토랑입니다.','An Italian pizza restaurant about a minute’s walk from the hostel.','宿から徒歩約1分のイタリアンピザ店です。','距离旅舍步行约1分钟的意大利披萨餐厅。','距離旅舍步行約1分鐘的義式披薩餐廳。'],
   },
   {
     category:'food',
-    id:'pildong', photoCredit:["Naver Place","https://m.place.naver.com/restaurant/11678838/photo"],
+    id:'pildong', photoCredit:["Naver Blog · hys07199","https://blog.naver.com/hys07199/224417261585"],
     name:['필동면옥','Pildong Myeonok','ピルドンミョノク','笔洞面屋','筆洞麵屋'],
     address:'서울 중구 서애로 26', official:'https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/pildong-myeonok',
     text:['남산골한옥마을 인근의 평양냉면 전문점입니다.','A Pyongyang-style cold noodle restaurant near Namsangol Hanok Village.','南山コル韓屋村近くの平壌冷麺専門店です。','南山谷韩屋村附近的平壤冷面店。','南山谷韓屋村附近的平壤冷麵店。'],
   },
   {
     category:'cafe',
-    id:'coffee-hanyakbang', photoCredit:["Naver Place","https://m.place.naver.com/restaurant/1614417324/menu"],
+    id:'coffee-hanyakbang', photoCredit:["Naver Blog · j_y_j_y_j_y","https://blog.naver.com/j_y_j_y_j_y/224505252157"],
     name:['커피한약방','Coffee Hanyakbang','コーヒーハニャクバン','咖啡韩药房','咖啡韓藥房'],
     address:'서울 중구 삼일대로12길 16-6', official:'https://love.seoul.go.kr/articles/5697',
     text:['옛 한약방을 떠올리게 하는 을지로 골목의 커피집입니다.','An Euljiro alley café styled like an old herbal medicine shop.','昔の漢方薬店を思わせる乙支路の路地のカフェです。','藏在乙支路小巷，装潢仿传统韩药铺的咖啡馆。','藏在乙支路巷內，裝潢仿傳統韓藥鋪的咖啡館。'],
