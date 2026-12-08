@@ -42,6 +42,11 @@ const ids = new Set(Object.keys(sections));
 for (const place of [...restaurants,...tours]) {
   assert(place.id && !ids.has(place.id), 'Each local card needs a unique destination');
   ids.add(place.id);
+  assert(/^https:\/\//.test(place.photoCredit[1]));
+  for (const size of ['', '-sm']) {
+    const photo = await readFile(resolve(root, `assets/images/local/${place.id}${size}.webp`));
+    assert(photo.toString('ascii',8,12) === 'WEBP' && photo.length > 1024, 'Invalid place photo ' + place.id);
+  }
   verifyLocales(place.name);
   verifyLocales(place.text);
 }

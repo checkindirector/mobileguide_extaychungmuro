@@ -122,10 +122,23 @@ function entranceGuide() {
   </article>`;
 }
 
+function placePhoto(place, full = false) {
+  const name = 'local/' + place.id;
+  const responsive = full ? `srcset="${img(name,true)} 1x, ${img(name)} 1.8x"` : '';
+  return `<img class="place-photo" data-place="${place.id}" src="${img(name,true)}" ${responsive} loading="lazy" decoding="async" alt="">`;
+}
+
+function siteInfo() {
+  const credits = [...restaurants,...tours].map(place => {
+    const [author,source,license,terms] = place.photoCredit;
+    return `<li><a href="${escape(source)}" target="_blank" rel="noopener noreferrer">${escape(t(place.name))} · ${escape(author)}</a>${license ? ` · <a href="${terms}" target="_blank" rel="noopener noreferrer">${license}</a>` : ''}</li>`;
+  }).join('');
+  return `<details class="site-info"><summary>${t(guestUI.siteInfo)}</summary><h3>${t(guestUI.credits)}</h3><ul>${credits}</ul></details>`;
+}
+
 function previewPlaces(places) {
-  const symbols = {food:'restaurant', cafe:'local_cafe', sights:'location_on', markets:'storefront', culture:'museum'};
   return places.slice(0, 2).map(place => `<button class="nearby-card" type="button" data-go="${place.id}">
-    <span class="nearby-card-media place-mark">${icon(symbols[place.category])}</span>
+    <span class="nearby-card-media">${placePhoto(place)}</span>
     <span class="nearby-card-copy"><small>${escape(t(place.host ? ui.host : placeCategories[place.category]))}</small>
     <strong>${escape(t(place.name))}</strong><span>${escape(t(place.text))}</span></span></button>`).join('');
 }
@@ -176,7 +189,7 @@ function renderHome() {
         <article class="home-support-card" id="booking"><div class="home-support-intro"><span class="home-support-icon">${icon('support_agent')}</span><div><small>NEED HELP?</small><h3>${t(ui.help)}</h3></div></div>
           <div class="home-support-details"><p class="home-help-copy">${t(ui.contact)}</p><div class="home-support-booking"><h3 class="ota-booking-hint" tabindex="-1">${t(ui.book)}</h3><p class="booking-room-note">${t(ui.capsuleNote)}</p><nav class="ota-link-list platform-contact-logos" aria-label="${t(ui.book)}">${bookingLinks()}</nav></div></div>
         </article>
-      </div><footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span></footer>
+      </div><footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span>${siteInfo()}</footer>
     </section>`;
 }
 
@@ -218,7 +231,9 @@ function renderPlaceCards(id) {
     && [...place.name,place.address,t(place.text),t(placeCategories[place.category])].join(' ').toLocaleLowerCase(language).includes(needle));
   const getHref = (base, query) => base + encodeURIComponent(query);
   const mapQuery = place => `${place.name[0]} ${place.address}`;
-  $(`#${id}Cards`).innerHTML = matches.map(place => `<article id="${place.id}" class="restaurant-card${place.host ? ' is-host' : ''}"><div class="restaurant-body">
+  $(`#${id}Cards`).innerHTML = matches.map(place => `<article id="${place.id}" class="restaurant-card${place.host ? ' is-host' : ''}">
+    <button type="button" class="restaurant-photo" data-photo="local/${place.id}" data-caption="${escape(t(place.name))}" aria-label="${escape(t(place.name))} · ${escape(t(ui.photo))}">${placePhoto(place,true)}</button>
+    <div class="restaurant-body">
     <div class="restaurant-top"><h3 tabindex="-1" class="restaurant-name">${t(place.name)}</h3><span class="restaurant-badge">${t(place.host ? ui.host : placeCategories[place.category])}</span></div>
     <p class="restaurant-note">${t(place.text)}</p><p class="place-address" lang="ko">${place.address}</p>
     <div class="restaurant-actions">${link('Naver',place.naver || getHref('https://map.naver.com/p/search/',mapQuery(place)), 'location_on','primary')}${link('Google',getHref('https://www.google.com/maps/search/?api=1&query=',mapQuery(place)),'map')}${place.official ? link(t(ui.official),place.official) : ''}</div>
@@ -231,7 +246,7 @@ function tourCourses() {
     const mapQuery = stop => `${stop.name[0]} ${stop.address}`;
     const route = new URLSearchParams({api:'1', origin:address[0], destination:mapQuery(stops.at(-1)),
       waypoints:stops.slice(0,-1).map(mapQuery).join('|'), travelmode:'walking'});
-    return `<details class="tour-course"><summary>${t(course.title)}${icon('expand_more')}</summary>
+    return `<details class="tour-course"><summary>${placePhoto(stops.at(-1))}<span>${t(course.title)}</span>${icon('expand_more')}</summary>
       <div class="tour-course-body"><p>${t(course.note)}</p><ol>${stops.map(stop => `<li>
         ${link(t(stop.name),stop.official,'open_in_new')}</li>`).join('')}</ol>
         ${link(t(guestUI.mapRoute),'https://www.google.com/maps/dir/?'+route,'directions_walk','hotel-btn')}</div>
@@ -452,7 +467,6 @@ function render() {
   document.documentElement.lang = language;
   $('#homeLangText').textContent = codes[languages.indexOf(language)];
   $('#heroBooking').textContent = t(ui.book);
-  $('#heroGuide').textContent = t(guestUI.guide);
   all('[data-language]').forEach(button => button.setAttribute('aria-pressed',button.dataset.language === language));
   const labels = {menuTop:ui.menu,menuPanel:ui.menu,homeLangToggle:ui.language,closeMenu:ui.close,closeChat:ui.close,closeImageLightbox:ui.close,imageLightbox:ui.photo,lightboxPrev:ui.prev,lightboxNext:ui.next,openChatFab:ui.ask,chatInput:ui.placeholder,chatSend:ui.send};
   for (const [id, label] of Object.entries(labels)) $(`#${id}`).setAttribute('aria-label',t(label));

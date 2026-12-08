@@ -142,9 +142,24 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .platform-contact-logos .ota-link small { font-size: 12px; font-weight: 600; line-height: 1.35; text-align: center; }
 .booking-room-note { margin: 0 0 8px; color: var(--secondary); text-align: center; font: 500 13px/1.5 var(--font-ko); }
 .hotel-footer { margin-top: 18px; }
-.nearby-card-media.place-mark { display: grid; place-items: center; background: #e4e1dc; color: var(--signature); }
-.nearby-card .place-mark .mi { position: static; font-size: 32px; color: inherit; }
-.nearby-card-copy { overflow-wrap: anywhere; }
+.nearby-list .nearby-card { grid-template-columns: 42% minmax(0,1fr); height: auto; min-height: 138px; border-color: var(--line); background: var(--card); }
+.nearby-card-media { position: relative; }
+.nearby-card-media img { position: absolute; inset: 0; }
+.nearby-card .nearby-card-copy { overflow-wrap: anywhere; padding: 14px; }
+.nearby-card-copy small { color: var(--muted); font-size: 12px; line-height: 1.4; font-weight: 700; }
+.nearby-card-copy > span { font-size: 13px; line-height: 1.5; margin-top: 6px; color: var(--secondary); word-break: keep-all; }
+.restaurant-card .restaurant-photo { display: block; width: 100%; padding: 0; border: none; background: var(--line); cursor: zoom-in; }
+.restaurant-photo:focus-visible { outline-offset: -3px; }
+.place-photo[data-place="pildong"] { object-position: 50% 25%; }
+.place-photo[data-place="n-seoul-tower"] { object-position: 50% 32%; }
+.tour-course summary .place-photo { width: 74px; height: 58px; object-fit: cover; border-radius: 8px; }
+.tour-course summary span { flex: 1; margin-inline: 12px; overflow-wrap: anywhere; }
+.hotel-footer .site-info { margin: 12px auto 0; color: inherit; font-size: 13px; font-weight: 500; }
+.site-info summary { padding: 12px; cursor: pointer; }
+.site-info h3 { font-size: 14px; margin: 8px 0; }
+.site-info ul { text-align: left; margin: 0; padding: 0 18px; list-style: none; }
+.site-info li { padding-block: 8px; overflow-wrap: anywhere; }
+.site-info a { text-decoration: underline; text-underline-offset: 3px; }
 
 .screen:not([data-screen="home"]) { min-height: 65vh; padding-bottom: 18px; }
 .screen .screen-summary { overflow-wrap: anywhere; }
@@ -463,7 +478,6 @@ figure[data-guide-spot="return"] { --spot-left: 49%; --spot-top: 61%; --spot-wid
 .landing-hero .hero-panel { padding-bottom: calc(58px + var(--safe)); }
 .hero-guest-actions { gap: 10px; }
 .hero-guest-actions .hero-booking { justify-content: center; min-width: 96px; }
-.hero-guest-actions .hero-guide { background: rgba(20,20,20,.30); backdrop-filter: blur(8px); color: #fff; border-color: rgba(255,255,255,.8); }
 .hero-swipe-controls .hero-slide-bars { left: 50%; right: auto; bottom: calc(16px + var(--safe)); transform: translateX(-50%); background: transparent; border: 0; backdrop-filter: none; }
 .hero-swipe-controls .hero-swipe-arrow { width: 34px; height: 34px; min-width: 0; min-height: 0; border-color: rgba(255,255,255,.38); background: rgba(20,20,20,.15); box-shadow: none; backdrop-filter: blur(5px); }
 .hero-swipe-arrow::before { content: ""; position: absolute; inset: -6px; }
