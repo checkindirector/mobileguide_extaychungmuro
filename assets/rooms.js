@@ -96,7 +96,7 @@ function roomIndex(t, icon, img) {
     ['lounge-3',categories.lounge],['lounge-4',roomLabels.stairs],['lounge-2',roomLabels.table],
     ['lounge-1',categories.lounge],['kitchen-2',categories.kitchen],
   ];
-  return `${photoStrip(tour,t,img)}
+  return `${photoStrip(tour,t,img,{showCaption:false})}
     <p class="room-lead">${t(galleryIntro)}</p>
     ${group(guestUI.privateRooms,guestUI.privateBath,['suite','premium','deluxe','double'])}
     ${group(guestUI.womenOnly,guestUI.sharedBath,['capsule'])}

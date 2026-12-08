@@ -191,7 +191,7 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .arrival-taxi .hotel-btn { min-height: 44px; line-height: 1.35; }
 .arrival-stairs { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; color: var(--secondary); font: 600 14px/1.5 var(--font-ko); }
 .arrival-stairs .mi { font-size: 20px; color: var(--accent); }
-#entrance, #luggage, #keycard { scroll-margin-top: calc(88px + var(--safe-top)); }
+#entrance { scroll-margin-top: calc(88px + var(--safe-top)); }
 .arrival-steps { display: grid; gap: 16px; padding: 16px; margin: 0; list-style: none; }
 .arrival-steps li + li { padding-top: 16px; border-top: 1px solid var(--line); }
 .arrival-step-copy { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 10px; }
@@ -227,7 +227,7 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .strip-track button { flex: 0 0 100%; min-width: 0; padding: 0; border: 0; background: var(--line); scroll-snap-align: start; scroll-snap-stop: always; cursor: zoom-in; }
 .strip-track button:focus-visible { outline-offset: -3px; }
 .strip-track img { display: block; width: 100%; aspect-ratio: 1.34; object-fit: cover; }
-.strip-controls { display: flex; align-items: center; color: var(--secondary); font-weight: 650; font-size: 14px; }
+.strip-controls { display: flex; justify-content: center; align-items: center; color: var(--secondary); font-weight: 650; font-size: 14px; }
 .strip-controls button { border: 0; background: transparent; color: var(--accent); font: 26px/1 Arial,sans-serif; flex: 0 0 44px; width: 44px; height: 44px; }
 .strip-controls button:disabled { color: #b9b6b1; cursor: default; }
 .strip-caption { margin-right: auto; }
@@ -291,20 +291,26 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
   .guide-card, .guide-device, .transport-card { break-inside: avoid; }
 }
 
-.trip-choices { display: grid; gap: 12px; padding: 16px var(--page-gutter); }
+.trip-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .trip-choice {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 16px;
+  justify-items: center;
+  align-content: start;
+  gap: 14px;
+  padding: 22px 6px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-bottom: 3px solid var(--signature);
+  border-radius: 12px;
   background: var(--card);
+  color: var(--signature);
+  text-decoration: none;
+  text-align: center;
 }
-.trip-choice-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--signature); }
-.trip-choice strong, .trip-choice small { display: block; }
-.trip-choice small { margin-top: 4px; color: var(--muted); line-height: 1.5; }
+.trip-choice:is(:hover,:active) { background: var(--soft); border-color: var(--accent); }
+.trip-direction { display: flex; align-items: center; gap: 9px; }
+.trip-direction .mi { font-size: 28px; }
+.trip-direction .mi:nth-child(2) { font-size: 21px; color: var(--accent); }
+.trip-choice strong { font-size: clamp(16px,4.5vw,19px); font-weight: 800; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
 .trip-methods { display: grid; gap: 12px; }
 .airport-picker {
   display: grid;
@@ -334,7 +340,7 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .trip-options:has(input[value="icn"]:checked) [data-airport-option="gmp"],
 .trip-options:has(input[value="gmp"]:checked) [data-airport-option="icn"] { display: none; }
 .guide-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px var(--page-gutter) 0; }
-.guide-switch a, .checkin-overview a {
+.guide-switch a {
   display: grid;
   min-height: 44px;
   place-content: center;
@@ -351,10 +357,43 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
   background-image: linear-gradient(rgba(20,20,20,.2), rgba(20,20,20,.75)), url("images/kitchen-1.webp");
   background-position: center;
 }
-.checkin-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.checkin-overview a { min-height: 68px; gap: 3px; }
-.checkin-overview .mi { margin-inline: auto; font-size: 18px; }
-.checkin-overview strong { color: var(--signature); }
+.checkin-stack { --stay-nav-height: 100px; }
+.checkin-overview {
+  position: sticky;
+  top: calc(72px + var(--safe-top));
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  height: var(--stay-nav-height);
+  padding-block: 7px;
+  background: var(--background);
+}
+.checkin-overview a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 5px 2px;
+  border: 2px solid var(--signature);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--signature);
+  text-align: center;
+  text-decoration: none;
+  font: 800 clamp(14px,4vw,17px)/1.2 var(--font-ko);
+  overflow-wrap: anywhere;
+}
+.checkin-overview strong { font: 700 clamp(21px,6vw,26px)/1 Oxanium,sans-serif; }
+.checkin-overview .mi { font-size: 25px; }
+.checkin-overview a[aria-current] {
+  background: var(--signature);
+  color: white;
+  box-shadow: inset 0 -5px 0 var(--accent);
+}
+.checkin-overview a:is(:active,:focus-visible) { border-color: var(--accent); }
+.checkin-stack > article[id] { scroll-margin-top: calc(80px + var(--safe-top) + var(--stay-nav-height)); }
+@media print { .checkin-overview { position: static; } }
 .is-appliances .concierge-widget { display: none; }
 .appliance-guide { overflow-wrap: anywhere; word-break: keep-all; }
 .ap-heading { padding: 4px 0 20px; border-bottom: 2px solid var(--signature); }

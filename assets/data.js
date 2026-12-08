@@ -27,10 +27,10 @@ export const sections = {
     ['공항 교통편','Airport transfers','空港アクセス','机场交通','機場交通'],
     ['인천·김포공항 왕복','To and from Incheon and Gimpo airports','仁川・金浦空港との往復','往返仁川及金浦机场','往返仁川及金浦機場']],
   'airport-arrival': ['flight_land', 'AIRPORT TO EXTAY',
-    ['공항에서 오기','From the airport','空港から宿へ','从机场前往住宿','從機場前往住宿'],
+    ['공항에서 숙소','Airport to EXTAY','空港から宿へ','从机场前往住宿','從機場前往住宿'],
     ['인천·김포공항 → 익스테이 맨션 충무로','Incheon or Gimpo Airport → EXTAY Mansion Chungmuro','仁川・金浦空港 → EXTAYマンション忠武路','仁川或金浦机场 → EXTAY Mansion 忠武路','仁川或金浦機場 → EXTAY Mansion 忠武路']],
   'airport-departure': ['flight_takeoff', 'EXTAY TO AIRPORT',
-    ['공항으로 가기','To the airport','宿から空港へ','从住宿前往机场','從住宿前往機場'],
+    ['숙소에서 공항','EXTAY to airport','宿から空港へ','从住宿前往机场','從住宿前往機場'],
     ['익스테이 맨션 충무로 → 인천·김포공항','EXTAY Mansion Chungmuro → Incheon or Gimpo Airport','EXTAYマンション忠武路 → 仁川・金浦空港','EXTAY Mansion 忠武路 → 仁川或金浦机场','EXTAY Mansion 忠武路 → 仁川或金浦機場']],
   transport: ['map', 'GETTING HERE', ['숙소 찾아오기','Getting to the stay','宿へのアクセス','前往住宿','前往住宿'], ['주소·건물 입구·주차','Address, entrance and parking','住所・入口・駐車場','地址、入口与停车','地址、入口與停車']],
   checkin: ['login', 'SELF CHECK-IN / OUT', ['체크인·체크아웃 및 짐 보관','Check-in, checkout & luggage','チェックイン・アウト・荷物預かり','入住、退房与行李寄存','入住、退房與行李寄存'], ['키오스크, 카드키, 짐 보관','Kiosk, keycard and luggage storage','端末、カードキー、荷物預かり','自助机、房卡和行李寄存','自助機、房卡與行李寄存']],
@@ -117,9 +117,9 @@ export const photoGroups = Object.fromEntries(Object.entries(photoCounts).map(([
   group, Array.from({length:count}, (_, index) => `${group}-${index+1}`),
 ]));
 export const galleryIntro = [
-  '붉은 계단 아래 라운지에는 벽난로 앞에 긴 테이블이 놓여 있어요. 라운지와 주방은 모든 투숙객이 함께 이용합니다. 일반 객실에는 전용 욕실이 있고, 여성 전용 캡슐은 별도의 공용 욕실을 사용합니다.',
-  'Take a seat at the long table by the fireplace, just below the red stairs. The lounge and kitchen are open to all guests. Private rooms have en suite bathrooms. Women-only capsules share a separate bathroom.',
-  '赤い階段を下りると、暖炉の前に長いテーブルがあるラウンジが広がります。ラウンジとキッチンは皆様でご利用ください。個室は専用バスルーム付きで、女性専用カプセルには専用の共用バスルームがあります。',
-  '红色楼梯下，壁炉旁的长桌是大家休息的地方。所有住客均可使用休息区和公共厨房。独立客房设有专用浴室，女性专用胶囊的住客共用另一间浴室。',
-  '紅色樓梯下，壁爐旁的長桌是大家休息的地方。所有旅客均可使用交誼廳和共用廚房。獨立客房附專用浴室，女性專用膠囊的旅客共用另一間浴室。',
+  '라운지와 주방은 모든 투숙객이 함께 이용합니다. 일반 객실에는 전용 욕실이 있고, 여성 전용 캡슐은 별도의 공용 욕실을 사용합니다.',
+  'The lounge and kitchen are open to all guests. Private rooms have en suite bathrooms. Women-only capsules share a separate bathroom.',
+  'ラウンジとキッチンは皆様でご利用ください。個室は専用バスルーム付きで、女性専用カプセルには専用の共用バスルームがあります。',
+  '所有住客均可使用休息区和公共厨房。独立客房设有专用浴室，女性专用胶囊的住客共用另一间浴室。',
+  '所有旅客均可使用交誼廳和共用廚房。獨立客房附專用浴室，女性專用膠囊的旅客共用另一間浴室。',
 ];

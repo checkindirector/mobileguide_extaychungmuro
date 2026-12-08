@@ -263,9 +263,10 @@ function placeScreen(id) {
 
 function tripChoices() {
   const choices = ['airport-arrival','airport-departure'].map(id => {
-    const [symbol,,,description] = sections[id];
-    return `<a class="trip-choice" href="#${id}" data-go="${id}"><span class="trip-choice-icon">${icon(symbol)}</span>
-      <span><strong>${sectionName(id)}</strong><small>${t(description)}</small></span>${icon('chevron_right')}</a>`;
+    const [from,to] = id === 'airport-arrival' ? ['flight_land','home'] : ['home','flight_takeoff'];
+    return `<a class="trip-choice" href="#${id}" data-go="${id}">
+      <span class="trip-direction">${icon(from)}${icon('arrow_forward')}${icon(to)}</span>
+      <strong>${sectionName(id)}</strong></a>`;
   }).join('');
   return `<nav class="trip-choices" aria-label="${t(travelLabels.direction)}">${choices}</nav>`;
 }
@@ -318,12 +319,27 @@ function facilityNav(selected) {
 }
 
 function checkinOverview() {
-  return `<div class="checkin-overview guide-card">
+  return `<nav class="checkin-overview" aria-label="${sectionName('checkin')}">
     <a href="#checkin-steps" data-go="checkin-steps"><span>${t(ui.checkin)}</span><strong>15:00</strong></a>
     <a href="#checkout-steps" data-go="checkout-steps"><span>${t(ui.checkout)}</span><strong>11:00</strong></a>
-    <a href="#luggage" data-go="luggage">${icon('luggage')}<strong>${t(guide.luggage.title)}</strong></a>
-  </div>`;
+    <a href="#luggage" data-go="luggage"><span>${t(guide.luggage.title)}</span>${icon('luggage')}</a>
+  </nav>`;
 }
+
+function updateCheckinOverview() {
+  if (screen !== 'checkin') return;
+  const overview = $('.checkin-overview');
+  const edge = overview.getBoundingClientRect().bottom + 12;
+  const current = all('.checkin-stack > article[id]').findLast(card => card.getBoundingClientRect().top <= edge);
+  const active = current?.id || 'checkin-steps';
+  const previous = $('[aria-current]',overview);
+  if (previous?.dataset.go === active) return;
+  previous?.removeAttribute('aria-current');
+  $(`[data-go="${active}"]`,overview)?.setAttribute('aria-current','location');
+}
+
+window.addEventListener('scroll',updateCheckinOverview,{passive:true});
+window.addEventListener('resize',updateCheckinOverview);
 
 function renderDetails() {
   const arrivalActions = `<div class="transport-actions">${mapLinks('hotel-btn')}</div>
@@ -404,6 +420,7 @@ function setActiveScreen(id, {moveFocus = false, scroll = true} = {}) {
   });
   for (const id of Object.keys(sections)) document.body.classList.toggle(`is-${id}`, id === screen);
   if (scroll) window.scrollTo({top:0, behavior:'instant'});
+  updateCheckinOverview();
   if (moveFocus && screen !== 'home') $(`#${screen}Title`).focus({preventScroll:true});
 }
 const hasRoute = id => Object.hasOwn(sections,id) || Object.hasOwn(routeAnchors,id);
