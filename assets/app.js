@@ -334,23 +334,17 @@ function placeMedia(place, loading = 'lazy') {
 }
 
 function renderPhotoSources() {
-  const [title, heading] = {
-    ko: ['사이트 정보', '사진 출처'],
-    en: ['Site information', 'Photo credits'],
-    ja: ['サイト情報', '写真の出典'],
-    zh: ['网站信息', '图片来源'],
-    'zh-TW': ['網站資訊', '圖片來源'],
-  }[lang];
-  const group = (label, places) => {
-    const links = places.filter(place => place.creditUrl).map(place =>
+  const heading = phrase('사진 출처', 'Photo credits', '写真の出典', '图片来源', '圖片來源');
+  const sources = {restaurants:D.pages.nearby.places, tours:window.EXTAY_CHUNGMURO_TOURS.places};
+  for (const [screen, places] of Object.entries(sources)) {
+    const details = $('.photo-credits', screens.get(screen));
+    const credits = places.filter(place => place.creditUrl);
+    details.hidden = !credits.length;
+    $('summary', details).textContent = heading;
+    $('ul', details).innerHTML = credits.map(place =>
       `<li><a href="${esc(place.creditUrl)}" rel="noopener noreferrer" target="_blank">${esc(t(place.name))} · ${esc(place.credit)}</a></li>`
-    );
-    return `<h4>${esc(label)}</h4><ul>${links.join('')}</ul>`;
-  };
-  $('#siteInfoTitle').textContent = title;
-  $('#photoSources').innerHTML = `<h3>${esc(heading)}</h3>` +
-    group(pageLabel('restaurants'), D.pages.nearby.places) +
-    group(pageLabel('tours'), window.EXTAY_CHUNGMURO_TOURS.places);
+    ).join('');
+  }
 }
 
 function renderEditorial() {
