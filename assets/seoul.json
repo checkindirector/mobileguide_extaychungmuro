@@ -1,16 +1,6 @@
 {
   "categories": [
     {
-      "id": "host",
-      "label": {
-        "ko": "HOST’S PICK",
-        "en": "HOST’S PICK",
-        "ja": "HOST’S PICK",
-        "zh": "HOST’S PICK",
-        "zh-TW": "HOST’S PICK"
-      }
-    },
-    {
       "id": "all",
       "label": {
         "ko": "전체",
@@ -23,70 +13,50 @@
     {
       "id": "walk",
       "label": {
-        "ko": "산책·전망",
-        "en": "Walks & Views",
-        "ja": "散歩・展望",
-        "zh": "漫步·景观",
-        "zh-TW": "漫步·景觀"
+        "ko": "동네 산책",
+        "en": "Local walks",
+        "ja": "街歩き",
+        "zh": "街区漫步",
+        "zh-TW": "街區漫步"
       }
     },
     {
       "id": "history",
       "label": {
-        "ko": "역사·궁궐",
-        "en": "History",
+        "ko": "역사 · 궁궐",
+        "en": "History & palaces",
         "ja": "歴史・宮殿",
         "zh": "历史·宫殿",
-        "zh-TW": "歷史·宮殿"
+        "zh-TW": "歷史・宮殿"
       }
     },
     {
       "id": "market",
       "label": {
-        "ko": "시장·쇼핑",
-        "en": "Markets",
+        "ko": "시장 · 쇼핑",
+        "en": "Markets & shops",
         "ja": "市場・買い物",
         "zh": "市场·购物",
-        "zh-TW": "市場·購物"
-      }
-    },
-    {
-      "id": "shopping",
-      "label": {
-        "ko": "쇼핑",
-        "en": "Shopping",
-        "ja": "ショッピング",
-        "zh": "购物",
-        "zh-TW": "購物"
+        "zh-TW": "市場・購物"
       }
     },
     {
       "id": "culture",
       "label": {
-        "ko": "디자인·문화",
-        "en": "Design & Culture",
-        "ja": "デザイン・文化",
-        "zh": "设计·文化",
-        "zh-TW": "設計·文化"
-      }
-    },
-    {
-      "id": "village",
-      "label": {
-        "ko": "골목·동네",
-        "en": "Neighborhoods",
-        "ja": "路地・街",
-        "zh": "街巷·社区",
-        "zh-TW": "街巷·社群"
+        "ko": "문화 · 실내",
+        "en": "Culture & indoors",
+        "ja": "文化・屋内",
+        "zh": "文化·室内",
+        "zh-TW": "文化・室內"
       }
     }
   ],
   "searchPlaceholder": {
-    "ko": "장소 또는 키워드 검색",
-    "en": "Search places or keywords",
-    "ja": "スポット・キーワード検索",
-    "zh": "搜索地点或关键词",
-    "zh-TW": "搜尋地點或關鍵字"
+    "ko": "관광지·지역 검색",
+    "en": "Search sights or areas",
+    "ja": "観光地・エリアを検索",
+    "zh": "搜索景点、区域",
+    "zh-TW": "搜尋景點、區域"
   },
   "title": {
     "ko": "추천 근교 투어",
@@ -102,10 +72,6 @@
       "icon": "fort",
       "tone": "walnut",
       "host": true,
-      "categories": [
-        "history",
-        "walk"
-      ],
       "query": "흥인지문",
       "name": {
         "ko": "흥인지문",
@@ -148,12 +114,16 @@
           "漫步起點"
         ]
       },
-      "official": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121100010000&pageNo=1_1_2_0",
+      "official": "https://seoulcitywall.seoul.go.kr/",
       "image": "/assets/images/tours/spots/02-heunginjimun.webp",
       "credit": "TealAlligator · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Gate_or_Heunginjimun_gate.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%ED%9D%A5%EC%9D%B8%EC%A7%80%EB%AC%B8",
-      "naver": "https://naver.me/52ci9ChA"
+      "naver": "https://map.naver.com/p/entry/place/13491648",
+      "category": "history",
+      "area": "DONGDAEMUN",
+      "address": "서울 종로구 종로 288",
+      "point": "127.0095691,37.5711397"
     },
     {
       "id": "naksan",
@@ -161,10 +131,6 @@
       "icon": "landscape",
       "tone": "sage",
       "host": true,
-      "categories": [
-        "walk",
-        "history"
-      ],
       "query": "낙산공원 서울한양도성",
       "name": {
         "ko": "낙산공원 & 서울한양도성",
@@ -212,7 +178,11 @@
       "credit": "Rtflakfizer · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Seoul_Fortress_Wall,_Naksan.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EB%82%99%EC%82%B0%EA%B3%B5%EC%9B%90%20%EC%84%9C%EC%9A%B8%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1",
-      "naver": "https://map.naver.com/p/search/%EB%82%99%EC%82%B0%EA%B3%B5%EC%9B%90%20%EC%84%9C%EC%9A%B8%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1"
+      "naver": "https://map.naver.com/p/entry/place/13299765",
+      "category": "walk",
+      "area": "NAKSAN",
+      "address": "서울 종로구 낙산길 41",
+      "point": "127.0075869,37.5804769"
     },
     {
       "id": "ihwa",
@@ -220,11 +190,6 @@
       "icon": "palette",
       "tone": "terracotta",
       "host": false,
-      "categories": [
-        "village",
-        "walk",
-        "culture"
-      ],
       "query": "이화벽화마을",
       "name": {
         "ko": "이화벽화마을",
@@ -267,12 +232,16 @@
           "拍照"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/nature/IhwaMuralVillage/KOPz90c1l",
       "image": "/assets/images/tours/spots/04-ihwa.webp",
       "credit": "mmmmngai · CC BY-SA 2.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Ihwa_Mural_Village-P1210581.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B4%ED%99%94%EB%B2%BD%ED%99%94%EB%A7%88%EC%9D%84",
-      "naver": "https://map.naver.com/p/search/%EC%9D%B4%ED%99%94%EB%B2%BD%ED%99%94%EB%A7%88%EC%9D%84"
+      "naver": "https://map.naver.com/p/entry/place/13519224",
+      "category": "walk",
+      "area": "IHWA",
+      "address": "서울 종로구 이화장길 70-11 일대",
+      "point": "127.0071351,37.5780674"
     },
     {
       "id": "cheonggyecheon",
@@ -280,10 +249,6 @@
       "icon": "water",
       "tone": "sage",
       "host": true,
-      "categories": [
-        "walk",
-        "culture"
-      ],
       "query": "청계천 동대문",
       "name": {
         "ko": "청계천 야간 산책",
@@ -326,12 +291,16 @@
           "溪流"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/dongdaemun-around/청계천/KOP000034",
       "image": "/assets/images/tours/spots/07-cheonggyecheon.webp",
       "credit": "Ken Eckert · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Stream_at_night.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%B2%AD%EA%B3%84%EC%B2%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8",
-      "naver": "https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8"
+      "naver": "https://map.naver.com/p/entry/place/18675224",
+      "category": "walk",
+      "area": "DONGDAEMUN",
+      "address": "서울 종로구 종로6가 오간수교",
+      "point": "127.0097,37.5697667"
     },
     {
       "id": "wall-museum",
@@ -339,10 +308,6 @@
       "icon": "museum",
       "tone": "sand",
       "host": false,
-      "categories": [
-        "history",
-        "culture"
-      ],
       "query": "한양도성박물관",
       "name": {
         "ko": "한양도성박물관",
@@ -390,7 +355,11 @@
       "credit": "오모군 · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Seoul_City_Wall_Museum.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80",
-      "naver": "https://map.naver.com/p/search/%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80"
+      "naver": "https://map.naver.com/p/entry/place/34351716",
+      "category": "culture",
+      "area": "DONGDAEMUN",
+      "address": "서울 종로구 율곡로 283",
+      "point": "127.0086173,37.5729295"
     },
     {
       "id": "doota-mall",
@@ -398,10 +367,6 @@
       "icon": "shopping_bag",
       "tone": "charcoal",
       "host": true,
-      "categories": [
-        "shopping",
-        "culture"
-      ],
       "query": "두타몰 두산타워",
       "name": {
         "ko": "두타몰 · 두산타워",
@@ -449,7 +414,11 @@
       "credit": "AsiaToday",
       "creditUrl": "https://www.asiatoday.co.kr/kn/view.php?key=20190830010017161",
       "google": "https://www.google.com/maps/search/?api=1&query=%EB%91%90%ED%83%80%EB%AA%B0%20%EB%91%90%EC%82%B0%ED%83%80%EC%9B%8C",
-      "naver": "https://map.naver.com/p/search/%EB%91%90%ED%83%80%EB%AA%B0%20%EB%91%90%EC%82%B0%ED%83%80%EC%9B%8C"
+      "naver": "https://map.naver.com/p/entry/place/38766844",
+      "category": "market",
+      "area": "DONGDAEMUN",
+      "address": "서울 중구 장충단로 275",
+      "point": "127.0087752,37.5689546"
     },
     {
       "id": "dongmyo",
@@ -457,10 +426,6 @@
       "icon": "sell",
       "tone": "terracotta",
       "host": false,
-      "categories": [
-        "market",
-        "village"
-      ],
       "query": "동묘 벼룩시장",
       "name": {
         "ko": "동묘 벼룩시장",
@@ -503,12 +468,16 @@
           "尋寶"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/area/동묘-벼룩시장-KR/KOP009646",
       "image": "/assets/images/tours/spots/10-dongmyo.webp",
       "credit": "Seefooddiet · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Dongmyo_Flea_Market_2023.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%AC%98%20%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5",
-      "naver": "https://map.naver.com/p/search/%EB%8F%99%EB%AC%98%20%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5"
+      "naver": "https://map.naver.com/p/entry/place/21362186",
+      "category": "market",
+      "area": "DONGMYO",
+      "address": "서울 종로구 숭인동 동묘앞역 일대",
+      "point": "127.017712,37.573169"
     },
     {
       "id": "jongmyo",
@@ -516,10 +485,6 @@
       "icon": "temple_buddhist",
       "tone": "walnut",
       "host": false,
-      "categories": [
-        "history",
-        "walk"
-      ],
       "query": "종묘",
       "name": {
         "ko": "종묘",
@@ -562,12 +527,16 @@
           "建築"
         ]
       },
-      "official": "https://royal.khs.go.kr/ENG/contents/E101030000.do",
+      "official": "https://royal.khs.go.kr/ROYAL/contents/R105010000.do",
       "image": "/assets/images/tours/spots/12-jongmyo.webp",
       "credit": "Cultural Heritage Administration · KOGL 1",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Jongmyo_Shrine,_Seoul.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%A2%85%EB%AC%98",
-      "naver": "https://map.naver.com/p/search/%EC%A2%85%EB%AC%98"
+      "naver": "https://map.naver.com/p/entry/place/18672010",
+      "category": "history",
+      "area": "JONGNO",
+      "address": "서울 종로구 종로 157 (외대문)",
+      "point": "126.9945902,37.5721269"
     },
     {
       "id": "changdeokgung",
@@ -575,10 +544,6 @@
       "icon": "account_balance",
       "tone": "sage",
       "host": false,
-      "categories": [
-        "history",
-        "walk"
-      ],
       "query": "창덕궁",
       "name": {
         "ko": "창덕궁",
@@ -621,12 +586,16 @@
           "確認預約"
         ]
       },
-      "official": "https://royal.khs.go.kr/ENG/contents/E101010000.do",
+      "official": "https://royal.khs.go.kr/ROYAL/contents/R102010000.do",
       "image": "/assets/images/tours/spots/13-changdeokgung.webp",
       "credit": "Basile Morin · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Injeongjeon,_Changdeokgung,_Seoul.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%B0%BD%EB%8D%95%EA%B6%81",
-      "naver": "https://map.naver.com/p/search/%EC%B0%BD%EB%8D%95%EA%B6%81"
+      "naver": "https://map.naver.com/p/entry/place/18668055",
+      "category": "history",
+      "area": "ANGUK",
+      "address": "서울 종로구 율곡로 99 (돈화문)",
+      "point": "126.9900257,37.5778787"
     },
     {
       "id": "changgyeonggung",
@@ -634,10 +603,6 @@
       "icon": "account_balance",
       "tone": "charcoal",
       "host": false,
-      "categories": [
-        "history",
-        "walk"
-      ],
       "query": "창경궁",
       "name": {
         "ko": "창경궁",
@@ -680,12 +645,16 @@
           "夜間"
         ]
       },
-      "official": "https://royal.khs.go.kr/ENG/contents/E101020000.do",
+      "official": "https://royal.khs.go.kr/ROYAL/contents/R103010000.do",
       "image": "/assets/images/tours/spots/14-changgyeonggung.webp",
       "credit": "Basile Morin · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Changgyeonggung_palace,_Seoul.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%B0%BD%EA%B2%BD%EA%B6%81",
-      "naver": "https://map.naver.com/p/search/%EC%B0%BD%EA%B2%BD%EA%B6%81"
+      "naver": "https://map.naver.com/p/entry/place/18668336",
+      "category": "history",
+      "area": "JONGNO",
+      "address": "서울 종로구 창경궁로 185 (홍화문)",
+      "point": "126.9963671,37.5788518"
     },
     {
       "id": "gyeongbokgung",
@@ -693,10 +662,6 @@
       "icon": "account_balance",
       "tone": "terracotta",
       "host": false,
-      "categories": [
-        "history",
-        "culture"
-      ],
       "query": "경복궁",
       "name": {
         "ko": "경복궁",
@@ -739,12 +704,16 @@
           "韓服"
         ]
       },
-      "official": "https://royal.khs.go.kr/ENG/contents/E101000000.do",
+      "official": "https://royal.khs.go.kr/ROYAL/contents/R101010000.do",
       "image": "/assets/images/tours/spots/15-gyeongbokgung.webp",
       "credit": "Frank Schulenburg · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace,_Seoul,_Korea.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EB%B3%B5%EA%B6%81",
-      "naver": "https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81"
+      "naver": "https://map.naver.com/p/entry/place/13161322",
+      "category": "history",
+      "area": "GWANGHWAMUN",
+      "address": "서울 종로구 사직로 161 (광화문)",
+      "point": "126.9768428,37.5760259"
     },
     {
       "id": "ikseon",
@@ -752,10 +721,6 @@
       "icon": "holiday_village",
       "tone": "sand",
       "host": false,
-      "categories": [
-        "village",
-        "culture"
-      ],
       "query": "익선동 한옥거리",
       "name": {
         "ko": "익선동 한옥거리",
@@ -798,12 +763,16 @@
           "約會"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/palace/익선동한옥거리/KOP037008",
       "image": "/assets/images/tours/spots/16-ikseon.webp",
       "credit": "S h y numis · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_5.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B5%EC%84%A0%EB%8F%99%20%ED%95%9C%EC%98%A5%EA%B1%B0%EB%A6%AC",
-      "naver": "https://map.naver.com/p/search/%EC%9D%B5%EC%84%A0%EB%8F%99%20%ED%95%9C%EC%98%A5%EA%B1%B0%EB%A6%AC"
+      "naver": "https://map.naver.com/p/entry/place/37684387",
+      "category": "walk",
+      "area": "IKSEON",
+      "address": "서울 종로구 익선동 한옥거리 일대",
+      "point": "126.989774,37.5734409"
     },
     {
       "id": "insadong",
@@ -811,11 +780,6 @@
       "icon": "brush",
       "tone": "walnut",
       "host": false,
-      "categories": [
-        "village",
-        "culture",
-        "market"
-      ],
       "query": "인사동",
       "name": {
         "ko": "인사동",
@@ -858,12 +822,16 @@
           "畫廊"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/palace/인사동길_/80",
       "image": "/assets/images/tours/spots/17-insadong.webp",
       "credit": "HK Woo · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%82%AC%EB%8F%99_%EC%9E%85%EA%B5%AC_-_panoramio.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%99",
-      "naver": "https://map.naver.com/p/search/%EC%9D%B8%EC%82%AC%EB%8F%99"
+      "naver": "https://map.naver.com/p/entry/place/31824992",
+      "category": "walk",
+      "area": "INSADONG",
+      "address": "서울 종로구 인사동길 일대",
+      "point": "126.987169,37.572621"
     },
     {
       "id": "seosulla",
@@ -871,11 +839,6 @@
       "icon": "route",
       "tone": "sage",
       "host": false,
-      "categories": [
-        "village",
-        "walk",
-        "culture"
-      ],
       "query": "서순라길",
       "name": {
         "ko": "서순라길",
@@ -918,12 +881,16 @@
           "小巷"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/nature/서순라길_/36973",
       "image": "/assets/images/tours/spots/18-seosulla.webp",
       "credit": "Ethan Doyle White · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Wall_of_Jongmyo_Shrine,_Seoul.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%88%9C%EB%9D%BC%EA%B8%B8",
-      "naver": "https://map.naver.com/p/search/%EC%84%9C%EC%88%9C%EB%9D%BC%EA%B8%B8"
+      "naver": "https://map.naver.com/p/entry/place/18672027",
+      "category": "walk",
+      "area": "JONGNO",
+      "address": "서울 종로구 권농동 서순라길 일대",
+      "point": "126.991792,37.5748141"
     },
     {
       "id": "daehangno",
@@ -931,10 +898,6 @@
       "icon": "theater_comedy",
       "tone": "terracotta",
       "host": false,
-      "categories": [
-        "culture",
-        "walk"
-      ],
       "query": "대학로 마로니에공원",
       "name": {
         "ko": "대학로 & 마로니에공원",
@@ -977,12 +940,16 @@
           "獨立書店"
         ]
       },
-      "official": "",
+      "official": "https://korean.visitseoul.net/area/마로니에공원/KOP002071",
       "image": "/assets/images/tours/spots/19-daehangno.webp",
       "credit": "Gipe0001 · CC BY-SA 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Seoul_daehangno.JPG",
       "google": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%ED%95%99%EB%A1%9C%20%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90",
-      "naver": "https://map.naver.com/p/search/%EB%8C%80%ED%95%99%EB%A1%9C%20%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90"
+      "naver": "https://map.naver.com/p/entry/place/11622409",
+      "category": "culture",
+      "area": "DAEHANGNO",
+      "address": "서울 종로구 대학로 104",
+      "point": "127.0027886,37.5802294"
     },
     {
       "id": "mmca",
@@ -990,10 +957,6 @@
       "icon": "gallery_thumbnail",
       "tone": "charcoal",
       "host": false,
-      "categories": [
-        "culture",
-        "walk"
-      ],
       "query": "국립현대미술관 서울",
       "name": {
         "ko": "국립현대미술관 서울",
@@ -1041,7 +1004,51 @@
       "credit": "Seoul Institute · CC BY 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:MMCA_Seoul.jpg",
       "google": "https://www.google.com/maps/search/?api=1&query=%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8",
-      "naver": "https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8"
+      "naver": "https://map.naver.com/p/entry/place/19691123",
+      "category": "culture",
+      "area": "SAMCHEONG",
+      "address": "서울 종로구 삼청로 30",
+      "point": "126.9800492,37.5787817"
     }
-  ]
+  ],
+  "origin": "126.9981845,37.5619378",
+  "localDetails": {
+    "ddp": {
+      "category": "culture",
+      "area": "DONGDAEMUN",
+      "address": "서울 중구 을지로 281",
+      "point": "127.0099323,37.5675465",
+      "official": "https://ddp.or.kr/",
+      "naver": "https://map.naver.com/p/entry/place/18063223"
+    },
+    "gwangjang": {
+      "category": "market",
+      "area": "JONGNO",
+      "address": "서울 종로구 창경궁로 88",
+      "point": "126.9990691,37.5701661",
+      "official": "https://korean.visitseoul.net/Tourist-Attractions-list1/광장시장/KOP000286",
+      "naver": "https://map.naver.com/p/entry/place/21075936"
+    },
+    "hanok": {
+      "category": "history",
+      "area": "PIL-DONG",
+      "address": "서울 중구 퇴계로34길 28",
+      "point": "126.993561,37.5584554",
+      "official": "https://hanokmaeul.co.kr/guide"
+    },
+    "jungbu": {
+      "category": "market",
+      "area": "EULJIRO",
+      "address": "서울 중구 을지로36길 35",
+      "point": "127.001902,37.565063",
+      "official": "https://jungbusijang.co.kr/"
+    },
+    "n-seoul-tower": {
+      "category": "walk",
+      "area": "NAMSAN",
+      "address": "서울 용산구 남산공원길 105",
+      "point": "126.9878678,37.55112257",
+      "official": "https://www.nseoultower.co.kr/visit/traffic.asp"
+    }
+  }
 }

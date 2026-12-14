@@ -87,7 +87,14 @@ function checkData(value) {
   Object.values(value).forEach(checkData);
 }
 checkData([property,destinations]);
-for (const room of property.roomTypes) for (const photo of room.photos)
+assert.equal(new Set(destinations.places.map(p=>p.id)).size,21);
+for(const p of destinations.places) {
+  assert(p.area && p.address && p.point && p.official && p.naver && p.google,p.id);
+  assert(destinations.categories.some(c=>c.id===p.category),p.id);
+}
+for (const id of property.pages.nearby.homePicks) assert(property.pages.nearby.places.some(p=>p.id===id));
+assert.equal(property.stayFaqs.length,8);
+for (const room of property.roomTypes) for (const photo of [...room.photos,...room.bathPhotos])
   assert(property.galleryCategories.some(group=>group.items.some(([path])=>path==='/assets/images/'+photo+'.webp')),photo);
 for (const [,file] of template.matchAll(/(?:src|href)="\/?(assets\/[^"?]+)["?]/g)) if(file!=='assets/guide-data.js') images.add('/'+file);
 for (const [,file] of styles.matchAll(/url\(["']?(\/assets\/[^"')]+)/g)) images.add(file);
@@ -96,8 +103,8 @@ await mkdir(output,{recursive:true});
 await Promise.all(files.map(file => cp(resolve(root,file),resolve(output,file),{recursive:true})));
 await writeFile(resolve(output,'assets/guide-data.js'),generated);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const faq = property.faqs.map(([q,a])=>'<details class="faq-item"><summary>'+escape(q.ko)+'</summary><p>'+escape(a.ko)+'</p></details>').join('');
-const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:property.faqs.map(([q,a])=>({
+const faq = property.stayFaqs.map(([q,a])=>'<details class="faq-item"><summary>'+escape(q.ko)+'</summary><p>'+escape(a.ko)+'</p></details>').join('');
+const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:property.stayFaqs.map(([q,a])=>({
   '@type':'Question',name:q.ko,acceptedAnswer:{'@type':'Answer',text:a.ko}
 }))};
 const html = template.replace('<div id="faqList"></div>',()=>'<div id="faqList">'+faq+'</div>')

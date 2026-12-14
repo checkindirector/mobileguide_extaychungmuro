@@ -212,11 +212,11 @@
       "zh-TW": "連線失敗時"
     },
     "access": {
-      "ko": "비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.",
-      "en": "Check the guide on site or ask us in your booking app.",
-      "ja": "パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。",
-      "zh": "密码请查看店内说明，或通过预订平台联系住宿。",
-      "zh-TW": "密碼請查看館內說明，或透過訂房平台聯繫住宿。"
+      "ko": "Wi-Fi 비밀번호는 예약 메시지에서 확인해 주세요.",
+      "en": "Check your booking message for the Wi-Fi password.",
+      "ja": "Wi-Fiのパスワードは予約メッセージでご確認ください。",
+      "zh": "请在预订消息中查看 Wi-Fi 密码。",
+      "zh-TW": "請在訂房訊息中查看 Wi-Fi 密碼。"
     },
     "tip": {
       "ko": "기기의 Wi-Fi를 껐다가 다시 켜고 네트워크 이름을 확인해 주세요.",
@@ -316,5 +316,93 @@
       "zh": "直达列车仅往返首尔站和仁川机场，须单独购票。4号线请使用交通卡。",
       "zh-TW": "直達列車僅往返首爾站與仁川機場，須另外購票。4號線請使用交通卡。"
     }
+  },
+  "faq": {
+    "questions": [
+      {
+        "ko": "체크인 전에 짐을 맡길 수 있나요?",
+        "en": "Can I leave bags before check-in?",
+        "ja": "チェックイン前に荷物を預けられますか？",
+        "zh": "入住前可以寄存行李吗？",
+        "zh-TW": "入住前可以寄放行李嗎？"
+      },
+      {
+        "ko": "체크아웃 후에도 짐을 맡길 수 있나요?",
+        "en": "Can I leave bags after check-out?",
+        "ja": "チェックアウト後も荷物を預けられますか？",
+        "zh": "退房后可以寄存行李吗？",
+        "zh-TW": "退房後可以寄放行李嗎？"
+      },
+      {
+        "ko": "얼리 체크인이나 레이트 체크아웃이 가능한가요?",
+        "en": "Can I check in early or check out late?",
+        "ja": "早めのチェックインや遅めのチェックアウトはできますか？",
+        "zh": "可以提前入住或延迟退房吗？",
+        "zh-TW": "可以提前入住或延遲退房嗎？"
+      },
+      {
+        "ko": "Wi-Fi 비밀번호는 어디서 확인하나요?",
+        "en": "Where can I find the Wi-Fi password?",
+        "ja": "Wi-Fiのパスワードはどこで確認できますか？",
+        "zh": "在哪里查看 Wi-Fi 密码？",
+        "zh-TW": "在哪裡查看 Wi-Fi 密碼？"
+      },
+      {
+        "ko": "수건은 어떻게 교체하나요?",
+        "en": "How do I get fresh towels?",
+        "ja": "タオルを交換するには？",
+        "zh": "如何更换毛巾？",
+        "zh-TW": "如何更換毛巾？"
+      },
+      {
+        "ko": "세탁기는 어떻게 이용하나요?",
+        "en": "How do I use the washing machine?",
+        "ja": "洗濯機の使い方は？",
+        "zh": "如何使用洗衣机？",
+        "zh-TW": "如何使用洗衣機？"
+      },
+      {
+        "ko": "주차가 가능한가요?",
+        "en": "Where can I park?",
+        "ja": "駐車場はありますか？",
+        "zh": "可以停车吗？",
+        "zh-TW": "可以停車嗎？"
+      },
+      {
+        "ko": "호스트에게 어떻게 연락하나요?",
+        "en": "How do I contact the host?",
+        "ja": "ホストへの連絡方法は？",
+        "zh": "如何联系房东？",
+        "zh-TW": "如何聯絡房東？"
+      }
+    ],
+    "early": {
+      "ko": "얼리 체크인과 레이트 체크아웃은 불가합니다. 체크인은 15:00부터, 체크아웃은 11:00까지입니다.",
+      "en": "Early check-in and late check-out are unavailable. Check in from 15:00 and check out by 11:00.",
+      "ja": "どちらもできません。チェックインは15時から、チェックアウトは11時までです。",
+      "zh": "均不提供。15:00起入住，11:00前退房。",
+      "zh-TW": "均不提供。15:00起入住，11:00前退房。"
+    },
+    "contact": {
+      "ko": "문의는 예약하신 플랫폼의 메시지로 보내 주세요.",
+      "en": "For help, message us through the platform you booked with.",
+      "ja": "お問い合わせはご予約先のメッセージからお送りください。",
+      "zh": "如需帮助，请通过预订平台发送消息。",
+      "zh-TW": "如需協助，請透過訂房平台傳送訊息。"
+    }
+  },
+  "faqTitle": {
+    "ko": "자주 묻는 질문",
+    "en": "Frequently asked questions",
+    "ja": "よくある質問",
+    "zh": "常见问题",
+    "zh-TW": "常見問題"
+  },
+  "bookingMessage": {
+    "ko": "예약 메시지를 확인해 주세요.",
+    "en": "Please check your booking message.",
+    "ja": "予約メッセージをご確認ください。",
+    "zh": "请查看预订消息。",
+    "zh-TW": "請查看訂房訊息。"
   }
 }

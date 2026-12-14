@@ -106,10 +106,10 @@ const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-z
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
 const copy={
-ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['찾아오는 길', '체크인', '짐 보관', 'Wi-Fi', '체크아웃', '공항 교통편'],naverMap:'네이버 지도',googleMap:'Google Maps',gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 충무로까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
-en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Directions', 'Check-in', 'Luggage', 'Wi-Fi', 'Check-out', 'Airport'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Chungmuro',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Check passwords and access codes in your booking-platform message.',question:'Type a question'},
+ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['찾아오는 길', '체크인', '짐 보관', 'Wi-Fi', '체크아웃', '공항 교통편'],naverMap:'네이버 지도',googleMap:'Google Maps',gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 충무로까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'비밀번호와 출입 코드는 예약 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
+en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Directions', 'Check-in', 'Luggage', 'Wi-Fi', 'Check-out', 'Airport'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Chungmuro',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Check passwords and access codes in your booking message.',question:'Type a question'},
 ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quickTitle:'よく使うガイド',quick:['アクセス', 'チェックイン', '荷物預かり', 'Wi-Fi', 'チェックアウト', '空港交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Chungmuroまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
-zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['交通路线', '入住', '行李寄存', 'Wi-Fi', '退房', '机场交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Chungmuro',nearby:'周边美食',nearbyAll:'查看周边美食',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订平台消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['交通路線', '入住', '行李寄放', 'Wi-Fi', '退房', '機場交通'],naverMap:"Naver Maps",googleMap:"Google Maps",gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Chungmuro",nearby:"周邊美食",nearbyAll:"查看周邊美食",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
+zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['交通路线', '入住', '行李寄存', 'Wi-Fi', '退房', '机场交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Chungmuro',nearby:'周边美食',nearbyAll:'查看周边美食',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['交通路線', '入住', '行李寄放', 'Wi-Fi', '退房', '機場交通'],naverMap:"Naver Maps",googleMap:"Google Maps",gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Chungmuro",nearby:"周邊美食",nearbyAll:"查看周邊美食",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
 };
 // Keep the same destinations in the drawer, stay index and home guide.
 const menuEntries = [
@@ -381,15 +381,15 @@ renderPhotoSources();
 
 function renderFaq() {
   $('#faqHeading').textContent = t(D.faqTitle);
-  $('#faqList').innerHTML = D.faqs.map(([question, answer, name, section]) => {
+  $('#faqList').innerHTML = D.stayFaqs.map(([question, answer, name, section]) => {
     const target = section ? ` data-section="${section}"` : '';
-    const label = section === 'stay-help' ? t(D.assistance.contactTitle) :
+    const label = !name ? '' : name === 'laundry' ? t(D.facilities.laundry.name) : section === 'stay-help' ? t(D.assistance.contactTitle) :
       section === 'stay-bags' ? t(D.luggage.label) :
       section === 'arrivalParking' ? t(D.parking.title) : pageLabel(name) || bookingCopy[lang].title;
     return `<details class="faq-item">
       <summary>${esc(t(question))}${menuIcon('expand_more', '')}</summary>
       <p>${esc(t(answer))}</p>
-      ${screenLink(name, esc(label) + menuIcon('chevron_right', ''), '', target)}
+      ${name ? screenLink(name, esc(label) + menuIcon('chevron_right', ''), '', target) : ''}
     </details>`;
   }).join('');
 }
@@ -586,8 +586,6 @@ function renderCheckin() {
       ${menuIcon('keyboard_arrow_down', '')}</button>`).join('');
   const root = $('#checkinContent');
   root.innerHTML = '<div class="stay-jumps">' + jumps + '</div>' +
-    screenLink('transport', menuIcon('location_on', '') + '<span>' + esc(t(D.address)) + '<small>' +
-      esc(t(D.station)) + '</small></span>' + menuIcon('chevron_right', ''), 'stay-address') +
     card('stay-bags', D.luggage.label, 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
     card('stay-in', self.title, 'SELF CHECK-IN', steps(self.steps) +
       imageFigure(checkin.kioskImage, t(self.title))) +
@@ -1113,7 +1111,9 @@ const galleryPhotos = new Map(galleryGroups.flatMap(group => group.items)
 // Every viewer and swipe sequence belongs to exactly one album.
 const sharedSpaces = galleryGroups.filter(group => ['lounge','kitchen','arrival'].includes(group.id))
   .map(group => group.id==='arrival' ? {...group,items:[...group.items,...galleryGroups.find(g=>g.id==='hall').items]} : group);
-const rooms = roomTypes.map(room => ({...room, items: room.photos.map(id => galleryPhotos.get(id))}));
+const rooms = roomTypes.map(room => ({
+  ...room, items: [...room.photos,...room.bathPhotos].map(id => galleryPhotos.get(id))
+}));
 const albums = [...rooms, ...sharedSpaces];
 const albumName = album => album.title ? phrase(...album.title) : t(album.label);
 const currentGalleryItems = () => galleryRoom?.items || [];
@@ -1171,14 +1171,31 @@ function renderGallery() {
       <img src="${esc(src)}" alt="${alt}" loading="lazy" decoding="async">
       <span aria-hidden="true">${String(order+1).padStart(2,'0')}</span></button>`;
   };
-  // An opening triptych for odd albums, then pairs with alternating widths.
+  // Number once so the lightbox can swipe across the section boundary.
   const photos = items.map(photo);
-  const spreads = [];
-  while (photos.length) {
-    const n = photos.length % 2 === 1 ? 3 : 2;
-    spreads.push(`<div class="room-spread">${photos.splice(0,n).join('')}</div>`);
+  const spreads = group => {
+    let html = '';
+    for (let i = 0; i < group.length;) {
+      const size = (group.length - i) % 2 ? 3 : 2;
+      html += `<div class="room-spread">${group.slice(i, i + size).join('')}</div>`;
+      i += size;
+    }
+    return html;
+  };
+  if (!galleryRoom.photos) {
+    magazine.innerHTML = spreads(photos);
+    return;
   }
-  magazine.innerHTML = spreads.join('');
+  const split = galleryRoom.photos.length;
+  const roomHeading = phrase('객실', 'Room', '客室', '客房', '客房');
+  const bathHeading = t(galleryRoom.bathHeading);
+  const group = (id, heading, pictures) => `
+    <section class="album-section" aria-labelledby="${id}">
+      <h3 id="${id}">${esc(heading)}</h3>
+      <div class="album-spreads">${spreads(pictures)}</div>
+    </section>`;
+  magazine.innerHTML = group('albumRoom', roomHeading, photos.slice(0, split)) +
+    group('albumBathroom', bathHeading, photos.slice(split));
 }
 
 function clampLightbox(value,min,max){return Math.max(min,Math.min(max,value));}
@@ -1261,7 +1278,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.leg-links,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,#tourMore,[data-sight-photo] span,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -1422,6 +1439,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   closeMenu();
   syncArrivalNav();
   const section = sectionId && screens.get(name).querySelector('#' + CSS.escape(sectionId));
+  if (placeId && name === 'tours') tours.reveal(placeId);
   const card = section || (placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId));
   if (card) {
     if (!$('#chatGreeting').hidden) dismissChatGreeting();
@@ -1429,7 +1447,9 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
     if (details) details.open = true;
     card.classList.add('is-visible');
     // Scroll the window only. The exiting page temporarily overflows the app wrapper.
-    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - (name === 'transport' ? arrivalNav.offsetHeight : 0) - 10;
+    const stickyHeight = name === 'tours' ? $('#toursContent .filter-tabs').offsetHeight :
+      name === 'transport' ? arrivalNav.offsetHeight : 0;
+    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - stickyHeight - 10;
     window.scrollTo({top, behavior: 'instant'});
     card.focus({ preventScroll: true });
   } else {
@@ -1469,6 +1489,8 @@ function closeMenu() {
 }
 function openChat(){dismissChatGreeting();const panel=$('#chatPanel');if(!panel.classList.contains('open'))chatReturnFocus=document.activeElement;panel.inert=false;panel.classList.add('open');$('#chatBackdrop').classList.add('open');$('#openChatFab').setAttribute('aria-expanded','true');setTimeout(()=>{if(panel.classList.contains('open'))$('#chatInput').focus()},80)}function closeChat(){const panel=$('#chatPanel');if(!panel.classList.contains('open'))return;panel.classList.remove('open');panel.inert=true;$('#chatBackdrop').classList.remove('open');$('#openChatFab').setAttribute('aria-expanded','false');if(chatReturnFocus?.isConnected)chatReturnFocus.focus();chatReturnFocus=null;}
 function answer(q){const s=q.toLowerCase();
+if(/수건|타월|타올|towel|タオル|毛巾/.test(s))return t(D.towelGuide);
+if(/호스트|연락|contact|host|連絡|联系|聯絡/.test(s))return t(D.stayFaqs.at(-1)[1]);
 if(/얼리|레이트|일찍|early|late check|早め|提前|延迟|延遲/.test(s))return t(D.assistance.issues.at(-1)[1]);
 if(/카드키|분실|lost.*key|key.*lost|紛失|遗失|遺失/.test(s))return t(D.assistance.issues.at(-2)[1]);
 if(/욕실|화장실|샤워|shower|bath|toilet|シャワー|浴室|淋浴/.test(s))return t(D.faqs[1][1]);
@@ -1529,7 +1551,15 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     navigator.clipboard.writeText(cp.dataset.copy).then(() => notifyCopy(t(D.ui.copied)), fallback);
   } else fallback();
   return
-}const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
+}
+  const sightPhoto = e.target.closest('[data-sight-photo]');
+  if (sightPhoto) {
+    const items = window.EXTAY_CHUNGMURO_TOURS.places.map(place => [place.image, t(place.name)]);
+    const index = Number(sightPhoto.dataset.sightPhoto);
+    openImageLightbox(...items[index], items, index);
+    return;
+  }
+const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
 $('#menuTop').onclick = openMenu;
 $('#closeMenu').onclick = closeMenu;
 menuPanel.addEventListener('cancel', event => {
