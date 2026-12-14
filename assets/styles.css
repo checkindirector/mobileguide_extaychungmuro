@@ -199,6 +199,8 @@ body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
 .arrival-step-copy h4 { margin: 2px 0 4px; color: var(--ink); font: 750 16px/1.4 var(--font-ko); }
 .arrival-step-copy p { margin: 0; color: var(--secondary); font: 500 15px/1.6 var(--font-ko); }
 .arrival-steps .image-zoom { display: block; width: 100%; padding: 0; margin-top: 10px; border: 0; overflow: hidden; background: var(--background); }
+.arrival-steps .image-zoom img { aspect-ratio: 760/507; }
+.arrival-steps .image-zoom:is([data-photo="arrival-4"],[data-photo="arrival-5"]) img { aspect-ratio: 507/760; }
 .arrival-steps .image-zoom img { display: block; width: 100%; max-height: 320px; object-fit: contain; }
 .wifi-network-graphic { grid-template-columns: minmax(0,1fr); }
 .wifi-network-graphic::after { content: none; }
@@ -657,7 +659,7 @@ body:not(.is-home) .concierge-widget { display: none; }
 .topic-links, .arrival-switch { padding: 12px 0; }
 .topic-links { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); }
 .arrival-switch { position: sticky; top: calc(72px + var(--safe-top)); z-index: 6; background: var(--background); }
-.transport-stack :is(#entrance,#station-walk,#parking) { scroll-margin-top: calc(158px + var(--safe-top)); }
+.transport-stack :is(#entrance,#station-walk,#parking) { scroll-margin-top: calc(80px + var(--safe-top) + var(--arrival-tabs, 68px)); }
 .topic-note, .detail-help p { font-size: 15px; line-height: 1.65; margin: 0; }
 [data-topic] .stay-info-link { margin-top: 12px; width: 100%; }
 .detail-help, .detail-footer { margin-top: 28px; padding: 24px 18px; background: #efebe4; border-radius: 8px; }

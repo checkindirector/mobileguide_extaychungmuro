@@ -342,18 +342,25 @@ function checkinOverview() {
 
 function updateSectionNav() {
   if (screen === 'transport') {
-    const links = all('.arrival-switch a');
-    const threshold = $('.arrival-switch').getBoundingClientRect().bottom + 16;
-    const selected = links.findLast(a => document.getElementById(a.dataset.go).getBoundingClientRect().top <= threshold) || links[0];
-    for (const a of links) {
-      if (a === selected) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
+    const nav = $('.arrival-switch');
+    const links = all('a',nav);
+    const stack = nav.nextElementSibling;
+    const height = nav.offsetHeight + 'px';
+    if (stack.style.getPropertyValue('--arrival-tabs') !== height) stack.style.setProperty('--arrival-tabs',height);
+    const threshold = nav.getBoundingClientRect().bottom + 12;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const selected = atEnd ? links.at(-1) : links.findLast(a =>
+      document.getElementById(a.dataset.go).getBoundingClientRect().top <= threshold) || links[0];
+    const previous = $('[aria-current]',nav);
+    if (previous !== selected) {
+      previous?.removeAttribute('aria-current');
+      selected.setAttribute('aria-current','location');
     }
   }
   if (screen !== 'checkin') return;
   const overview = $('.checkin-overview');
   const edge = overview.getBoundingClientRect().bottom + 12;
-  const current = all('.checkin-stack > article[id]').findLast(card => card.getBoundingClientRect().top <= edge);
+  const current = all('.checkin-stack > article[id]:not(#keycard)').findLast(card => card.getBoundingClientRect().top <= edge);
   const active = current?.id || 'checkin-steps';
   const previous = $('[aria-current]',overview);
   if (previous?.dataset.go === active) return;
