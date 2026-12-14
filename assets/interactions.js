@@ -182,7 +182,7 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
       airport: fromAirport ? [() => describe(gimpo ? guide.gimpo : guide.incheon),'airport-arrival']
         : toAirport ? [() => describe(gimpo ? guide.toGimpo : guide.toIncheon),'airport-departure']
         : [() => t(guestUI.airportChoice),'airport'],
-      wifi: [() => `${network}. ${t(ui.wifiPasswordHelp)}`,'wifi'],
+      wifi: [() => t(guestUI.wifiAnswer).replace('{network}',network),'wifi'],
       transport: [() => `${t(address)}. ${t(station)}. ${t(guide.entrance.text)}`,'transport'],
       entrance: [() => t(guide.entrance.text),'entrance',entrancePhoto],
       luggage: [() => t(guide.luggage.text),'luggage'],

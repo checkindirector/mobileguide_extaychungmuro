@@ -9,7 +9,7 @@ export const maps = {
   google: 'https://www.google.com/maps?cid=8614989874332049909',
 };
 export const booking = [
-  ['Airbnb', 'https://www.airbnb.co.kr/rooms/1517900583225213143'],
+  ['Airbnb', 'https://www.airbnb.co.kr/rooms/1517900583225213143', 'airbnb-official.svg'],
   ['Booking.com', 'https://www.booking.com/hotel/kr/extay-chungmuro.html', 'booking-com.svg'],
   ['Agoda', 'https://www.agoda.com/ko-kr/NewSite/ko-kr/hotel/index/66160149', 'agoda-official.png'],
   ['Trip.com', 'https://kr.trip.com/hotels/seoul-hotel-detail-131990727/extay-chungmuro/', 'trip-com.svg'],
@@ -100,7 +100,6 @@ export const ui = {
   help: ['도움이 필요할 때','Need help?','お困りのとき','需要帮助时','需要協助時'],
   contact: ['투숙 문의는 예약하신 플랫폼의 메시지로 보내주세요.','For help with your stay, message us on the platform you booked through.','滞在に関するご相談は予約サイトのメッセージからお送りください。','住宿问题请通过原预订平台留言。','住宿問題請透過原訂房平台留言。'],
   book: ['객실 예약','Book your stay','客室を予約','预订住宿','預訂住宿'],
-  airbnbRoom: ['더블룸 D2','Double room D2','ダブルルーム D2','双人房 D2','雙人房 D2'],
   capsuleNote: ['캡슐룸은 여성 전용입니다.','Capsule rooms are for women only.','カプセルルームは女性専用です。','胶囊房仅限女性入住。','膠囊房僅限女性入住。'],
   copyTaxi: ['택시용 주소 복사','Copy address for taxi','タクシー用の住所をコピー','复制出租车用地址','複製計程車用地址'],
   arrivalStairs: ['계단을 이용해 주세요. 엘리베이터는 없습니다.','Access is by stairs. There is no elevator.','階段をご利用ください。エレベーターはありません。','请走楼梯。楼内无电梯。','請走樓梯。樓內無電梯。'],

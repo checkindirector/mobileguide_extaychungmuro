@@ -43,6 +43,7 @@ const paths = {
   local_taxi:'M3 17v-5l2.5-6h13l2.5 6v5H3Zm0-5h18M6 15h1m10 0h1M5 17v2m14-2v2M10 6V3h4v3',
   payments:'M5 4h17v12H5zM2 8v11h16M16.5 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 10h.1m10.8 0h.1',
   arrow_back:'M20 12H4m7-7-7 7 7 7',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7.5v.5',
   stairs:'M2 20h5v-5h5v-5h5V5h5'
 };
 const icon = name => paths[name]
@@ -57,10 +58,10 @@ const link = (label, href, symbol = 'open_in_new', className = '') =>
 const nav = (id, label = sectionName(id), role = 'stay-info-link', symbol = sections[id][0]) =>
   `<button class="${role}" type="button" data-go="${id}">${icon(symbol)}<span>${escape(label)}</span></button>`;
 const mapLinks = className => link(t(ui.naver), maps.naver, 'location_on', className) + link('Google Maps', maps.google, 'map', className);
-const bookingLinks = () => booking.map(([label, href, logo]) => {
-  const room = label === 'Airbnb' ? t(ui.airbnbRoom) : '';
-  return `<a class="ota-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${escape(room ? `${label} · ${room}` : label)}">${logo ? `<img src="/assets/images/platforms/${logo}" alt="${label}">` : `<span>${label}</span>`}${room ? `<small>${escape(room)}</small>` : ''}</a>`;
-}).join('');
+const bookingLinks = () => booking.map(([label, href, logo]) =>
+  `<a class="ota-link" href="${escape(href)}" target="_blank" rel="noopener noreferrer">
+    <img src="/assets/images/platforms/${logo}" alt="${escape(label)}">
+  </a>`).join('');
 const photoButton = (name, label) => `<button type="button" class="image-zoom" data-photo="${name}" data-caption="${escape(label)}" aria-label="${escape(t(ui.photo))}"><img src="${img(name,true)}" alt="${escape(label)}" loading="lazy"></button>`;
 const figure = (name, label, spot = '') => `<figure class="figure"${spot ? ` data-guide-spot="${spot}"` : ''}>${photoButton(name,label)}<figcaption>${escape(label)}</figcaption></figure>`;
 const stepList = entry => entry.steps ? `<ol class="steps">${entry.steps.map(step => `<li>${escape(t(step))}</li>`).join('')}</ol>` : `<p>${escape(t(entry.text))}</p>`;
@@ -201,9 +202,9 @@ function browseButton(id, label) {
   return `<button class="nearby-all" type="button" data-go="${id}"><span>${escape(t(label))}</span>${icon('arrow_forward')}</button>`;
 }
 function bookingContent() {
-  return `<p class="booking-help">${t(guestUI.bookingHelp)}</p>
-    <nav class="ota-link-list" aria-label="${t(ui.book)}">${bookingLinks()}</nav>
-    <p class="booking-room-note">${t(ui.capsuleNote)}</p>`;
+  return `<p class="booking-room-note">${icon('info')}<strong>${t(ui.capsuleNote)}</strong></p>
+    <p class="booking-help">${t(guestUI.bookingHelp)}</p>
+    <nav class="ota-link-list" aria-label="${t(ui.book)}">${bookingLinks()}</nav>`;
 }
 
 function renderHome() {
@@ -216,7 +217,8 @@ function renderHome() {
   const questions = [
     ['checkinTime','schedule',guestUI.checkinTime], ['checkin','login',guestUI.checkinHow],
     ['early','event_available',guestUI.early], ['checkout','logout',guestUI.checkoutTime],
-    ['luggage','luggage',guide.luggage.title], ['supplies','countertops',guestUI.supplies]
+    ['luggage','luggage',guide.luggage.title], ['supplies','countertops',guestUI.supplies],
+    ['wifi','wifi',guestUI.wifiQuestion]
   ];
   const mosaic = [['suite-3','suite'],['capsule-3','capsule'],['lounge-2','lounge']];
   $('#homeContent').innerHTML = `
@@ -232,9 +234,9 @@ function renderHome() {
         <h2 class="concierge-heading">${t(ui.ask)}</h2><p class="concierge-greeting">${t(ui.prompt)}</p>
       </div>
       <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(ui.placeholder)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form>
-      <div class="home-questions-head"><h3>${t(guestUI.faq)}</h3><span>TOP 6</span></div>
+      <div class="home-questions-head"><h3>${t(guestUI.faq)}</h3><span>TOP ${questions.length}</span></div>
       <div class="quick-access-grid">${questions.map(([id,symbol,label]) =>
-        `<button type="button" class="quick-tile" data-question="${id}" aria-controls="chatPanel" aria-haspopup="dialog">${icon(symbol)}<b>${t(label)}</b></button>`).join('')}</div>
+        `<button type="button" class="quick-tile" data-question="${id}" aria-controls="chatPanel" aria-haspopup="dialog">${icon(symbol)}<b>${t(label)}</b>${id === 'wifi' ? icon('chevron_right') : ''}</button>`).join('')}</div>
       </div>
     </section>
     <section class="hotel-section room-preview"><header><h2>${sectionName('gallery')}</h2>
@@ -245,7 +247,9 @@ function renderHome() {
     <section class="hotel-section getting-section">
       <p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">${t(ui.location)}</h2>
       <div class="getting-card"><h3>${t(brand)}</h3><p class="getting-address">${t(address)}</p><p class="getting-transit">${t(station)}</p><div class="getting-actions">${mapLinks('')}</div></div>
-      <button class="airport-access-card" type="button" data-go="airport"><span class="airport-access-copy"><small>AIRPORT ACCESS</small><strong>${sectionName('airport')}</strong></span>${icon('arrow_forward')}</button>
+      <button class="airport-access-card" type="button" data-go="airport">
+        <img src="/assets/images/menu-heroes/transportation-hero.jpg" alt="" width="669" height="446" loading="lazy" decoding="async">
+        <span class="airport-access-copy"><small>AIRPORT ACCESS</small><strong>${sectionName('airport')}</strong></span>${icon('arrow_forward')}</button>
       <div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">${sectionName('restaurants')}</h2><div class="nearby-list">${previewPlaces(restaurants)}</div>${browseButton('restaurants',ui.browseFood)}</div>
       <div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title">${sectionName('tours')}</h2><div class="nearby-list">${previewPlaces(tours)}</div>${browseButton('tours',ui.browseTours)}</div>
     </section>

@@ -1,9 +1,12 @@
-const key = 'extay-chungmuro-v17';
+const key = 'extay-chungmuro-v18';
 const shell = [
   '/', '/assets/reference.css', '/assets/styles.css', '/assets/app.js',
   '/assets/interactions.js', '/assets/data.js', '/assets/guide.js', '/assets/local.js', '/assets/guest-extras.js', '/assets/rooms.js',
   '/assets/airport.js', '/assets/appliances.js', '/assets/photo-strip.js',
   '/assets/images/extay-logo.svg', '/assets/images/extay-logo-white.svg',
+  '/assets/images/platforms/airbnb-official.svg', '/assets/images/platforms/booking-com.svg',
+  '/assets/images/platforms/agoda-official.png', '/assets/images/platforms/trip-com.svg',
+  '/assets/images/menu-heroes/transportation-hero.jpg',
   '/assets/images/hero-1.webp', '/assets/font/oxanium-latin.woff2',
   '/assets/font/material-symbols-outlined.woff2',
 ];

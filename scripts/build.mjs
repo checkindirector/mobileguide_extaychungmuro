@@ -5,7 +5,7 @@ import {access, cp, mkdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {roomLabels, rooms} from '../assets/rooms.js';
-import {categories, languages, photoGroups, sections, ui} from '../assets/data.js';
+import {booking, categories, languages, photoGroups, sections, ui} from '../assets/data.js';
 import {entranceSteps, guide, travelLabels} from '../assets/guide.js';
 import {placeCategories, restaurants, tours} from '../assets/local.js';
 import {guestUI, checkinLabels, checkoutLabels, courses} from '../assets/guest-extras.js';
@@ -17,6 +17,10 @@ const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
 };
+for (const [name, href, logo] of booking) {
+  assert(href.startsWith('https://') && logo, 'Missing booking link or logo for ' + name);
+  await access(resolve(root, 'assets/images/platforms',logo));
+}
 for (const value of [...Object.values(ui), ...Object.values(roomLabels), ...Object.values(applianceLabels), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
 for (const device of Object.values(devices)) {
   verifyLocales(device.title);
