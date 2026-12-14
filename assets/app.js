@@ -6,7 +6,7 @@ import {entranceSteps, guide} from './guide.js';
 import {placeCategories, restaurants, tours} from './local.js';
 import {galleryContent, roomLabels} from './rooms.js';
 import {installInteractions} from './interactions.js';
-import {guestUI, checkinLabels, checkoutLabels, courses, stationWalkMap} from './guest-extras.js';
+import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses, stationWalkMap} from './guest-extras.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -211,8 +211,6 @@ function renderHome() {
   const essentials = [
     ['checkin-steps','login',t(ui.checkin),'15:00'],
     ['checkout-steps','logout',t(ui.checkout),'11:00'],
-    ['transport','map',sectionName('transport'),t(guestUI.addressAndEntrance)],
-    ['wifi','wifi',sectionName('wifi'),network],
   ];
   const questions = [
     ['checkinTime','schedule',guestUI.checkinTime], ['checkin','login',guestUI.checkinHow],
@@ -222,8 +220,7 @@ function renderHome() {
   ];
   const mosaic = [['suite-3','suite'],['capsule-3','capsule'],['lounge-2','lounge']];
   $('#homeContent').innerHTML = `
-    <section class="hotel-section stay-essentials" id="quickAccess">
-      <div class="essentials-head"><h2 class="essentials-title">${t(ui.essentials)}</h2></div>
+    <section class="hotel-section stay-essentials" id="quickAccess" aria-label="${t(ui.checkin)} · ${t(ui.checkout)}">
       <div class="essentials-grid">${essentials.map(([id,symbol,label,value]) => `<a href="#${id}" data-go="${id}" class="essential-item"><span class="essential-icon">${icon(symbol)}</span><span class="essential-copy"><small>${label}</small><strong>${value}</strong></span></a>`).join('')}</div>
       <a class="essential-notice" href="#parking" data-go="parking">${icon('stairs')}<span>${t(guestUI.stairsParking)}</span>${icon('chevron_right')}</a>
     </section>
@@ -253,8 +250,8 @@ function renderHome() {
       <div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">${sectionName('restaurants')}</h2><div class="nearby-list">${previewPlaces(restaurants)}</div>${browseButton('restaurants',ui.browseFood)}</div>
       <div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title">${sectionName('tours')}</h2><div class="nearby-list">${previewPlaces(tours)}</div>${browseButton('tours',ui.browseTours)}</div>
     </section>
-    <section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">${t(ui.often)}</h2>
-      <div class="stay-info-links">${['appliances','laundry','rules','guidebook'].map(id => nav(id)).join('')}</div>
+    <section class="hotel-section" id="stayGuide">
+      ${stayFaqContent(t)}
       <article class="home-booking" id="booking" aria-labelledby="reserveTitle">
         <h3 tabindex="-1">${icon('event_available')}<span id="reserveTitle">${t(ui.reservationTitle)}</span></h3>
         ${bookingContent()}

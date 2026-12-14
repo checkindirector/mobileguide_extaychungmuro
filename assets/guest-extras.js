@@ -23,7 +23,32 @@ export const guestUI = {
   book: ['예약하기','Book a stay','予約する','预订','預訂'],
   quickNav: ['빠른 메뉴','Quick navigation','クイックメニュー','快捷菜单','快捷選單'],
   bookingHelp: ['예약 플랫폼에서 날짜, 객실과 요금을 확인하세요.','Check dates, room availability and rates on your booking platform.','予約サイトで日程・空室・料金をご確認ください。','请在预订平台查看日期、房态与房价。','請在訂房平台查看日期、房況與房價。'],
-  addressAndEntrance: ['주소·입구 사진','Address & entrance','住所・入口写真','地址与入口照片','地址與入口照片'],
+  stayFaq: ['투숙 중 자주 묻는 질문','Questions during your stay','滞在中のよくあるご質問','入住期间常见问题','入住期間常見問題'],
+  climateQuestion: ['객실 온도는 어떻게 조절하나요?','How do I adjust the room temperature?','客室の温度はどう調節しますか？','如何调节房间温度？','如何調整房間溫度？'],
+  climateAnswer: [
+    '객실에 비치된 에어컨 리모컨으로 전원과 온도를 조절하세요.',
+    'Use the air conditioner remote in your room to turn the unit on or off and set the temperature.',
+    '客室のエアコンのリモコンで電源のオン・オフと温度調節ができます。',
+    '请使用客房内的空调遥控器开关空调并调节温度。',
+    '請使用客房內的冷氣遙控器開關冷氣並調整溫度。'
+  ],
+  washQuestion: ['세탁기와 건조기는 어디에 있나요?','Where are the washer and dryer?','洗濯機と乾燥機はどこにありますか？','洗衣机和烘干机在哪里？','洗衣機和烘衣機在哪裡？'],
+  washAnswer: [
+    '공용 주방 냉장고 옆에 있습니다. 아래쪽은 세탁기, 위쪽은 건조기입니다.',
+    'They are next to the fridge in the shared kitchen. The washer is on the bottom and the dryer is on top.',
+    '共用キッチンの冷蔵庫の隣にあります。下が洗濯機、上が乾燥機です。',
+    '就在共用厨房的冰箱旁。下方是洗衣机，上方是烘干机。',
+    '就在共用廚房的冰箱旁。下方是洗衣機，上方是烘衣機。'
+  ],
+  quietQuestion: ['조용히 해야 하는 시간은 언제인가요?','When do quiet hours start?','何時から静かにすればよいですか？','几点开始需要保持安静？','幾點開始需要保持安靜？'],
+  quietAnswer: [
+    '밤 10시부터는 다른 투숙객을 위해 소음을 줄여 주세요.',
+    'Please keep noise to a minimum from 10 pm so other guests can rest.',
+    'ほかのお客様のため、午後10時以降はお静かにお過ごしください。',
+    '晚上10点起，请保持安静，以免影响其他住客休息。',
+    '晚上10點起，請保持安靜，以免影響其他房客休息。'
+  ],
+  fullGuide: ['투숙 가이드 전체 보기','View the full guest guide','宿泊ガイドをすべて見る','查看完整入住指南','查看完整住宿指南'],
   stairsParking: ['계단 이용 · 건물 내 주차 불가','Stairs only · no on-site parking','階段のみ・館内駐車場なし','仅有楼梯 · 楼内无停车位','僅有樓梯 · 樓內無停車位'],
   walk: ['충무로역 도보','Walk from Chungmuro Station','忠武路駅から徒歩','从忠武路站步行','從忠武路站步行'],
   walkTitle: ['충무로역 1번 출구에서 도보 약 3분','About 3 minutes from Chungmuro Station Exit 1','忠武路駅1番出口から徒歩約3分','从忠武路站1号出口步行约3分钟','從忠武路站1號出口步行約3分鐘'],
@@ -80,3 +105,18 @@ export const courses = [
     stops:['jungbu','gwangjang','ddp'],
   },
 ];
+
+export function stayFaqContent(t) {
+  const rows = [
+    ['appliance-climate', guestUI.climateQuestion, guestUI.climateAnswer],
+    ['appliance-wash', guestUI.washQuestion, guestUI.washAnswer],
+    ['quiet', guestUI.quietQuestion, guestUI.quietAnswer]
+  ];
+  return `<h2 class="stay-guide-title">${t(guestUI.stayFaq)}</h2>
+      <div class="stay-info-links">
+        ${rows.map(([id,question,answer]) => `<a class="stay-info-link stay-answer" href="#${id}" data-go="${id}">
+          <div><h3>${t(question)}</h3><p>${t(answer)}</p></div><span aria-hidden="true">›</span>
+        </a>`).join('')}
+        <a class="stay-info-link" href="#guidebook" data-go="guidebook"><span class="mi" aria-hidden="true">menu_book</span><span>${t(guestUI.fullGuide)}</span></a>
+      </div>`;
+}

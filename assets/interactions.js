@@ -373,9 +373,11 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   const updateHeader = () => {
     const y = Math.max(0,window.scrollY);
     const crossedHero = document.body.classList.toggle('hero-scrolled', getScreen() === 'home' && y >= hero.offsetHeight - 76);
-    // Keep the floating launcher clear of the booking links.
-    document.body.classList.toggle('booking-visible',
-      crossedHero && $('#booking').getBoundingClientRect().top < window.innerHeight - 76);
+    // Keep the launcher clear of the inline concierge, FAQ and booking links.
+    document.body.classList.toggle('inline-help-visible', crossedHero && (
+      $('.concierge-hub').getBoundingClientRect().bottom > 72 ||
+      $('#stayGuide').getBoundingClientRect().top < window.innerHeight - 76
+    ));
     if (y < 12 || (crossedHero && lastY < hero.offsetHeight - 76)) {
       document.body.classList.remove('reading-down');
     } else if (Math.abs(y - lastY) < 8) return;

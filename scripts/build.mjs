@@ -1,18 +1,18 @@
 import {airportLabels} from '../assets/airport.js';
 import {applianceLabels, devices} from '../assets/appliances.js';
 import assert from 'node:assert/strict';
-import {access, cp, mkdir, readFile} from 'node:fs/promises';
+import {access, cp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {roomLabels, rooms} from '../assets/rooms.js';
 import {booking, categories, languages, photoGroups, sections, ui} from '../assets/data.js';
 import {entranceSteps, guide, travelLabels} from '../assets/guide.js';
 import {placeCategories, restaurants, tours} from '../assets/local.js';
-import {guestUI, checkinLabels, checkoutLabels, courses} from '../assets/guest-extras.js';
+import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses} from '../assets/guest-extras.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
-const files = ['index.html','assets','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const files = ['assets','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
 const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
@@ -78,4 +78,10 @@ for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) awai
 for (const [, asset] of (reference + styles).matchAll(/url\(["']?(images\/[^"'\)]+)["']?\)/g)) await access(resolve(root,'assets',asset));
 await mkdir(output,{recursive:true});
 await Promise.all(files.map(file => cp(resolve(root,file),resolve(output,file),{recursive:true})));
+// Share the initial Korean questions with the localized client render.
+const slot = '<div id="homeContent"></div>';
+assert(html.includes(slot), 'Missing home content container');
+const faq = stayFaqContent(values => values[0]);
+const home = `<div id="homeContent"><section class="hotel-section" id="stayGuide">${faq}</section></div>`;
+await writeFile(resolve(output,'index.html'), html.replace(slot, () => home));
 console.log(`Validated ${languages.length} languages and ${Object.values(photoGroups).flat().length} gallery photos.`);
