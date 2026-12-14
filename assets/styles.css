@@ -58,18 +58,6 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .hero-panel::before { display: none; }
 .landing-hero .hero-title { font-size: clamp(31px, 10.5vw, 49px) !important; }
 .landing-hero .eyebrow { font-size: clamp(10px, 3.2vw, 13px); }
-.hero-guest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
-.hero-booking {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 9px 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--signature);
-  color: var(--background);
-  font: 700 14px/1.3 var(--font-ko);
-}
 .hero-photo-primary { background-position: 41% center; }
 .hero-photo-secondary { background-position: 49% center; }
 .hero-photo-tertiary { background-position: 59% center; }
@@ -131,15 +119,46 @@ body.is-home:not(.hero-scrolled) .home-language-btn { color: #fff; background: r
 .concierge-launcher > .mi { color: var(--signature); font-size: 29px; }
 .concierge-launcher-caption { font-size: 11px; }
 body.has-modal .concierge-widget .concierge-launcher { visibility: hidden; }
-.stay-info-links { padding-bottom: 8px; }
-.home-support-card { scroll-margin-top: 90px; background: var(--background); border-color: var(--line); }
-.home-support-intro { background: var(--signature); }
-.home-support-intro h3, .home-support-intro small, .home-support-icon { color: var(--card); }
-.home-support-details, .home-support-booking { background: var(--background); border-color: var(--line); }
-.home-support-card .platform-contact-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.platform-contact-logos .ota-link { color: var(--ink); background: #fff; font: 800 14px/1 var(--font-ko); }
-.platform-contact-logos .ota-link:has(small) { gap: 4px; }
-.platform-contact-logos .ota-link small { font-size: 12px; font-weight: 600; line-height: 1.35; text-align: center; }
+/* Keep the four stay links scannable, with a separate contact and booking area. */
+#stayGuide .stay-guide-title { color: var(--signature); margin-bottom: 16px; }
+#stayGuide .stay-info-links { border-top: 2px solid var(--secondary); }
+#stayGuide .stay-info-link {
+  display: flex; align-items: center; gap: 13px; padding: 12px 4px;
+  min-height: 66px; border-bottom: 1px solid var(--line); color: var(--secondary);
+}
+#stayGuide .stay-info-link .mi {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 8px;
+  border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 22px;
+}
+#stayGuide .stay-info-link span:last-child { color: inherit; font-size: 16px; font-weight: 750; overflow-wrap: anywhere; }
+#stayGuide .stay-info-link::after {
+  content: ""; width: 8px; height: 8px; flex: none; margin: 0 6px 0 auto;
+  border-top: 1.8px solid var(--accent); border-right: 1.8px solid var(--accent); transform: rotate(45deg);
+}
+#stayGuide .stay-info-link:is(:hover,:focus-visible,:active) { background: var(--card); }
+.guest-actions { margin: 24px 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.guest-action {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 8px; align-items: center;
+  padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  color: var(--signature); scroll-margin-top: calc(88px + var(--safe-top));
+}
+.guest-action h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 19px; line-height: 1.35; overflow-wrap: anywhere; }
+.guest-action h3 .mi { color: var(--accent); font-size: 24px; flex-shrink: 0; }
+.guest-action p { grid-column: 1/-1; margin: 0; font-size: 15px; line-height: 1.6; color: var(--secondary); word-break: keep-all; overflow-wrap: anywhere; }
+.guest-action :is(button,a) {
+  grid-area: 1/2; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 44px; padding: 8px 10px 8px 13px; border: 0; border-radius: 7px;
+  color: var(--signature); background: var(--background); text-decoration: none;
+  font: 700 14px/1.35 var(--font-ko); text-align: center;
+}
+.guest-action :is(button,a) .mi { font-size: 17px; }
+.guest-action [data-booking] { background: var(--signature); color: var(--card); }
+.guest-action :is(button,a):is(:hover,:focus-visible,:active) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 360px) {
+  .guest-action { padding: 12px; }
+  .guest-action h3 { font-size: 17px; gap: 6px; }
+  .guest-action :is(button,a) { font-size: 13px; padding-inline: 8px; }
+}
 .booking-room-note { margin: 0 0 8px; color: var(--secondary); text-align: center; font: 500 13px/1.5 var(--font-ko); }
 .hotel-footer { margin-top: 18px; }
 .nearby-list .nearby-card { grid-template-columns: 42% minmax(0,1fr); height: auto; min-height: 138px; border-color: var(--line); background: var(--card); }
@@ -584,8 +603,6 @@ figure[data-guide-spot="return"] { --spot-left: 49%; --spot-top: 61%; --spot-wid
 .menu-nav .menu-copy small { margin-top: 3px; font-size: 12px; }
 .menu-nav .menu-icon .mi { font-size: 20px; }
 .landing-hero .hero-panel { padding-bottom: calc(58px + var(--safe)); }
-.hero-guest-actions { gap: 10px; }
-.hero-guest-actions .hero-booking { justify-content: center; min-width: 96px; }
 .hero-swipe-controls .hero-slide-bars { left: 50%; right: auto; bottom: calc(16px + var(--safe)); transform: translateX(-50%); background: transparent; border: 0; backdrop-filter: none; }
 .hero-swipe-controls .hero-swipe-arrow { width: 34px; height: 34px; min-width: 0; min-height: 0; border-color: rgba(255,255,255,.38); background: rgba(20,20,20,.15); box-shadow: none; backdrop-filter: blur(5px); }
 .hero-swipe-arrow::before { content: ""; position: absolute; inset: -6px; }
@@ -613,11 +630,10 @@ body.reading-down .concierge-widget:not(:focus-within) .concierge-launcher { vis
 @media (max-width: 360px) {
   .concierge-hub .concierge-intro { grid-template-columns: minmax(0,1fr) 68px; gap: 8px; }
   .concierge-hub .quick-tile b { font-size: 12px; }
-  .hero-guest-actions .hero-booking { min-width: 88px; padding-inline: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .concierge-widget { transition: none; } }
 
-body:not(.is-home) .concierge-widget { display: none; }
+body:not(.is-home) .concierge-widget, body.guest-actions-visible .concierge-widget { display: none; }
 #detailScreens .screen .page-title { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 #detailScreens :is(#checkinTitle,#toursTitle,#laundryTitle,#rulesTitle) { font-size: clamp(23px,8vw,36px); line-height: 1.22; letter-spacing: -.035em; }
 .transport-screen .destination-pin b, .transport-screen .destination-chip b, .trip-note { word-break: keep-all; overflow-wrap: anywhere; }

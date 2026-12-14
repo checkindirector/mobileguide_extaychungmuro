@@ -126,10 +126,10 @@ function selectTopic(route) {
   for (const panel of all('[data-topic]',root)) panel.hidden = panel.dataset.topic !== route;
 }
 
-function detailHelp() {
-  return `<aside class="detail-help"><small>HERE TO HELP</small><h3>${t(ui.help)}</h3>
-    <p>${t(ui.contact)}</p><button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)} ↗</button></aside>
-    <footer class="detail-footer"><b>EXTAY MANSION CHUNGMURO</b><p>${t(address)}</p></footer>`;
+function detailFooter(id) {
+  const help = id === 'airport' || id.startsWith('airport-') ? '' : `<aside class="detail-help"><small>HERE TO HELP</small><h3>${t(ui.help)}</h3>
+    <p>${t(ui.contact)}</p><button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)} ↗</button></aside>`;
+  return `${help}<footer class="detail-footer"><b>EXTAY MANSION CHUNGMURO</b><p>${t(address)}</p></footer>`;
 }
 
 function arrivalLinks() {
@@ -239,11 +239,20 @@ function renderHome() {
       <div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title">${sectionName('tours')}</h2><div class="nearby-list">${previewPlaces(tours)}</div>${browseButton('tours',ui.browseTours)}</div>
     </section>
     <section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">${t(ui.often)}</h2>
-      <div class="stay-info-links">${['appliances','laundry','rules','guidebook'].map(id => nav(id)).join('')}
-        <article class="home-support-card" id="booking"><div class="home-support-intro"><span class="home-support-icon">${icon('support_agent')}</span><div><small>NEED HELP?</small><h3>${t(ui.help)}</h3></div></div>
-          <div class="home-support-details"><p class="home-help-copy">${t(ui.contact)}</p><div class="home-support-booking"><h3 class="ota-booking-hint" tabindex="-1">${t(ui.book)}</h3><p class="booking-room-note">${t(ui.capsuleNote)}</p><nav class="ota-link-list platform-contact-logos" aria-label="${t(ui.book)}">${bookingLinks()}</nav></div></div>
+      <div class="stay-info-links">${['appliances','laundry','rules','guidebook'].map(id => nav(id)).join('')}</div>
+      <div class="guest-actions">
+        <article class="guest-action" aria-labelledby="inquiryTitle">
+          <h3>${icon('support_agent')}<span id="inquiryTitle">${t(ui.inquiry)}</span></h3>
+          <p>${t(ui.contact)}</p>
+          <button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)}${icon('chevron_right')}</button>
         </article>
-      </div><footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span>${siteInfo()}</footer>
+        <article class="guest-action" id="booking" aria-labelledby="reserveTitle">
+          <h3 tabindex="-1">${icon('event_available')}<span id="reserveTitle">${t(ui.reservationTitle)}</span></h3>
+          <p>${t(guestUI.bookingHelp)}</p>
+          <a href="#booking" data-booking aria-haspopup="dialog" aria-controls="bookingPanel">${t(guestUI.book)}${icon('chevron_right')}</a>
+        </article>
+      </div>
+      <footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span>${siteInfo()}</footer>
     </section>`;
 }
 
@@ -411,7 +420,7 @@ function renderDetails() {
   const headers = {gallery:'gallery-head',checkin:'checkin-hero',transport:'transport-hero',airport:'transport-hero','airport-arrival':'trip-header','airport-departure':'trip-header',facilities:'guide-detail-hero facilities-hero',restaurants:'restaurants-hero',tours:'restaurants-hero tours-hero',wifi:'wifi-hero',laundry:'guide-detail-hero laundry-hero',trash:'guide-detail-hero trash-hero',rules:'guide-detail-hero rules-hero',guidebook:'guidebook-hero'};
   const screenClasses = {gallery:'gallery-screen',transport:'transport-screen',airport:'transport-screen','airport-arrival':'transport-screen','airport-departure':'transport-screen',facilities:'guide-detail-screen',restaurants:'restaurants-screen',tours:'restaurants-screen tours-screen',wifi:'wifi-screen',appliances:'appliance-guide',laundry:'guide-detail-screen',trash:'guide-detail-screen',rules:'guide-detail-screen rules-screen',guidebook:'guidebook-screen'};
   $('#detailScreens').innerHTML = Object.entries(contents).map(([id,content]) => `<section class="screen ${screenClasses[id] || ''}" data-screen="${id}" aria-labelledby="${id}Title" hidden>
-    ${headers[id] ? `<article class="${headers[id]}"><p class="section-kicker">${sections[id][1]}</p><h2 class="page-title" id="${id}Title" tabindex="-1">${t(headingTitles[id] || sections[id][2])}</h2><p class="screen-summary">${t(id === 'airport' ? airportLabels.choose : sections[id][3])}</p></article>` : ''}${content}${detailHelp()}</section>`).join('');
+    ${headers[id] ? `<article class="${headers[id]}"><p class="section-kicker">${sections[id][1]}</p><h2 class="page-title" id="${id}Title" tabindex="-1">${t(headingTitles[id] || sections[id][2])}</h2><p class="screen-summary">${t(id === 'airport' ? airportLabels.choose : sections[id][3])}</p></article>` : ''}${content}${detailFooter(id)}</section>`).join('');
   for (const [name,value] of selections) {
     const choice = $(`.airport-picker input[name="${name}"][value="${value}"]`);
     if (choice) choice.checked = true;
@@ -525,7 +534,6 @@ function navigate(id) {
 function render() {
   document.documentElement.lang = language;
   $('#homeLangText').textContent = codes[languages.indexOf(language)];
-  $('#heroBooking').textContent = t(ui.book);
   all('[data-language]').forEach(button => button.setAttribute('aria-pressed',button.dataset.language === language));
   const labels = {menuTop:ui.menu,menuPanel:ui.menu,homeLangToggle:ui.language,closeMenu:ui.close,closeChat:ui.close,closeImageLightbox:ui.close,imageLightbox:ui.photo,lightboxPrev:ui.prev,lightboxNext:ui.next,openChatFab:ui.ask,chatInput:ui.placeholder,chatSend:ui.send};
   for (const [id, label] of Object.entries(labels)) $(`#${id}`).setAttribute('aria-label',t(label));
