@@ -1,5 +1,4 @@
 export const guestUI = {
-  siteInfo: ['사이트 정보','Site information','サイト情報','网站信息','網站資訊'],
   credits: ['사진 출처','Photo credits','写真提供','图片来源','照片來源'],
   home: ['홈','Home','ホーム','首页','首頁'],
   rooms: ['공간','Space','空間','空间','空間'],

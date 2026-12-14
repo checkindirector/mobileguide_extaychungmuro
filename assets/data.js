@@ -96,7 +96,6 @@ export const ui = {
   browseFood: ['맛집 · 카페 모두 보기','Explore local food','飲食店をすべて見る','查看附近美食','查看附近美食'],
   browseTours: ['관광지 · 추천 코스 모두 보기','Explore nearby tours','周辺観光をすべて見る','查看周边游览','查看周邊遊覽'],
   reservationTitle: ['객실 예약','Reservations','客室予約','客房预订','客房預訂'],
-  inquiry: ['투숙 문의','Stay inquiries','お問い合わせ','住宿咨询','住宿諮詢'],
   often: ['자주 찾는 안내','During your stay','滞在中によく見る案内','住宿常用信息','住宿常用資訊'],
   help: ['도움이 필요할 때','Need help?','お困りのとき','需要帮助时','需要協助時'],
   contact: ['투숙 문의는 예약하신 플랫폼의 메시지로 보내주세요.','For help with your stay, message us on the platform you booked through.','滞在に関するご相談は予約サイトのメッセージからお送りください。','住宿问题请通过原预订平台留言。','住宿問題請透過原訂房平台留言。'],

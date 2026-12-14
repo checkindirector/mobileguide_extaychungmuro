@@ -127,9 +127,11 @@ function selectTopic(route) {
 }
 
 function detailFooter(id) {
-  const help = id === 'airport' || id.startsWith('airport-') ? '' : `<aside class="detail-help"><small>HERE TO HELP</small><h3>${t(ui.help)}</h3>
-    <p>${t(ui.contact)}</p><button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)} ↗</button></aside>`;
-  return `${help}<footer class="detail-footer"><b>EXTAY MANSION CHUNGMURO</b><p>${t(address)}</p></footer>`;
+  if (id === 'airport' || id.startsWith('airport-')) return '';
+  const credits = Object.hasOwn(placeData,id) ? photoCredits(placeData[id]) : '';
+  return `<aside class="detail-help"><small>HERE TO HELP</small><h3>${t(ui.help)}</h3>
+    <p>${t(ui.contact)}</p><button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)} ↗</button></aside>
+    <footer class="detail-footer"><b>EXTAY MANSION CHUNGMURO</b><p>${t(address)}</p>${credits}</footer>`;
 }
 
 function arrivalLinks() {
@@ -181,12 +183,12 @@ function placePhoto(place, full = false) {
   return `<img class="place-photo" data-place="${place.id}" src="${img(name,true)}" ${responsive} loading="lazy" decoding="async" alt="">`;
 }
 
-function siteInfo() {
-  const credits = [...restaurants,...tours].map(place => {
+function photoCredits(places) {
+  const credits = places.map(place => {
     const [author,source,license,terms] = place.photoCredit;
     return `<li><a href="${escape(source)}" target="_blank" rel="noopener noreferrer">${escape(t(place.name))} · ${escape(author)}</a>${license ? ` · <a href="${terms}" target="_blank" rel="noopener noreferrer">${license}</a>` : ''}</li>`;
   }).join('');
-  return `<details class="site-info"><summary>${t(guestUI.siteInfo)}</summary><h3>${t(guestUI.credits)}</h3><ul>${credits}</ul></details>`;
+  return `<details class="photo-credits"><summary>${t(guestUI.credits)}</summary><ul>${credits}</ul></details>`;
 }
 
 function previewPlaces(places) {
@@ -198,6 +200,12 @@ function previewPlaces(places) {
 function browseButton(id, label) {
   return `<button class="nearby-all" type="button" data-go="${id}"><span>${escape(t(label))}</span>${icon('arrow_forward')}</button>`;
 }
+function bookingContent() {
+  return `<p class="booking-help">${t(guestUI.bookingHelp)}</p>
+    <nav class="ota-link-list" aria-label="${t(ui.book)}">${bookingLinks()}</nav>
+    <p class="booking-room-note">${t(ui.capsuleNote)}</p>`;
+}
+
 function renderHome() {
   const essentials = [
     ['checkin-steps','login',t(ui.checkin),'15:00'],
@@ -218,8 +226,11 @@ function renderHome() {
       <a class="essential-notice" href="#parking" data-go="parking">${icon('stairs')}<span>${t(guestUI.stairsParking)}</span>${icon('chevron_right')}</a>
     </section>
     <section class="hotel-section">
-      <div class="concierge-hub"><div class="concierge-intro"><div><p class="concierge-kicker">EXTAY CONCIERGE</p><h2 class="concierge-heading">${t(ui.ask)}</h2><p class="concierge-greeting">${t(ui.prompt)}</p></div>
-      <img class="concierge-brand-logo" src="/assets/images/extay-logo-white.svg" alt="EXTAY"></div>
+      <div class="concierge-hub"><div class="concierge-intro">
+        <p class="concierge-kicker" lang="en">EXTAY CONCIERGE</p>
+        <img class="concierge-brand-logo" src="/assets/images/extay-logo-white.svg" alt="EXTAY">
+        <h2 class="concierge-heading">${t(ui.ask)}</h2><p class="concierge-greeting">${t(ui.prompt)}</p>
+      </div>
       <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(ui.placeholder)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form>
       <div class="home-questions-head"><h3>${t(guestUI.faq)}</h3><span>TOP 6</span></div>
       <div class="quick-access-grid">${questions.map(([id,symbol,label]) =>
@@ -240,19 +251,11 @@ function renderHome() {
     </section>
     <section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">${t(ui.often)}</h2>
       <div class="stay-info-links">${['appliances','laundry','rules','guidebook'].map(id => nav(id)).join('')}</div>
-      <div class="guest-actions">
-        <article class="guest-action" aria-labelledby="inquiryTitle">
-          <h3>${icon('support_agent')}<span id="inquiryTitle">${t(ui.inquiry)}</span></h3>
-          <p>${t(ui.contact)}</p>
-          <button type="button" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">${t(ui.facility)}${icon('chevron_right')}</button>
-        </article>
-        <article class="guest-action" id="booking" aria-labelledby="reserveTitle">
-          <h3 tabindex="-1">${icon('event_available')}<span id="reserveTitle">${t(ui.reservationTitle)}</span></h3>
-          <p>${t(guestUI.bookingHelp)}</p>
-          <a href="#booking" data-booking aria-haspopup="dialog" aria-controls="bookingPanel">${t(guestUI.book)}${icon('chevron_right')}</a>
-        </article>
-      </div>
-      <footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span>${siteInfo()}</footer>
+      <article class="home-booking" id="booking" aria-labelledby="reserveTitle">
+        <h3 tabindex="-1">${icon('event_available')}<span id="reserveTitle">${t(ui.reservationTitle)}</span></h3>
+        ${bookingContent()}
+      </article>
+      <footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>SEOUL, KOREA</span></footer>
     </section>`;
 }
 
@@ -266,8 +269,7 @@ function renderNavigation() {
     ${icon('event_available')}<span>${t(guestUI.book)}</span></a>`;
   $('#bookingTitle').textContent = t(ui.book);
   $('#closeBooking').setAttribute('aria-label',t(ui.close));
-  $('#bookingOptions').innerHTML = `<p>${t(guestUI.bookingHelp)}</p><p class="booking-room-note">${t(ui.capsuleNote)}</p>
-    <nav class="ota-link-list" aria-label="${t(ui.book)}">${bookingLinks()}</nav><p class="booking-contact">${t(ui.contact)}</p>`;
+  $('#bookingOptions').innerHTML = bookingContent();
 }
 
 function selectGallery(category) {
