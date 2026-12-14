@@ -1512,20 +1512,18 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 }
 
 .hero-panel .hero-title {
-  --hero-original: clamp(37px, 12vw, 65px);
-  font-size: calc(var(--hero-original) * .7);
+  font-size: clamp(37px, 12vw, 65px);
   letter-spacing: -.055em;
   white-space: nowrap;
 }
-.hero-title .hero-mansion {
-  font-size: calc(var(--hero-original) * .4);
+.hero-title .hero-mansion,
+.hero-title .hero-branch {
+  font-size: .85em;
 }
 .hero-title .hero-branch {
-  /* The second line started at 85% of the original title size. */
   display: block;
-  font-size: calc(var(--hero-original) * .85 * .4);
-  margin-top: .38em;
-  line-height: 1.1;
+  margin-top: .1em;
+  line-height: 1.08;
 }
 .landing-hero::after {
   background: rgba(20, 20, 20, .29);
