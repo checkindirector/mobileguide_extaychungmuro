@@ -258,6 +258,14 @@ export function installInteractions({$, all, t, img, ui, guide, entrancePhoto, n
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!event.target.closest('#homeLanguage')) toggleLanguage(false);
+    const closeRoute = event.target.closest('[data-close-route]');
+    if (closeRoute) {
+      const method = closeRoute.closest('details');
+      method.open = false;
+      method.querySelector('summary').focus({preventScroll:true});
+      method.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
     const routeLink = event.target.closest('a[data-go], a[data-booking]');
     if (routeLink && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       const route = routeLink.dataset.go || 'booking';

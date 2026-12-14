@@ -1,3 +1,4 @@
+import {airportLabels} from '../assets/airport.js';
 import {applianceLabels, devices} from '../assets/appliances.js';
 import assert from 'node:assert/strict';
 import {access, cp, mkdir, readFile} from 'node:fs/promises';
@@ -48,7 +49,7 @@ for (const item of Object.values(guide)) {
   verifyLocales(item.title);
   for (const content of item.steps || [item.text]) verifyLocales(content);
 }
-for (const value of [...Object.values(travelLabels), ...Object.values(placeCategories)]) verifyLocales(value);
+for (const value of [...Object.values(travelLabels), ...Object.values(airportLabels), ...Object.values(placeCategories)]) verifyLocales(value);
 for (const {title,text,photo} of Object.values(entranceSteps)) {
   verifyLocales(title);
   verifyLocales(text);
