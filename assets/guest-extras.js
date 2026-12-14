@@ -4,7 +4,16 @@ export const guestUI = {
   rooms: ['공간','Space','空間','空间','空間'],
   guide: ['투숙 가이드','Stay guide','滞在ガイド','入住指南','入住指南'],
   nearby: ['로컬 추천','Local picks','地元のおすすめ','本地推荐','在地推薦'],
-  faq: ['자주 묻는 질문','Popular questions','よくある質問','常见问题','常見問題'],
+  greeting: ['필요한 정보를 바로 찾아드릴게요.','Let us help you find what you need.','必要な情報をすぐにお探しします。','帮您快速找到所需信息。','協助您快速找到需要的資訊。'],
+  quickTitle: ['자주 찾는 안내','Quick links','よく見るご案内','常用指南','常用指南'],
+  quickPrompt: ['체크인, 교통, Wi-Fi를 물어보세요.','Ask about check-in or Wi-Fi.','チェックイン、交通、Wi-Fiなど','询问入住、交通或 Wi-Fi','詢問入住、交通或 Wi-Fi'],
+  getHere: ['찾아오는 길','Directions','アクセス','前往住宿','前往住宿'],
+  stationExit: ['충무로역 1번 출구','Chungmuro Exit 1','忠武路駅1番出口','忠武路站1号口','忠武路站1號出口'],
+  arrivalTime: ['15:00부터','From 15:00','15:00から','15:00起','15:00起'],
+  departureTime: ['11:00까지','By 11:00','11:00まで','11:00前','11:00前'],
+  bagLocation: ['키오스크 옆','By the kiosk','端末の横','自助机旁','自助機旁'],
+  connection: ['연결 안내','How to connect','接続方法','连接指南','連線指南'],
+  airports: ['인천 · 김포','ICN · GMP','仁川・金浦','仁川 · 金浦','仁川 · 金浦'],
   wifiAnswer: [
     '기기의 Wi-Fi 목록에서 {network}를 선택하세요. 비밀번호는 숙소 현장 안내를 확인하거나 예약 플랫폼 메시지로 문의해 주세요.',
     'Select {network} in your Wi-Fi settings. For the password, check the notice at the property or message us on your booking platform.',
@@ -12,44 +21,124 @@ export const guestUI = {
     '请在 Wi-Fi 设置中选择 {network}。密码请查看住宿现场的说明，或通过预订平台发消息咨询。',
     '請在 Wi-Fi 設定中選擇 {network}。密碼請查看住宿現場的說明，或透過預訂平台傳訊息詢問。',
   ],
-  wifiQuestion: ['와이파이는 어떻게 연결하나요?','How do I connect to Wi-Fi?','Wi-Fiの接続方法は？','如何连接 Wi-Fi？','如何連接 Wi-Fi？'],
-  checkinTime: ['체크인 시간','Check-in time','チェックイン時間','入住时间','入住時間'],
-  checkinHow: ['체크인 방법','How to check in','チェックイン方法','入住方法','入住方式'],
-  early: ['얼리 체크인','Early check-in','早めのチェックイン','提前入住','提前入住'],
-  checkoutTime: ['체크아웃 시간','Check-out time','チェックアウト時間','退房时间','退房時間'],
   supplies: ['공용 비품','Shared amenities','共用備品','公用物品','共用備品'],
   earlyAnswer: ['얼리 체크인과 레이트 체크아웃은 불가합니다. 체크인 전에는 키오스크 옆 러기지룸에 짐을 맡길 수 있어요.','Early check-in and late check-out are unavailable. Before check-in, you can store bags beside the kiosk.','アーリーチェックインとレイトチェックアウトはできません。チェックイン前はキオスク横に荷物を預けられます。','不提供提前入住或延迟退房。入住前可在自助机旁寄存行李。','不提供提前入住或延遲退房。入住前可在自助機旁寄放行李。'],
   airportChoice: ['공항에서 오시나요, 공항으로 가시나요? 아래에서 이동 방향을 선택해 주세요.','Travelling to or from the airport? Choose your direction below.','空港から来ますか、空港へ行きますか？下から方向を選んでください。','从机场来还是去机场？请在下方选择方向。','從機場來還是去機場？請在下方選擇方向。'],
   book: ['예약하기','Book a stay','予約する','预订','預訂'],
   quickNav: ['빠른 메뉴','Quick navigation','クイックメニュー','快捷菜单','快捷選單'],
   bookingHelp: ['예약 플랫폼에서 날짜, 객실과 요금을 확인하세요.','Check dates, room availability and rates on your booking platform.','予約サイトで日程・空室・料金をご確認ください。','请在预订平台查看日期、房态与房价。','請在訂房平台查看日期、房況與房價。'],
-  stayFaq: ['투숙 중 자주 묻는 질문','Questions during your stay','滞在中のよくあるご質問','入住期间常见问题','入住期間常見問題'],
-  climateQuestion: ['객실 온도는 어떻게 조절하나요?','How do I adjust the room temperature?','客室の温度はどう調節しますか？','如何调节房间温度？','如何調整房間溫度？'],
-  climateAnswer: [
-    '객실에 비치된 에어컨 리모컨으로 전원과 온도를 조절하세요.',
-    'Use the air conditioner remote in your room to turn the unit on or off and set the temperature.',
-    '客室のエアコンのリモコンで電源のオン・オフと温度調節ができます。',
-    '请使用客房内的空调遥控器开关空调并调节温度。',
-    '請使用客房內的冷氣遙控器開關冷氣並調整溫度。'
+  bookingTitle: [
+    "예약 전에 확인해 주세요",
+    "Before you book",
+    "ご予約の前に",
+    "预订前须知",
+    "預訂前須知"
   ],
-  washQuestion: ['세탁기와 건조기는 어디에 있나요?','Where are the washer and dryer?','洗濯機と乾燥機はどこにありますか？','洗衣机和烘干机在哪里？','洗衣機和烘衣機在哪裡？'],
-  washAnswer: [
-    '공용 주방 냉장고 옆에 있습니다. 아래쪽은 세탁기, 위쪽은 건조기입니다.',
-    'They are next to the fridge in the shared kitchen. The washer is on the bottom and the dryer is on top.',
-    '共用キッチンの冷蔵庫の隣にあります。下が洗濯機、上が乾燥機です。',
-    '就在共用厨房的冰箱旁。下方是洗衣机，上方是烘干机。',
-    '就在共用廚房的冰箱旁。下方是洗衣機，上方是烘衣機。'
+  bookingIntro: [
+    "익스테이 맨션 충무로는 충무로역 1번 출구에서 걸어서 약 3분 거리에 있습니다. 전용 욕실이 있는 개인 객실과 여성 전용 1인 캡슐룸 중에서 선택할 수 있습니다.",
+    "EXTAY Mansion Chungmuro is about a three-minute walk from Exit 1 of Chungmuro Station. Choose a private room with its own bathroom or a single capsule in the women-only area.",
+    "EXTAY Mansion Chungmuroは忠武路駅1番出口から徒歩約3分です。専用バスルーム付きの個室と、女性専用の1名用カプセルがあります。",
+    "EXTAY Mansion Chungmuro 距忠武路站1号出口约3分钟步程，提供带独立卫浴的私人客房和女性专用单人胶囊。",
+    "EXTAY Mansion Chungmuro 距忠武路站1號出口步行約3分鐘，提供附獨立衛浴的私人客房和女性專用單人膠囊。"
   ],
-  quietQuestion: ['조용히 해야 하는 시간은 언제인가요?','When do quiet hours start?','何時から静かにすればよいですか？','几点开始需要保持安静？','幾點開始需要保持安靜？'],
-  quietAnswer: [
-    '밤 10시부터는 다른 투숙객을 위해 소음을 줄여 주세요.',
-    'Please keep noise to a minimum from 10 pm so other guests can rest.',
-    'ほかのお客様のため、午後10時以降はお静かにお過ごしください。',
-    '晚上10点起，请保持安静，以免影响其他住客休息。',
-    '晚上10點起，請保持安靜，以免影響其他房客休息。'
+  capsuleQ: [
+    "익스테이 충무로 캡슐룸은 여성 전용인가요?",
+    "Are the capsules at EXTAY Chungmuro for women only?",
+    "カプセルは女性専用ですか？",
+    "胶囊房仅限女性入住吗？",
+    "膠囊房僅限女性入住嗎？"
   ],
-  fullGuide: ['투숙 가이드 전체 보기','View the full guest guide','宿泊ガイドをすべて見る','查看完整入住指南','查看完整住宿指南'],
-  stairsParking: ['계단 이용 · 건물 내 주차 불가','Stairs only · no on-site parking','階段のみ・館内駐車場なし','仅有楼梯 · 楼内无停车位','僅有樓梯 · 樓內無停車位'],
+  capsuleA: [
+    "네. 캡슐룸은 여성 전용이며 캡슐 하나에 한 명씩 투숙합니다. 짐은 개인 사물함에 보관할 수 있습니다.",
+    "Yes. Each capsule sleeps one woman. A personal locker is available for your belongings.",
+    "はい。女性専用で、カプセル1室につき1名様でご利用いただけます。お荷物は個人ロッカーに入れられます。",
+    "是的。胶囊区仅限女性入住，每个胶囊限住一人，可使用个人储物柜。",
+    "是的。膠囊區僅限女性入住，每個膠囊限住一人，可使用個人置物櫃。"
+  ],
+  bathQ: [
+    "객실마다 전용 욕실이 있나요?",
+    "Does each room have a private bathroom?",
+    "各客室に専用バスルームはありますか？",
+    "每间客房都有独立卫浴吗？",
+    "每間客房都有獨立衛浴嗎？"
+  ],
+  bathA: [
+    "스위트·프리미엄·디럭스·더블룸에는 전용 욕실이 있습니다. 캡슐룸 투숙객은 여성 전용 공용 욕실을 이용합니다.",
+    "The Suite, Premium, Deluxe and Double rooms have private bathrooms. Capsule guests share a women-only bathroom.",
+    "スイート、プレミアム、デラックス、ダブルには専用バスルームがあります。カプセルにご宿泊の方は女性専用の共用バスルームをご利用ください。",
+    "套房、高级房、豪华房和大床房均有独立卫浴。胶囊房住客使用女性专用的共用卫浴。",
+    "套房、高級房、豪華房及雙人房均有獨立衛浴。膠囊房住客使用女性專用的共用衛浴。"
+  ],
+  walkQ: [
+    "충무로역에서 숙소까지 어떻게 가나요?",
+    "How do I get to EXTAY from Chungmuro Station?",
+    "忠武路駅から宿までどう行きますか？",
+    "从忠武路站怎么走到住宿地点？",
+    "從忠武路站怎麼走到住宿地點？"
+  ],
+  walkA: [
+    "충무로역 1번 출구에서 퇴계로를 따라 약 3분 걸어오세요. 서울 중구 퇴계로 238, 찰찰보리식빵 옆 골목 안쪽의 은색 대문이 입구입니다.",
+    "Walk along Toegye-ro for about three minutes from Exit 1. At 238 Toegye-ro, Jung-gu, Seoul, turn into the alley beside the 찰찰보리식빵 bakery and look for the silver gate.",
+    "忠武路駅1番出口から退渓路沿いに徒歩約3分です。ソウル市中区退渓路238のパン屋「찰찰보리식빵」横の路地に入ると、銀色の門が入口です。",
+    "从忠武路站1号出口沿退溪路步行约3分钟。在首尔中区退溪路238号的「찰찰보리식빵」面包店旁进入小巷，银色大门就是入口。",
+    "從忠武路站1號出口沿退溪路步行約3分鐘。在首爾中區退溪路238號的「찰찰보리식빵」麵包店旁走進巷內，銀色大門就是入口。"
+  ],
+  accessQ: [
+    "엘리베이터와 주차장이 있나요?",
+    "Is there an elevator or on-site parking?",
+    "エレベーターや駐車場はありますか？",
+    "有电梯和停车场吗？",
+    "有電梯和停車場嗎？"
+  ],
+  accessA: [
+    "건물에 엘리베이터와 주차장이 없습니다. 객실까지 계단을 이용해야 하며, 차량으로 오실 경우 인근 유료 주차장을 이용해 주세요.",
+    "There is no elevator or on-site parking. Rooms are accessible by stairs only. If you drive, please use a nearby paid parking lot.",
+    "建物にエレベーターと駐車場はありません。客室までは階段をご利用ください。お車の場合は近隣の有料駐車場をご利用ください。",
+    "楼内没有电梯或停车场，需走楼梯到达客房。驾车前来请使用附近的收费停车场。",
+    "館內沒有電梯或停車場，需走樓梯到客房。開車前來請使用附近的收費停車場。"
+  ],
+  bagsQ: [
+    "체크인 전이나 체크아웃 후에 짐을 맡길 수 있나요?",
+    "Can I leave luggage before check-in or after check-out?",
+    "チェックイン前やチェックアウト後に荷物を預けられますか？",
+    "入住前或退房后可以寄存行李吗？",
+    "入住前或退房後可以寄放行李嗎？"
+  ],
+  bagsA: [
+    "네. 체크인 전에는 키오스크 옆 러기지룸에 짐을 두실 수 있습니다. 체크아웃 후에는 퇴실 당일까지만 보관할 수 있습니다.",
+    "Yes. You can use the luggage room next to the kiosk before check-in. After check-out, luggage storage is available only on the day of departure.",
+    "はい。チェックイン前はキオスク横の荷物保管室をご利用いただけます。チェックアウト後は出発当日中のみご利用可能です。",
+    "可以。入住前可使用自助机旁的行李房，退房后仅限退房当天寄存。",
+    "可以。入住前可使用自助機旁的行李房，退房後僅限退房當天寄放。"
+  ],
+  timeQ: [
+    "체크인과 체크아웃은 몇 시인가요?",
+    "What are the check-in and check-out times?",
+    "チェックインとチェックアウトは何時ですか？",
+    "入住和退房时间是几点？",
+    "入住和退房時間是幾點？"
+  ],
+  timeA: [
+    "체크인은 15:00부터, 체크아웃은 11:00까지입니다. 입구 키오스크에서 직접 진행하며 얼리 체크인과 레이트 체크아웃은 불가합니다.",
+    "Check in from 15:00 and check out by 11:00 using the kiosk at the entrance. Early check-in and late check-out are unavailable.",
+    "チェックインは15:00から、チェックアウトは11:00までです。入口のキオスクをご利用ください。アーリーチェックインとレイトチェックアウトはできません。",
+    "15:00起入住，11:00前退房。请在入口的自助机上办理，不提供提前入住或延迟退房。",
+    "15:00起入住，11:00前退房。請在入口的自助機辦理，恕不提供提早入住或延遲退房。"
+  ],
+  rateQ: [
+    "예약 가능한 객실과 요금은 어디에서 확인하나요?",
+    "Where can I check availability and rates?",
+    "空室状況と料金はどこで確認できますか？",
+    "在哪里可以查询空房和房价？",
+    "在哪裡可以查詢空房和房價？"
+  ],
+  rateA: [
+    "아래 객실 예약에서 Airbnb, Booking.com, Agoda, Trip.com 중 하나를 선택하고 숙박 날짜와 인원을 입력하면 객실별 요금을 확인할 수 있습니다.",
+    "Choose Airbnb, Booking.com, Agoda or Trip.com below. Enter your dates and number of guests to see available rooms and rates.",
+    "下の客室予約からAirbnb、Booking.com、Agoda、Trip.comのいずれかを選び、宿泊日と人数を入力してご確認ください。",
+    "请在下方选择 Airbnb、Booking.com、Agoda 或 Trip.com，输入入住日期和人数即可查看空房和价格。",
+    "請在下方選擇 Airbnb、Booking.com、Agoda 或 Trip.com，輸入住宿日期和人數即可查看空房和房價。"
+  ],
   walk: ['충무로역 도보','Walk from Chungmuro Station','忠武路駅から徒歩','从忠武路站步行','從忠武路站步行'],
   walkTitle: ['충무로역 1번 출구에서 도보 약 3분','About 3 minutes from Chungmuro Station Exit 1','忠武路駅1番出口から徒歩約3分','从忠武路站1号出口步行约3分钟','從忠武路站1號出口步行約3分鐘'],
   walkIntro: ['약 245m · 퇴계로 238 찰찰보리식빵까지','About 245 m to the bakery at 238 Toegye-ro','退渓路238の麦パン店まで約245m','至退溪路238号大麦吐司店约245米','至退溪路238號大麥吐司店約245公尺'],
@@ -107,16 +196,24 @@ export const courses = [
 ];
 
 export function stayFaqContent(t) {
-  const rows = [
-    ['appliance-climate', guestUI.climateQuestion, guestUI.climateAnswer],
-    ['appliance-wash', guestUI.washQuestion, guestUI.washAnswer],
-    ['quiet', guestUI.quietQuestion, guestUI.quietAnswer]
-  ];
-  return `<h2 class="stay-guide-title">${t(guestUI.stayFaq)}</h2>
-      <div class="stay-info-links">
-        ${rows.map(([id,question,answer]) => `<a class="stay-info-link stay-answer" href="#${id}" data-go="${id}">
-          <div><h3>${t(question)}</h3><p>${t(answer)}</p></div><span aria-hidden="true">›</span>
-        </a>`).join('')}
-        <a class="stay-info-link" href="#guidebook" data-go="guidebook"><span class="mi" aria-hidden="true">menu_book</span><span>${t(guestUI.fullGuide)}</span></a>
-      </div>`;
+  const items = [
+    [guestUI.capsuleQ, guestUI.capsuleA],
+    [guestUI.bathQ, guestUI.bathA],
+    [guestUI.walkQ, guestUI.walkA],
+    [guestUI.accessQ, guestUI.accessA],
+    [guestUI.bagsQ, guestUI.bagsA],
+    [guestUI.timeQ, guestUI.timeA],
+    [guestUI.rateQ, guestUI.rateA]
+  ].map(([question,answer]) => ({
+    '@type':'Question', name:t(question),
+    acceptedAnswer:{'@type':'Answer', text:t(answer)}
+  }));
+  const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:items};
+  return `<section class="booking-faq" id="bookingFaq" aria-labelledby="bookingFaqTitle">
+    <p class="section-kicker" lang="en">BEFORE YOU BOOK</p>
+    <h2 id="bookingFaqTitle">${t(guestUI.bookingTitle)}</h2>
+    <p class="booking-faq-intro">${t(guestUI.bookingIntro)}</p>
+    ${items.map(({name,acceptedAnswer}) => `<details><summary>${name}</summary><p>${acceptedAnswer.text}</p></details>`).join('')}
+    <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+  </section>`;
 }

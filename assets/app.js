@@ -44,7 +44,7 @@ const paths = {
   payments:'M5 4h17v12H5zM2 8v11h16M16.5 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 10h.1m10.8 0h.1',
   arrow_back:'M20 12H4m7-7-7 7 7 7',
   info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7.5v.5',
-  stairs:'M2 20h5v-5h5v-5h5V5h5'
+  near_me:'M21 3L3 11l8 2 2 8z'
 };
 const icon = name => paths[name]
   ? `<svg class="mi line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`
@@ -208,32 +208,30 @@ function bookingContent() {
 }
 
 function renderHome() {
-  const essentials = [
-    ['checkin-steps','login',t(ui.checkin),'15:00'],
-    ['checkout-steps','logout',t(ui.checkout),'11:00'],
-  ];
-  const questions = [
-    ['checkinTime','schedule',guestUI.checkinTime], ['checkin','login',guestUI.checkinHow],
-    ['early','event_available',guestUI.early], ['checkout','logout',guestUI.checkoutTime],
-    ['luggage','luggage',guide.luggage.title], ['supplies','countertops',guestUI.supplies],
-    ['wifi','wifi',guestUI.wifiQuestion]
+  const quickLinks = [
+    ['transport','near_me',guestUI.getHere,guestUI.stationExit],
+    ['checkin-steps','login',ui.checkin,guestUI.arrivalTime],
+    ['luggage','luggage',guide.luggage.title,guestUI.bagLocation],
+    ['wifi','wifi',sections.wifi[2],guestUI.connection],
+    ['checkout-steps','logout',ui.checkout,guestUI.departureTime],
+    ['airport','flight_takeoff',sections.airport[2],guestUI.airports]
   ];
   const mosaic = [['suite-3','suite'],['capsule-3','capsule'],['lounge-2','lounge']];
   $('#homeContent').innerHTML = `
-    <section class="hotel-section stay-essentials" id="quickAccess" aria-label="${t(ui.checkin)} · ${t(ui.checkout)}">
-      <div class="essentials-grid">${essentials.map(([id,symbol,label,value]) => `<a href="#${id}" data-go="${id}" class="essential-item"><span class="essential-icon">${icon(symbol)}</span><span class="essential-copy"><small>${label}</small><strong>${value}</strong></span></a>`).join('')}</div>
-      <a class="essential-notice" href="#parking" data-go="parking">${icon('stairs')}<span>${t(guestUI.stairsParking)}</span>${icon('chevron_right')}</a>
-    </section>
-    <section class="hotel-section">
-      <div class="concierge-hub"><div class="concierge-intro">
-        <p class="concierge-kicker" lang="en">EXTAY CONCIERGE</p>
-        <img class="concierge-brand-logo" src="/assets/images/extay-logo-white.svg" alt="EXTAY">
-        <h2 class="concierge-heading">${t(ui.ask)}</h2><p class="concierge-greeting">${t(ui.prompt)}</p>
-      </div>
-      <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(ui.placeholder)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form>
-      <div class="home-questions-head"><h3>${t(guestUI.faq)}</h3><span>TOP ${questions.length}</span></div>
-      <div class="quick-access-grid">${questions.map(([id,symbol,label]) =>
-        `<button type="button" class="quick-tile" data-question="${id}" aria-controls="chatPanel" aria-haspopup="dialog">${icon(symbol)}<b>${t(label)}</b>${id === 'wifi' ? icon('chevron_right') : ''}</button>`).join('')}</div>
+    <section class="hotel-section" id="quickAccess" aria-labelledby="conciergeTitle">
+      <div class="concierge-hub">
+        <div class="concierge-intro">
+          <div>
+            <p class="concierge-kicker" lang="en">EXTAY CHUNGMURO CONCIERGE</p>
+            <h2 class="concierge-heading" id="conciergeTitle">${t(ui.ask)}</h2>
+            <p class="concierge-greeting">${t(guestUI.greeting)}</p>
+          </div>
+          <img class="concierge-brand-logo" src="/assets/images/extay-logo-white.svg" alt="EXTAY">
+        </div>
+        <form class="concierge-ask" id="conciergeAskForm"><input name="question" aria-label="${t(ui.placeholder)}" placeholder="${t(guestUI.quickPrompt)}" autocomplete="off" maxlength="300"><button type="submit" aria-label="${t(ui.send)}">${icon('arrow_upward')}</button></form>
+        <div class="quick-access-heading"><h3 id="quickAccessTitle">${t(guestUI.quickTitle)}</h3><span lang="en" aria-hidden="true">TOP ${quickLinks.length}</span></div>
+        <nav class="quick-access-grid" aria-labelledby="quickAccessTitle">${quickLinks.map(([id,symbol,label,hint]) =>
+          `<a class="quick-tile" href="#${id}" data-go="${id}">${icon(symbol)}<b>${t(label)}</b><small>${t(hint)}</small></a>`).join('')}</nav>
       </div>
     </section>
     <section class="hotel-section room-preview"><header><h2>${sectionName('gallery')}</h2>
