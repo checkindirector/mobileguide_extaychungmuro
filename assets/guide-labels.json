@@ -1,0 +1,306 @@
+{
+  "taxi": {
+    "title": {
+      "ko": "택시 기사님께 보여 주세요",
+      "en": "Show this to your taxi driver",
+      "ja": "タクシーの運転手に見せてください",
+      "zh": "请出示给出租车司机",
+      "zh-TW": "請出示給計程車司機"
+    },
+    "copy": {
+      "ko": "한글 주소 복사",
+      "en": "Copy Korean address",
+      "ja": "韓国語の住所をコピー",
+      "zh": "复制韩文地址",
+      "zh-TW": "複製韓文地址"
+    },
+    "expand": {
+      "ko": "크게 보기",
+      "en": "Enlarge",
+      "ja": "拡大表示",
+      "zh": "放大查看",
+      "zh-TW": "放大查看"
+    },
+    "close": {
+      "ko": "닫기",
+      "en": "Close",
+      "ja": "閉じる",
+      "zh": "关闭",
+      "zh-TW": "關閉"
+    },
+    "copyHelp": {
+      "ko": "주소를 길게 눌러 복사하세요.",
+      "en": "Press and hold the address to copy it.",
+      "ja": "住所を長押ししてコピーしてください。",
+      "zh": "请长按地址复制。",
+      "zh-TW": "請長按地址複製。"
+    }
+  },
+  "ui": {
+    "copy": {
+      "ko": "복사",
+      "en": "Copy",
+      "ja": "コピー",
+      "zh": "复制",
+      "zh-TW": "複製"
+    },
+    "copied": {
+      "ko": "복사했어요",
+      "en": "Copied",
+      "ja": "コピーしました",
+      "zh": "已复制",
+      "zh-TW": "已複製"
+    },
+    "print": {
+      "ko": "가이드북 인쇄·저장",
+      "en": "Print or save guidebook",
+      "ja": "ガイドブックを印刷・保存",
+      "zh": "打印或保存指南",
+      "zh-TW": "列印或儲存指南"
+    }
+  },
+  "navigation": {
+    "label": {
+      "ko": "빠른 메뉴",
+      "en": "Quick links",
+      "ja": "クイックメニュー",
+      "zh": "快捷菜单",
+      "zh-TW": "快捷選單"
+    },
+    "guideIntro": {
+      "ko": "숙소에 오는 길부터 퇴실까지 필요한 안내를 모았습니다.",
+      "en": "Plan your arrival, stay and check-out.",
+      "ja": "アクセスからチェックアウトまでのご案内です。",
+      "zh": "查看从抵达到退房的实用信息。",
+      "zh-TW": "查看從抵達到退房的實用資訊。"
+    },
+    "tabs": {
+      "ko": [
+        "홈",
+        "공간",
+        "투숙 가이드",
+        "로컬 추천",
+        "예약하기"
+      ],
+      "en": [
+        "Home",
+        "Rooms",
+        "Stay guide",
+        "Local picks",
+        "Book"
+      ],
+      "ja": [
+        "ホーム",
+        "客室",
+        "宿泊ガイド",
+        "周辺おすすめ",
+        "予約"
+      ],
+      "zh": [
+        "首页",
+        "客房",
+        "入住指南",
+        "周边推荐",
+        "预订"
+      ],
+      "zh-TW": [
+        "首頁",
+        "客房",
+        "住宿指南",
+        "周邊推薦",
+        "訂房"
+      ]
+    }
+  },
+  "assistance": {
+    "title": {
+      "ko": "체크인이 안 되시나요?",
+      "en": "Trouble checking in?",
+      "ja": "チェックインでお困りですか？",
+      "zh": "入住时遇到问题？",
+      "zh-TW": "入住時遇到問題？"
+    },
+    "issues": [
+      [
+        {
+          "ko": "예약자 이름이 조회되지 않아요",
+          "en": "My reservation cannot be found",
+          "ja": "予約が見つからない",
+          "zh": "查不到预订",
+          "zh-TW": "查不到訂房資料"
+        },
+        {
+          "ko": "예약 확인서의 숙소명과 입실일을 확인하세요. 15시부터 예약자 이름을 띄어쓰기까지 예약 내역과 똑같이 입력해 주세요.",
+          "en": "Check the property and arrival date on your confirmation. From 15:00, enter the guest name exactly as booked, including spaces.",
+          "ja": "宿泊施設名と宿泊日をご確認ください。15時以降、予約確認書の氏名をスペースも含めてそのまま入力してください。",
+          "zh": "请核对住宿名称和入住日期。15:00起，请按订单原样输入预订人姓名，保留空格。",
+          "zh-TW": "請核對住宿名稱和入住日期。15:00起，請依訂單輸入訂房人姓名，保留空格。"
+        }
+      ],
+      [
+        {
+          "ko": "카드키가 나오지 않아요",
+          "en": "No key card came out",
+          "ja": "カードキーが出てこない",
+          "zh": "未取到房卡",
+          "zh-TW": "未取到房卡"
+        },
+        {
+          "ko": "화면에 남은 절차가 있는지 확인하세요. 체크인이 끝났는데도 카드키가 나오지 않으면 호스트에게 카드키를 받지 못했다고 알려 주세요.",
+          "en": "Check the screen for unfinished steps. If check-in is complete, message the host that your key card was not issued.",
+          "ja": "画面に未完了の手順がないかご確認ください。手続きが完了してもカードキーが出ない場合はホストにお知らせください。",
+          "zh": "请查看屏幕是否还有未完成的步骤。若已办理入住仍未取到房卡，请联系房东。",
+          "zh-TW": "請查看螢幕是否還有未完成的步驟。若已辦理入住仍未取到房卡，請聯絡房東。"
+        }
+      ]
+    ],
+    "contactTitle": {
+      "ko": "예약 플랫폼으로 문의하는 방법",
+      "en": "How to message the host",
+      "ja": "予約サイトでの連絡方法",
+      "zh": "如何通过预订平台联系房东",
+      "zh-TW": "如何透過訂房平台聯絡房東"
+    },
+    "steps": {
+      "ko": [
+        "예약한 앱이나 웹사이트에서 내 예약을 여세요.",
+        "익스테이 충무로 예약을 선택하고 메시지 또는 숙소 문의를 누르세요.",
+        "예약자 이름, 입실일과 도움이 필요한 내용을 보내 주세요."
+      ],
+      "en": [
+        "Open your bookings in the app or website you used to book.",
+        "Select your Extay Chungmuro reservation and choose the message or contact option.",
+        "Send the guest name, arrival date and a description of the problem."
+      ],
+      "ja": [
+        "予約したアプリやサイトで予約一覧を開きます。",
+        "エクステイ忠武路の予約を選び、メッセージまたは宿泊施設への問い合わせを開きます。",
+        "予約者名、チェックイン日、お困りの内容を送信してください。"
+      ],
+      "zh": [
+        "在预订时使用的应用或网站上打开订单列表。",
+        "选择 Extay 忠武路的订单，点击发消息或联系住宿方。",
+        "发送预订人姓名、入住日期和需要帮助的事项。"
+      ],
+      "zh-TW": [
+        "在訂房時使用的應用程式或網站開啟訂單列表。",
+        "選擇 Extay 忠武路的訂單，點選傳送訊息或聯絡住宿方。",
+        "傳送訂房人姓名、入住日期和需要協助的事項。"
+      ]
+    }
+  },
+  "wifi": {
+    "networkLabel": {
+      "ko": "네트워크 이름",
+      "en": "Network name",
+      "ja": "ネットワーク名",
+      "zh": "网络名称",
+      "zh-TW": "網路名稱"
+    },
+    "accessLabel": {
+      "ko": "비밀번호 확인",
+      "en": "How to find the password",
+      "ja": "パスワードの確認",
+      "zh": "查询密码",
+      "zh-TW": "查詢密碼"
+    },
+    "tipLabel": {
+      "ko": "연결이 안 될 때",
+      "en": "Trouble connecting?",
+      "ja": "接続できないとき",
+      "zh": "连接失败时",
+      "zh-TW": "連線失敗時"
+    }
+  },
+  "ota": {
+    "ko": "예약 플랫폼",
+    "en": "Booking platforms",
+    "ja": "予約サイト",
+    "zh": "预订平台",
+    "zh-TW": "訂房平台"
+  },
+  "essential": [
+    {
+      "label": {
+        "ko": "체크인",
+        "en": "Check-in",
+        "ja": "チェックイン",
+        "zh": "入住",
+        "zh-TW": "入住"
+      },
+      "value": "15:00",
+      "display": {
+        "ko": "15:00부터",
+        "en": "From 15:00",
+        "ja": "15:00から",
+        "zh": "15:00 起",
+        "zh-TW": "15:00 起"
+      },
+      "icon": "login",
+      "section": "stay-in"
+    },
+    {
+      "label": {
+        "ko": "체크아웃",
+        "en": "Check-out",
+        "ja": "チェックアウト",
+        "zh": "退房",
+        "zh-TW": "退房"
+      },
+      "value": "11:00",
+      "display": {
+        "ko": "11:00까지",
+        "en": "By 11:00",
+        "ja": "11:00まで",
+        "zh": "11:00 前",
+        "zh-TW": "11:00 前"
+      },
+      "icon": "logout",
+      "section": "stay-out"
+    }
+  ],
+  "transport": {
+    "estimates": {
+      "ko": "성인 1명 기준 예상 시간·요금입니다. 택시는 차량당 예상 요금이며 정체, 통행료, 심야 할증에 따라 달라집니다.",
+      "en": "Estimated time and adult fares. Taxi estimates are per car and vary with traffic, tolls and night surcharges.",
+      "ja": "時間と大人1名の料金は目安です。タクシーは1台あたりで、渋滞・通行料・深夜割増により変動します。",
+      "zh": "时间和成人票价为估算值。出租车按车计价，受路况、通行费和夜间附加费影响。",
+      "zh-TW": "時間和成人票價為估算值。計程車按車計費，依路況、通行費與深夜加成而異。"
+    },
+    "route": {
+      "ko": "경로 보기",
+      "en": "Directions",
+      "ja": "経路を見る",
+      "zh": "查看路线",
+      "zh-TW": "查看路線"
+    },
+    "stop": {
+      "ko": "승차 위치",
+      "en": "Boarding point",
+      "ja": "乗り場",
+      "zh": "上车地点",
+      "zh-TW": "上車地點"
+    },
+    "terminal": {
+      "ko": "출발 터미널을 확인하고 하차하세요.",
+      "en": "Get off at your departure terminal.",
+      "ja": "利用するターミナルで降ります。",
+      "zh": "请在出发航站楼下车。",
+      "zh-TW": "請在出發航廈下車。"
+    },
+    "minutes": {
+      "ko": "분",
+      "en": " min",
+      "ja": "分",
+      "zh": "分钟",
+      "zh-TW": "分鐘"
+    },
+    "express": {
+      "ko": "직통열차는 서울역과 인천공항 사이만 운행합니다. 직통열차 요금은 별도이며 4호선은 교통카드를 이용하세요.",
+      "en": "The express runs only between Seoul Station and Incheon Airport. Buy a separate express ticket and use a transit card on Line 4.",
+      "ja": "直通列車はソウル駅と仁川空港のみを結びます。直通券を別途購入し、4号線は交通カードをご利用ください。",
+      "zh": "直达列车仅往返首尔站和仁川机场，须单独购票。4号线请使用交通卡。",
+      "zh-TW": "直達列車僅往返首爾站與仁川機場，須另外購票。4號線請使用交通卡。"
+    }
+  }
+}

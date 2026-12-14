@@ -1,0 +1,148 @@
+// One branch data model for HTML, browser rendering and concierge responses.
+import {readFileSync} from 'node:fs';
+import {address, brand, station, maps, network, ui, categories, photoGroups, booking, rail} from './data.js';
+import {guestUI as g,stationWalkMap} from './guest-extras.js';
+import {entranceSteps, guide, travelLabels} from './guide.js';
+import {rooms} from './rooms.js';
+import {devices} from './appliances.js';
+import {airportLabels} from './airport.js';
+import {restaurants, tours as localTours, placeCategories} from './local.js';
+
+const read = file => JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'));
+const base = read('./guide-labels.json');
+const nearby = read('./dining.json');
+export const tours = read('./seoul.json');
+export const locales = ['ko','en','ja','zh','zh-TW'];
+const localized = fn => Object.fromEntries(locales.map((lang,i)=>[lang,fn(i,lang)]));
+const msg = a => localized(i=>a[i]);
+const L = (...a) => msg(a);
+const list = (...rows) => localized(i=>rows.map(row=>row[i]));
+const img = name => '/assets/images/'+name+'.webp';
+const entry = o => localized(i=>(o.steps || [o.text]).map(v=>v[i]).join(' '));
+const contact = msg(ui.unknown);
+const addressText = msg(address);
+const connection = localized(i=>g.wifiAnswer[i].replace('{network}',network));
+const galleryCategories = Object.entries(photoGroups).map(([id,photos])=>({
+  id, label:msg(categories[id]),items:photos.map(name=>[img(name),msg(categories[id])])
+}));
+const roomTypes = Object.entries(rooms).map(([id,room])=>({
+  id,title:categories[id],description:msg(room.description),capacity:room.capacity,
+  photos:[...photoGroups[id],...(id==='suite'?[]:id==='capsule'?photoGroups['capsule-bath']:[photoGroups['room-bath'][['premium','deluxe','double'].indexOf(id)]])]
+}));
+const editorial = {
+  title: L('충무로에서 보내는 하루','A day in Chungmuro','忠武路で過ごす一日','忠武路的一天','忠武路的一天'),
+  headline: L('낮에는 한옥 마당,\n밤에는 남산의 불빛','Hanok courtyards by day,\nNamsan lights by night','昼は韓屋の庭、\n夜は南山の灯り','白天漫步韩屋庭院，\n夜晚看南山灯火','白天漫步韓屋庭院，\n夜晚看南山燈火'),
+  intro: L('남산골한옥마을의 마당을 거닐다 충무로 골목에서 늦은 점심을 즐겨 보세요. 저녁에는 남산에 올라 서울의 불빛을 내려다보세요.','Wander through Namsangol Hanok Village and stop for a late lunch in Chungmuro. At dusk, head up Namsan for a view of the city lights.','南山コル韓屋村を歩いた後は忠武路の路地で遅めのランチを。夕暮れには南山からソウルの夜景を楽しめます。','逛逛南山谷韩屋村，在忠武路的小巷里享用午餐。傍晚登上南山，俯瞰首尔夜景。','漫步南山谷韓屋村，在忠武路的小巷裡享用午餐。傍晚登上南山，俯瞰首爾夜景。')
+};
+const facility = (name,image,rows)=>({name:msg(name),image:img(image),steps:list(...rows)});
+const facilities = {
+  climate: facility(guide.climate.title,'manuals/ac-adjust',devices.climate.steps),
+  kitchen: facility(guide.kitchen.title,'kitchen-2',[guide.kitchen.text]),
+  facilities: facility(g.bath,'room-bath-1',[g.bathA,guide.checkout.steps[0]]),
+  lounge: facility(categories.lounge,'lounge-2',[guide.rules.steps[1],guide.kitchen.text]),
+  laundry: facility(['세탁·건조','Laundry','洗濯・乾燥','洗衣烘干','洗衣烘乾'],'kitchen-1',[...devices.wash.steps,guide.laundry.text]),
+  trash: facility(guide.trash.title,'kitchen-3',guide.trash.steps)
+};
+facilities.kitchen.guides = ['microwave','kettle','fridge'].map(id=>{
+  const d=devices[id];return facility(d.title,d.photos[0][0],d.steps);
+});
+const rules = {
+ title:L('숙소 이용 규칙','House rules','宿泊ルール','住宿须知','住宿須知'),
+ summary:msg(guide.rules.title),
+ sections:[{steps:list(guide.rules.steps[0],guide.rules.steps[1],guide.kitchen.text,guide.rules.steps[2])}]
+};
+const checkin = {title:msg(ui.checkin),summary:localized(i=>guide.checkin.title[i]+'. '+guide.checkin.steps.map(row=>row[i]).join(' ')),kioskImage:img('arrival-5'),sections:[{title:msg(guide.checkin.title),steps:list(...guide.checkin.steps)}]};
+const checkout = {title:msg(ui.checkout),summary:msg(guide.checkout.title),sections:[{title:msg(guide.checkout.title),steps:list(...guide.checkout.steps)}]};
+const assistance = {...base.assistance, issues:[...base.assistance.issues,[msg(guide.keycard.title),msg(guide.keycard.text)],[L('얼리 체크인이나 레이트 체크아웃이 가능한가요?','Can I check in early or check out late?','早めの到着や遅めの出発は可能ですか？','可以提前入住或延迟退房吗？','可以提前入住或延遲退房嗎？'),msg(g.earlyAnswer)]]};
+const wifi = {...base.wifi,title:'Wi-Fi',summary:connection,network,access:msg(ui.wifiPasswordHelp),tip:msg(guide.wifiHelp.text)};
+const walk = Object.values(entranceSteps).map(step=>({image:img(step.photo),title:msg(step.title),body:msg(step.text)}));
+const directions = localized(i=>[g.walkFirst[i],g.walkSecond[i]].join(' '));
+walk[0].body=localized(i=>directions[locales[i]]+' '+entranceSteps.landmark.text[i]);
+const walkLabel = msg(g.walkTitle);
+walkLabel.ko='충무로역 1번 출구 · 도보 약 3분';
+const taxiUrl='https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/';
+const airportStop='충무로역 PJ호텔 02679';
+const urlLabel=(url,label)=>({url,label});
+function airportRoute(code,outbound) {
+  const icn=code==='icn';
+  const title=msg(icn?travelLabels.incheon:travelLabels.gimpo);
+  const train=icn?(outbound?guide.toIncheon:guide.incheon):(outbound?guide.toGimpo:guide.gimpo);
+  const bus=outbound?guide.airportBusOut:guide.airportBusIn;
+  const taxi=outbound?guide.airportTaxiOut:guide.airportTaxiIn;
+  const route=(mode,guideEntry,fare,time,links)=>({
+    mode,title:msg(guideEntry.title),fare,tags:localized(i=>[time[i]]),links,
+    text:entry(guideEntry),path:entry(guideEntry),
+    steps:(guideEntry.steps||[guideEntry.text]).map((step,index)=>({
+      title:msg(guideEntry.title),label:(mode==='rail'?'AREX · 4':mode.toUpperCase())+' / '+(index+1),body:msg(step)
+    }))
+  });
+  const railLinks=(outbound?[[rail.seoul || 'https://www.airportrailroad.com/train/normal/info/010','Seoul Station']]:
+      icn?[[rail.terminal1,'ICN T1'],[rail.terminal2,'ICN T2']]:[[rail.gimpo,'GMP']]).map(([url,label])=>urlLabel(url,label));
+  if(icn) railLinks.push(urlLabel(rail.express,msg(travelLabels.express)));
+  railLinks.push(urlLabel('https://www.airportrailroad.com/train/normal/introduce',msg(travelLabels.railInfo)));
+  const routes=[route('rail',train,icn?'₩4,750–5,350':'₩1,750',icn?airportLabels.railTime:airportLabels.once,railLinks)];
+  if(icn){
+    const schedules=[[6015,outbound?46:47],[6001,outbound?3:4]].map(([line,n])=>urlLabel('https://www.airportlimousine.co.kr/sub/sub01.php?cat_no='+n,localized(i=>line+' '+travelLabels.busInfo[i])));
+    if(outbound){
+      routes.push({...route('bus',bus,'₩17,000',travelLabels.busInfo,schedules),stop:airportStop});
+    }else{
+      ['6015','6001'].forEach((line,i)=>{
+        const leg={title:[line,line,line,line,line],steps:[bus.steps[i]]};
+        const stop=i?'충무로역 2번 출구 정류장 02153':'PJ호텔 충무로역 8번 출구';
+        routes.push({...route('bus',leg,'₩17,000',travelLabels.busInfo,[schedules[i]]),stop});
+      });
+    }
+  }
+  routes.push(route('taxi',taxi,msg(airportLabels.meter),airportLabels.mapTime,[urlLabel(taxiUrl,msg(g.faresOfficial))]));
+  return {title,routes};
+}
+const transport = {title:msg(g.getHere),summary:msg(g.walkA),walk,walkLabel,stationWalkMap,airportStop,
+  airportNotes:{...base.transport,estimates:msg(airportLabels.basis)},sections:['icn','gmp'].map(code=>airportRoute(code,false))};
+const departure={groups:['icn','gmp'].map(code=>airportRoute(code,true))};
+const mapSearch=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const naver=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const placeData=p=>({
+ id:p.id,host:!!p.host,name:msg(p.name),text:msg(p.text),image:img('local/'+p.id),
+ query:p.name[0],credit:p.photoCredit[0],creditUrl:p.photoCredit[1],
+ google:mapSearch(p.name[0]+' '+p.address),naver:p.naver||naver(p.name[0])
+});
+const areaNames=[L('필동','Pil-dong','筆洞','笔洞','筆洞'),L('필동','Pil-dong','筆洞','笔洞','筆洞'),L('을지로','Euljiro','乙支路','乙支路','乙支路')];
+const foods=[['피자','Pizza','ピザ','披萨','披薩'],['평양냉면','Pyongyang naengmyeon','平壌冷麺','平壤冷面','平壤冷麵'],['핸드드립 커피','Hand-drip coffee','ハンドドリップ','手冲咖啡','手沖咖啡']];
+const dining=restaurants.map((p,i)=>{
+ const common=placeData(p);
+ nearby.info[p.id]={address:p.address,source:p.naver||common.google};
+ return {...common,walk:areaNames[i],categories:[['global','korean','cafe'][i]],category:msg(placeCategories[p.category]),tags:list(foods[i]),host:true};
+});
+nearby.places.unshift(...dining);
+const soup=nearby.places.find(p=>p.id==='haejang');
+if(soup) soup.text=L('이른 아침 따뜻한 국밥 한 그릇으로 시작하기 좋은 곳입니다. 진한 국물에 밥을 말아 든든하게 드세요.','A warming bowl of rice and rich broth makes a hearty start to the day.','朝にぴったりのクッパ。コクのあるスープにご飯を入れてどうぞ。','早晨来一碗热腾腾的汤饭，浓郁汤底配米饭十分暖胃。','早晨來一碗熱騰騰的湯飯，濃郁湯底配米飯十分暖胃。');
+nearby.summary=L('충무로와 을지로에서 시작하는 서울 맛집 탐방','Food and cafés around Chungmuro, Euljiro and beyond','忠武路・乙支路から巡るソウルのグルメ','从忠武路和乙支路开始的首尔美食之旅','從忠武路和乙支路出發的首爾美食之旅');
+nearby.homePicks=['oooa','pildong'];
+const highlights=['hanok','n-seoul-tower','jungbu','ddp','gwangjang'];
+const tourTypes={hanok:['history','village'],'n-seoul-tower':['walk'],jungbu:['market'],ddp:['culture','shopping'],gwangjang:['market']};
+tours.places.unshift(...highlights.map(id=>{
+ const p=localTours.find(row=>row.id===id);
+ return {...placeData(p),host:id==='hanok'||id==='n-seoul-tower',categories:tourTypes[id],tags:list(placeCategories[p.category]),tone:'walnut',icon:'near_me'};
+}));
+tours.places.forEach((p,i)=>{
+ p.number=String(i+1).padStart(2,'0');
+ p.mode=['hanok','jungbu'].includes(p.id)?'walking':'transit';
+ p.travel=p.mode==='walking'?L('도보 길찾기','Walking directions','徒歩ルート','步行路线','步行路線'):L('대중교통 길찾기','Transit directions','公共交通ルート','公共交通路线','公共交通路線');
+ p.google ||= mapSearch(p.query || p.name.ko);
+ p.destination=p.id==='cheonggyecheon'?'청계천 오간수교':new URL(p.google).searchParams.get('query')||p.name.ko;
+ p.route='https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:address[0],destination:p.destination,travelmode:p.mode});
+ if(p.id==='cheonggyecheon')p.text=L('오간수교에서 물길을 따라 걸어 보세요. 해가 지면 다리 아래로 도심의 조명이 비칩니다.','Follow the stream from Ogansugyo Bridge. After sunset the lights of the city reflect on the water.','五間水橋から川沿いを歩くと、日が暮れて水面に街の灯りが映ります。','从五间水桥沿溪散步，日落后欣赏倒映在水面的城市灯光。','從五間水橋沿溪散步，日落後欣賞倒映在水面的城市燈光。');
+});
+tours.summary=L('남산과 한옥마을부터 서울의 시장과 궁궐까지','From Namsan and the hanok village to markets and palaces','南山や韓屋村から市場と古宮まで','从南山与韩屋村到市场和古宫','從南山與韓屋村到市場和古宮');
+const faqs=[['capsule','gallery'],['bath','gallery'],['walk','transport','entrance'],['access','transport','arrivalParking'],['bags','checkin','stay-bags'],['time','checkin','stay-in'],['rate','booking']].map(([key,...target])=>[msg(g[key+'Q']),msg(g[key+'A']),...target]);
+export const property={
+  brand:brand[1],address:addressText,station:msg(station),maps,contact,editorial,roomTypes,galleryCategories,
+  heroSubtitle:'A TRAVEL TO EXPERIENCE ENJOY',homeGallery:['suite-3','capsule-3','lounge-2'].map(n=>[img(n),msg(categories[n.split('-')[0]])]),
+  about:{kicker:'STAY STORY',title:'EXTAY Mansion Chungmuro',body:msg(g.bookingIntro),facts:[L('객실 5종','5 room types','5タイプ','5种房型','5種房型'),L('전용·공용 욕실','Private & shared','専用・共用','独立及共用','獨立及共用'),msg(g.stationExit)]},
+  pages:{checkin,checkout,wifi,rules,transport,departure,nearby,appliances:{summary:msg(guide.kitchen.text),devices:Object.values(facilities)},laundry:{summary:msg(guide.laundry.text),sections:[facilities.laundry]},trash:{summary:entry(guide.trash),sections:[facilities.trash]}},
+  facilities,assistance,navigation:{...base.navigation,storage:msg(g.bagLocation)},taxi:base.taxi,faqTitle:msg(g.bookingTitle),faqs,
+  essentials:[...base.essential,{display:msg(ui.selfCheckin)},{display:msg(g.bagLocation)}],luggage:{label:msg(guide.luggage.title),value:msg(guide.luggage.text)},
+  parking:{title:L('주차·계단','Parking & stairs','駐車・階段','停车与楼梯','停車與樓梯'),onSite:msg(ui.arrivalStairs),intro:msg(guide.parking.text),places:[]},
+  ota:{hint:base.ota,links:booking.map(([label,url,logo],i)=>({id:['airbnb','booking','agoda','trip'][i],label,url,logo:'/assets/images/platforms/'+logo}))},
+  ui:{...base.ui,noAnswer:contact},capsuleNote:msg(ui.capsuleNote),stationExit:msg(g.stationExit)
+};

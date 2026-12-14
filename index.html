@@ -18,90 +18,184 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/images/hero-1.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/reference.css">
+    <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 맨션 충무로","alternateName":"EXTAY Mansion Chungmuro","url":"https://extaychungmuro-guide.vercel.app/","image":"https://extaychungmuro-guide.vercel.app/assets/images/social.jpg","address":{"@type":"PostalAddress","streetAddress":"퇴계로 238","addressLocality":"중구","addressRegion":"서울특별시","addressCountry":"KR"},"checkinTime":"15:00","checkoutTime":"11:00"}
   </script>
-  <script type="module" src="/assets/app.js"></script>
-</head>
-<body class="is-home motion-ready hero-carousel-ready">
-  <div class="brand-intro" id="brandIntro" aria-hidden="true" hidden>
-    <span class="brand-intro-mark"><img src="/assets/images/extay-logo.svg" alt=""></span>
+  </head>
+<body class="is-home">
+<div class="brand-intro" id="brandIntro" aria-hidden="true" hidden>
+  <span class="brand-intro-mark"><img src="/assets/images/extay-logo.svg" width="518" height="155" alt=""></span>
+</div>
+<div class="app">
+<header class="top"><button class="icon-btn" aria-label="메뉴" id="menuTop" aria-controls="menuPanel" aria-expanded="false"><svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button><h1><button class="brand-home" type="button" data-go="home" aria-label="홈으로 이동"><img class="header-brand-logo" src="assets/images/extay-logo.svg" width="518" height="155" alt="EXTAY"><span class="header-branch-name" lang="en">MANSION CHUNGMURO</span></button></h1><div class="home-language" id="homeLanguage"><button class="home-language-btn" type="button" id="homeLangToggle" aria-label="언어 선택" aria-haspopup="true" aria-controls="homeLangMenu" aria-expanded="false"><span id="homeLangText">KR</span><svg class="header-icon" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></button><div class="home-language-menu" id="homeLangMenu" role="menu"><button class="home-language-option" type="button" role="menuitemradio" data-language="ko" lang="ko"><span>한국어</span><small>KR</small></button><button class="home-language-option" type="button" role="menuitemradio" data-language="en" lang="en"><span>English</span><small>EN</small></button><button class="home-language-option" type="button" role="menuitemradio" data-language="ja" lang="ja"><span>日本語</span><small>JP</small></button><button class="home-language-option" type="button" role="menuitemradio" data-language="zh" lang="zh-CN"><span>简体中文</span><small>CN</small></button><button class="home-language-option" type="button" role="menuitemradio" data-language="zh-TW" lang="zh-TW"><span>繁體中文（台灣）</span><small>TW</small></button></div></div></header>
+<main>
+<section class="screen active" data-screen="home">
+<section class="landing-hero" aria-labelledby="heroTitle"><span class="hero-photo hero-photo-primary" aria-hidden="true"></span><span class="hero-photo hero-photo-secondary" aria-hidden="true"></span><span class="hero-photo hero-photo-tertiary" aria-hidden="true"></span><span class="hero-photo hero-photo-quaternary" aria-hidden="true"></span><span class="hero-photo hero-photo-quinary" aria-hidden="true"></span><div class="hero-swipe-controls" aria-label="메인 사진 선택"><button class="hero-swipe-arrow hero-swipe-prev" id="heroSwipePrev" type="button" aria-label="이전 사진"><span class="mi" aria-hidden="true">chevron_left</span></button><button class="hero-swipe-arrow hero-swipe-next" id="heroSwipeNext" type="button" aria-label="다음 사진"><span class="mi" aria-hidden="true">chevron_right</span></button><span class="hero-slide-bars" aria-label="총 5장의 메인 사진"><button class="hero-slide-bar is-active" type="button" data-hero-slide="0" aria-label="1번째 사진" aria-current="true"></button><button class="hero-slide-bar" type="button" data-hero-slide="1" aria-label="2번째 사진"></button><button class="hero-slide-bar" type="button" data-hero-slide="2" aria-label="3번째 사진"></button><button class="hero-slide-bar" type="button" data-hero-slide="3" aria-label="4번째 사진"></button><button class="hero-slide-bar" type="button" data-hero-slide="4" aria-label="5번째 사진"></button></span></div><div class="hero-panel"><p class="eyebrow">A TRAVEL TO EXPERIENCE ENJOY</p><h2 class="hero-title" id="heroTitle">EXTAY MANSION<br><span class="hero-branch">CHUNGMURO</span></h2>
+  <button class="scroll-cue" type="button" data-scroll-target="#quickAccess">SCROLL<span class="mi">keyboard_arrow_down</span></button>
+</div></section>
+<section class="hotel-section" id="quickAccess"><div class="concierge-hub"><div class="concierge-intro"><div><p class="concierge-kicker">EXTAY CHUNGMURO CONCIERGE</p><h2 class="concierge-heading" id="aiTitle">무엇을 도와드릴까요?</h2><p class="concierge-greeting" id="conciergeGreeting">필요한 정보를 바로 찾아드릴게요.</p></div><img class="concierge-brand-logo" src="assets/images/extay-logo.svg" alt="EXTAY CHUNGMURO"></div><form class="concierge-ask" id="conciergeAskForm"><input id="conciergeAskInput" type="text" aria-label="숙소 안내 검색" autocomplete="off" placeholder="체크인, 교통, Wi-Fi를 물어보세요."><button type="submit" aria-label="질문 보내기"><span class="mi">arrow_upward</span></button></form>
+  <div class="quick-access-heading">
+    <span id="quickAccessTitle">자주 찾는 안내</span>
+    <span class="quick-access-count" aria-hidden="true">TOP 6</span>
   </div>
-  <div class="app">
-    <header class="top">
-      <button class="icon-btn" aria-label="메뉴" id="menuTop" type="button" aria-controls="menuPanel" aria-expanded="false">
-        <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <div class="brand-name"><button class="brand-home" type="button" data-go="home" aria-label="홈">
-        <img class="header-brand-logo" src="/assets/images/extay-logo.svg" width="518" height="155" alt="EXTAY"><span class="header-branch-name" lang="en">MANSION CHUNGMURO</span>
-      </button></div>
-      <div class="home-language" id="homeLanguage">
-        <button class="home-language-btn" type="button" id="homeLangToggle" aria-label="언어 선택" aria-controls="homeLangMenu" aria-expanded="false"><span id="homeLangText">KR</span><svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-        <div class="home-language-menu" id="homeLangMenu" hidden>
-          <button class="home-language-option" type="button" data-language="ko"><span lang="ko">한국어</span><small>KR</small></button>
-          <button class="home-language-option" type="button" data-language="en"><span lang="en">English</span><small>EN</small></button>
-          <button class="home-language-option" type="button" data-language="ja"><span lang="ja">日本語</span><small>JP</small></button>
-          <button class="home-language-option" type="button" data-language="zh-CN"><span lang="zh-CN">简体中文</span><small>CN</small></button>
-          <button class="home-language-option" type="button" data-language="zh-TW"><span lang="zh-TW">繁體中文（台灣）</span><small>TW</small></button>
-        </div>
-      </div>
-    </header>
-    <main id="main">
-      <section class="screen active" data-screen="home">
-        <section class="landing-hero" aria-labelledby="heroTitle">
-          <span class="hero-photo hero-photo-primary is-active" aria-hidden="true"></span>
-          <span class="hero-photo hero-photo-secondary" aria-hidden="true"></span>
-          <span class="hero-photo hero-photo-tertiary" aria-hidden="true"></span>
-          <span class="hero-photo hero-photo-quaternary" aria-hidden="true"></span>
-          <span class="hero-photo hero-photo-quinary" aria-hidden="true"></span>
-          <div class="hero-swipe-controls" id="heroControls"></div>
-          <div class="hero-panel">
-            <p class="eyebrow" lang="en">A TRAVEL TO EXPERIENCE ENJOY</p>
-            <h1 class="hero-title" id="heroTitle" lang="en" aria-label="EXTAY MANSION CHUNGMURO">EXTAY MANSION<br><span class="hero-branch">CHUNGMURO</span></h1>
-          </div>
-        </section>
-        <div id="homeContent"></div>
-        <noscript><p class="hotel-section">서울특별시 중구 퇴계로 238 · 체크인 15:00 · 체크아웃 11:00</p><p class="hotel-section"><a href="https://naver.me/5FEYavQz">네이버 지도</a> · <a href="https://www.booking.com/hotel/kr/extay-chungmuro.html">객실 예약</a></p></noscript>
-      </section>
-      <div id="detailScreens"></div>
-    </main>
+  <div class="quick-access-grid" role="group" aria-labelledby="quickAccessTitle">
+    <button class="quick-tile" type="button" data-go="transport"><span class="mi" aria-hidden="true">near_me</span><b>찾아오는 길</b><small>충무로역 1번 출구</small></button>
+    <button class="quick-tile" type="button" data-go="checkin" data-section="stay-in"><span class="mi" aria-hidden="true">login</span><b>체크인</b><small>15:00부터</small></button>
+    <button class="quick-tile" type="button" data-go="checkin" data-section="stay-bags"><span class="mi" aria-hidden="true">luggage</span><b>짐 보관</b><small>키오스크 옆</small></button>
+    <button class="quick-tile" type="button" data-go="wifi"><span class="mi" aria-hidden="true">wifi</span><b>Wi-Fi</b><small>연결 안내</small></button>
+    <button class="quick-tile" type="button" data-go="checkin" data-section="stay-out"><span class="mi" aria-hidden="true">logout</span><b>체크아웃</b><small>11:00까지</small></button>
+    <button class="quick-tile" type="button" data-go="airport-transfers"><span class="mi" aria-hidden="true">flight_land</span><b>공항 교통편</b><small>인천 · 김포</small></button>
   </div>
-  <nav class="quick-nav" id="quickNav"></nav>
-  <div class="menu-backdrop" id="menuBackdrop"></div>
-  <aside class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
-    <div class="menu-panel-head"><img class="menu-panel-logo" src="/assets/images/extay-logo.svg" alt="EXTAY"><button class="icon-btn" id="closeMenu" type="button" aria-label="닫기"><span class="mi" aria-hidden="true">close</span></button></div>
-    <nav class="menu-nav" id="menuNav"></nav>
-    <div class="menu-footer-note"><span>EXTAY MANSION CHUNGMURO</span><small>SEOUL, KOREA</small><a class="menu-booking" href="#booking" data-booking id="menuBookingLabel" aria-haspopup="dialog" aria-controls="bookingPanel"></a></div>
+</div></section>
+
+<section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>EXTAY Mansion Chungmuro</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://naver.me/5FEYavQz" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=8614989874332049909" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div></section>
+
+<section class="hotel-section home-editorial" id="homeEditorial" aria-labelledby="homeEditorialTitle">
+  <p class="editorial-kicker" lang="en">A DAY IN CHUNGMURO</p>
+  <h2 id="homeEditorialTitle">낮에는 한옥 마당,
+밤에는 남산의 불빛</h2>
+  <p id="homeEditorialIntro"></p>
+  <div class="day-night" aria-hidden="true" lang="en">
+    <span>DAY<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+    <small>INTO</small>
+    <strong><svg viewBox="0 0 24 24"><path d="M20.7 15.4A9.3 9.3 0 0 1 8.6 3.3a9.3 9.3 0 1 0 12.1 12.1Z M17 2v6m-3-3h6"/></svg>NIGHT</strong>
+  </div>
+</section>
+
+<section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2>A stay in<br>Chungmuro.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">객실 둘러보기</p></div><button type="button" data-go="gallery">VIEW ALL ↗</button></div><div class="previous-gallery-mosaic"><button type="button" data-go="gallery"><img src="assets/images/suite-3.webp" alt="객실 전경"></button><button type="button" data-go="gallery"><img src="assets/images/capsule-3.webp" alt="여성 전용 캡슐룸"></button><button type="button" data-go="gallery"><img src="assets/images/lounge-2.webp" alt="공용 라운지"></button></div></section>
+
+<section class="hotel-section home-nearby"><div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">주변 추천</h2><div class="nearby-list" id="homeNearby"></div><button class="nearby-all" type="button" data-go="restaurants"><span>주변 맛집 보기</span><span class="mi">arrow_forward</span></button></div><div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title" id="homeToursTitle">추천 근교 투어</h2><div class="nearby-list" id="homeTours"></div><button class="nearby-all" type="button" data-go="tours"><span id="tourBrowseLabel">추천 근교 투어 21곳 보기</span><span class="mi">arrow_forward</span></button></div></section>
+
+<section class="hotel-section home-booking-cards" aria-labelledby="homeBookingTitle">
+  <article class="reservation-card" aria-labelledby="homeBookingTitle">
+    <header><span class="mi" aria-hidden="true">event_available</span><div><small>RESERVATIONS</small><h3 id="homeBookingTitle">객실 예약</h3></div></header>
+    <p class="capsule-note">캡슐룸은 여성 전용입니다.</p>
+  <nav id="homeBookingOptions" class="ota-link-list booking-options"></nav>
+  </article>
+</section>
+
+<section class="hotel-section stay-faq" aria-labelledby="faqHeading">
+  <p class="getting-kicker">FAQ</p>
+  <h2 id="faqHeading" class="getting-title"></h2>
+  <div id="faqList"></div>
+</section>
+
+<footer class="hotel-footer"><strong>EXTAY MANSION CHUNGMURO</strong><span>A TRAVEL TO EXPERIENCE ENJOY</span>
+  <details class="site-info">
+    <summary id="siteInfoTitle">사이트 정보</summary>
+    <div id="photoSources"></div>
+  </details></footer>
+</section>
+<section class="screen" data-screen="checkin" aria-labelledby="checkinTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">ARRIVAL &amp; DEPARTURE</p>
+    <h2 class="page-title" id="checkinTitle">체크인 · 체크아웃</h2>
+  </header>
+  <div class="checkin-stack" id="checkinContent"></div></section>
+<section class="screen transport-screen" data-screen="transport" aria-labelledby="transportTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">GETTING HERE</p>
+    <h2 class="page-title" id="transportTitle">숙소 찾아오기</h2>
+    <p class="screen-summary"></p>
+  </header>
+  <nav class="guide-switch arrival-switch"></nav>
+  <div class="transport-stack" id="transportContent"></div>
+</section>
+<section class="screen transport-screen" data-screen="airport-transfers" aria-labelledby="airportChoiceTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">AIRPORT TRANSFERS</p>
+    <h2 class="page-title" id="airportChoiceTitle">공항 교통편</h2>
+    <p class="screen-summary" id="airportChoiceSummary">어디로 가시나요?</p>
+  </header>
+  <nav class="trip-choices" id="airportChoiceContent"></nav>
+</section>
+<section class="screen transport-screen" data-screen="airport" aria-labelledby="arrivalTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">FROM THE AIRPORT</p>
+    <h2 class="page-title" id="arrivalTitle">공항에서 숙소</h2>
+    <p class="screen-summary" id="arrivalSummary"></p>
+  </header>
+  <div class="transport-stack trip-options" id="arrivalContent"></div>
+</section>
+<section class="screen transport-screen" data-screen="airport-departure" aria-labelledby="departureTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">TO THE AIRPORT</p>
+    <h2 class="page-title" id="departureTitle">숙소에서 공항</h2>
+    <p class="screen-summary" id="departureSummary"></p>
+  </header>
+  <div class="transport-stack trip-options" id="departureContent"></div>
+</section>
+<section class="screen restaurants-screen" data-screen="restaurants" aria-labelledby="diningTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">LOCAL NOTES / FOOD &amp; CAFÉS</p>
+    <h2 class="page-title" id="diningTitle">맛집 · 카페</h2>
+    <p class="screen-summary" id="diningSummary"></p>
+  </header>
+  <nav class="local-tabs"></nav><div class="restaurants-content" id="restaurantsContent"></div></section>
+<section class="screen restaurants-screen tours-screen" data-screen="tours" aria-labelledby="tourTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">LOCAL NOTES / SEOUL</p>
+    <h2 class="page-title" id="tourTitle">관광지 · 추천 코스</h2>
+    <p class="screen-summary" id="tourSummary"></p>
+  </header>
+  <nav class="local-tabs"></nav><div class="restaurants-content" id="toursContent"></div></section>
+<section class="screen guidebook-screen" data-screen="guidebook" aria-labelledby="guidebookTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">STAY GUIDE</p>
+    <h2 class="page-title" id="guidebookTitle">투숙 가이드</h2>
+    <p class="screen-summary" id="guidebookSummary"></p>
+  </header>
+  <div class="guidebook-viewer" id="guidebookContent"></div></section>
+<section class="screen gallery-screen" data-screen="gallery"><div class="gallery-head"><p class="section-kicker">SPACE GALLERY</p><h2>객실 둘러보기</h2></div><section class="hotel-section stay-story" id="stayStory"><div class="stay-story-head"><p class="stay-story-kicker" id="stayStoryKicker">STAY STORY</p><span class="stay-story-index">EXTAY CHUNGMURO · SEOUL</span></div><h2 class="stay-story-title" id="stayStoryTitle"></h2><div class="stay-story-layout"><p class="stay-story-body" id="stayStoryBody"></p><div class="stay-story-facts" id="stayStoryFacts"></div></div></section><section id="roomDirectory" tabindex="-1"></section><div class="gallery-magazine" id="galleryMagazine" aria-live="polite"></div></section>
+<section class="screen wifi-screen" data-screen="wifi" aria-labelledby="wifiTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">IN-HOUSE WI-FI</p>
+    <h2 class="page-title" id="wifiTitle">와이파이</h2>
+  </header>
+  <div class="wifi-stack" id="wifiContent"></div></section>
+<section class="screen guide-detail-screen" data-screen="appliances" aria-labelledby="facilitiesTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">ROOMS &amp; FACILITIES</p>
+    <h2 class="page-title" id="facilitiesTitle">객실 · 시설 안내</h2>
+  </header>
+  <div id="facilityIndex">
+    <div class="device-card-stack" id="appliancesContent"></div>
+    <article id="rulesContent" class="house-rules" aria-labelledby="rulesTitle" tabindex="-1"></article>
+  </div>
+  <div id="facilityDetail" hidden></div>
+</section>
+  <section class="screen booking-screen" data-screen="booking" aria-labelledby="bookingTitle">
+    <h2 class="page-title" id="bookingTitle">예약하기</h2>
+    <p class="page-sub" id="bookingSummary">예약 플랫폼을 선택하세요.</p>
+    <p class="capsule-note">캡슐룸은 여성 전용입니다.</p>
+  <nav class="ota-link-list booking-options" id="bookingOptions" aria-label="예약 플랫폼"></nav>
+  </section>
+</main>
+<nav class="bottom"></nav></div>
+<dialog class="menu-panel" id="menuPanel" aria-labelledby="menuTitle">
+  <div class="menu-panel-head">
+    <div class="drawer-brand"><img class="menu-panel-logo" src="assets/images/extay-logo.svg" alt="EXTAY"><span>CHUNGMURO</span></div>
+    <span id="menuTitle" hidden>전체 메뉴</span>
+    <button class="icon-btn" id="closeMenu" type="button" aria-label="메뉴 닫기" autofocus><span class="mi" aria-hidden="true">close</span></button>
+  </div>
+  <nav class="menu-nav" aria-labelledby="menuTitle"></nav>
+  <aside class="drawer-journal">
+    <p>EXTAY CHUNGMURO JOURNAL</p>
+    <strong id="journalLine"></strong>
+    <small>SEOUL · CHUNGMURO<br>A TRAVEL TO EXPERIENCE ENJOY</small>
   </aside>
-  <div class="chat-backdrop" id="bookingBackdrop"></div>
-  <section class="booking-panel" id="bookingPanel" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" inert>
-    <header class="booking-head"><h2 id="bookingTitle"></h2><button class="icon-btn" id="closeBooking" type="button"><span class="mi" aria-hidden="true">close</span></button></header>
-    <div id="bookingOptions"></div>
-  </section>
-  <div class="image-lightbox-backdrop" id="imageLightboxBackdrop"></div>
-  <section class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" inert>
-    <button class="image-lightbox-close" id="closeImageLightbox" type="button" aria-label="닫기"><span class="mi" aria-hidden="true">close</span></button>
-    <div class="image-lightbox-stage" id="imageLightboxStage">
-      <button class="image-lightbox-nav image-lightbox-prev" id="lightboxPrev" type="button" aria-label="이전 사진"><span class="mi" aria-hidden="true">chevron_left</span></button>
-      <img id="imageLightboxImg" alt="" draggable="false">
-      <button class="image-lightbox-nav image-lightbox-next" id="lightboxNext" type="button" aria-label="다음 사진"><span class="mi" aria-hidden="true">chevron_right</span></button>
-    </div>
-    <div class="image-lightbox-meta" aria-live="polite"><p class="image-lightbox-caption" id="imageLightboxCaption"></p><span class="image-lightbox-count" id="imageLightboxCount"></span><button class="image-lightbox-zoom-hint" id="lightboxZoom" type="button" aria-pressed="false"><span class="mi" aria-hidden="true">zoom_in</span><span>ZOOM</span></button></div>
-  </section>
-  <div class="concierge-widget" id="conciergeWidget">
-    <button class="concierge-launcher" id="openChatFab" type="button" aria-label="컨시어지 열기" aria-controls="chatPanel" aria-expanded="false" aria-haspopup="dialog"><span class="mi" aria-hidden="true">support_agent</span><span class="concierge-launcher-caption" id="chatLauncherCompact">숙소 안내</span></button>
-  </div>
-  <div class="chat-backdrop" id="chatBackdrop"></div>
-  <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="EXTAY CONCIERGE" inert>
-    <header class="chat-head"><div><h2>EXTAY CONCIERGE</h2><p id="chatSubtitle"></p></div><button class="chat-close" id="closeChat" type="button" aria-label="닫기"><span class="mi" aria-hidden="true">close</span></button></header>
-    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
-    <div><div class="chat-suggestions" id="chatSuggestions"></div><div class="chat-note" id="chatNote"></div>
-      <form class="chat-form" id="chatForm"><input id="chatInput" name="question" autocomplete="off" maxlength="300"><button class="send-btn" type="submit" id="chatSend" aria-label="보내기"><span class="mi" aria-hidden="true">arrow_upward</span></button></form>
-    </div>
-  </section>
-  <div class="toast" id="toast" role="status"></div>
+</dialog>
+<div class="image-lightbox-backdrop" id="imageLightboxBackdrop"></div><section class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="image-lightbox-close" id="closeImageLightbox" type="button" aria-label="닫기"><span class="mi">close</span></button><div class="image-lightbox-stage" id="imageLightboxStage"><button class="image-lightbox-nav image-lightbox-prev" id="lightboxPrev" type="button" aria-label="이전 사진"><span class="mi">chevron_left</span></button><img id="imageLightboxImg" alt="" draggable="false"><button class="image-lightbox-nav image-lightbox-next" id="lightboxNext" type="button" aria-label="다음 사진"><span class="mi">chevron_right</span></button></div><div class="image-lightbox-meta"><p class="image-lightbox-caption" id="imageLightboxCaption"></p><span class="image-lightbox-zoom-hint"><span class="mi">search</span><span>PINCH TO ZOOM</span></span><span class="image-lightbox-count" id="imageLightboxCount" aria-live="polite"></span><span class="image-lightbox-swipe"><span id="swipeHint"></span><span class="mi">swipe</span></span></div></section>
+<div class="concierge-widget" id="conciergeWidget">
+<div class="concierge-launcher-message" id="chatGreeting" hidden><button class="concierge-greeting-open" id="openChatGreeting" type="button" aria-controls="chatPanel"><small id="chatLauncherLabel">숙소 컨시어지</small><strong id="chatLauncherMessage">무엇을 도와드릴까요?</strong></button><button class="concierge-greeting-close" id="dismissChatGreeting" type="button" aria-label="말풍선 닫기"><span aria-hidden="true">×</span></button></div>
+<button class="concierge-launcher" id="openChatFab" type="button" aria-label="익스테이 충무로 챗봇 열기" aria-controls="chatPanel" aria-expanded="false" aria-haspopup="dialog"><img src="assets/images/extay-logo.svg" alt="" width="38" height="44"><span class="concierge-launcher-caption" id="chatLauncherCompact">숙소 안내</span></button>
+</div>
+<div class="chat-backdrop" id="chatBackdrop"></div><section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="EXTAY CHUNGMURO CONCIERGE" inert><header class="chat-head"><div><h2>EXTAY CHUNGMURO CONCIERGE</h2><p>숙소 이용 안내만 답변합니다.</p></div><button class="chat-close" id="closeChat" type="button" aria-label="상담창 닫기"><span class="mi">close</span></button></header><div class="chat-log" id="chatLog"><div class="msg bot">안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.</div></div><div><div class="chat-suggestions"><button class="suggestion">체크인은 몇 시야?</button><button class="suggestion">와이파이 알려줘</button><button class="suggestion">충무로역에서 어떻게 가?</button></div><div class="chat-note">비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.</div><form class="chat-form" id="chatForm"><textarea id="chatInput" rows="1" placeholder="질문을 입력하세요"></textarea><button class="send-btn"><span class="mi">arrow_upward</span></button></form></div></section><div class="toast" id="toast">복사했습니다</div>
+<script src="/assets/guide-data.js"></script>
+<script src="/assets/tour-app.js"></script>
+<script src="/assets/app.js"></script>
 </body>
 </html>

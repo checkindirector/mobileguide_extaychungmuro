@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The cards supply the charcoal stroke and rounded line ends. -->
+  <symbol id="climate" viewBox="0 0 112 76">
+    <rect x="16" y="12" width="80" height="32" rx="6"/>
+    <path d="M23 44v-9h66v9" fill="#F8F5EF"/>
+    <path d="M24 39.5h64M51 19h10" stroke-width="1.6"/>
+    <path d="M80 26h6" stroke="#D94B00" stroke-width="3"/>
+    <g stroke="#D94B00">
+      <path d="M41 50c0 6-4 10-10 10-8 0-8-9-2-9 2 0 3 1 3 3"/>
+      <path d="M56 50v9c0 9-12 9-12 2 0-3 2-4 4-4"/>
+      <path d="M71 50c0 6 4 10 10 10 8 0 8-9 2-9-2 0-3 1-3 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="kitchen" viewBox="0 0 112 76">
+    <rect x="12" y="15" width="88" height="46" rx="5"/>
+    <rect x="19" y="22" width="54" height="32" rx="2"/>
+    <path d="M80 15v46M20 61v4h9v-4m54 0v4h9v-4"/>
+    <circle cx="90" cy="46" r="5"/><path d="M86 26h8m-8 6h8" stroke="#D94B00"/>
+    <g stroke-width="2"><path d="M34 42a13 8 0 0 0 26 0zM40 38c5-5-5-6 0-11m7 11c5-5-5-6 0-11m7 11c5-5-5-6 0-11" /></g>
+  </symbol>
+  <symbol id="facilities" viewBox="0 0 112 76">
+    <path d="M15 42V26a5 5 0 0 1 5-5h43a5 5 0 0 1 5 5v16" fill="#F8F5EF"/>
+    <rect x="21" y="30" width="18" height="12" rx="3" fill="#FFF"/>
+    <rect x="44" y="30" width="18" height="12" rx="3" fill="#FFF"/>
+    <path d="M10 51l5-10a4 4 0 0 1 4-2h45a4 4 0 0 1 4 2l5 10" fill="#FFF"/>
+    <path d="M13 45h57" stroke="#D94B00"/>
+    <rect x="10" y="51" width="63" height="9" rx="2"/>
+    <path d="M16 60v5m51-5v5M101 65V21a9 9 0 0 0-18 0v2"/>
+    <path d="M74 31a9 8 0 0 1 18 0ZM72 31h22" fill="#F8F5EF"/>
+    <path d="M78 37l-1 3m6-3v3m5-3 1 3m-13 6-1 3m8-3v3m7-3 1 3" stroke="#D94B00"/>
+  </symbol>
+
+  <symbol id="lounge" viewBox="0 0 112 76">
+    <!-- Pendant lights and two far-side chairs -->
+    <path d="M34 6v6m44-6v6"/>
+    <path d="M26 19a8 7 0 0 1 16 0Zm44 0a8 7 0 0 1 16 0Z" fill="#F8F5EF" stroke="#D94B00"/>
+    <path d="M26 39V29q0-4 4-4h10q4 0 4 4v10m24 0V29q0-4 4-4h10q4 0 4 4v10"/>
+    <!-- Place settings and sprigs in a small vase -->
+    <g stroke="#D94B00" stroke-width="2">
+      <path d="M28 34h14l-3 5h-8Zm42 0h14l-3 5H73Z" fill="#F8F5EF"/>
+      <path d="M56 30q0-9-6-12m6 9q2-7 7-7m-8 4q3-7 2-10"/>
+    </g>
+    <path d="M52 30h8c-1 3 3 6-1 9h-6c-4-3 0-6-1-9Z" fill="#F8F5EF"/>
+    <!-- Long communal table and end chairs -->
+    <rect x="19" y="39" width="74" height="6" rx="1.5" fill="#F8F5EF"/>
+    <path d="M32 45l-2 21m50-21 2 21"/>
+    <path d="M7 29l3 23h13q1-5-4-5h-9m2 5-2 14m11-14 2 14M105 29l-3 23H89q-1-5 4-5h9m-2 5 2 14M91 52l-2 14"/>
+  </symbol>
+
+  <symbol id="laundry" viewBox="0 0 112 76">
+    <rect x="19" y="9" width="47" height="56" rx="4"/>
+    <path d="M19 22h47M25 15.5h10"/>
+    <circle cx="44" cy="15.5" r="3" fill="#F8F5EF"/>
+    <path d="M54 15.5h5" stroke="#D94B00" stroke-width="3"/>
+    <circle cx="42.5" cy="43" r="16"/>
+    <circle cx="42.5" cy="43" r="11.5" stroke-width="1.6"/>
+    <path d="M31 43q5-4 11.5 0T54 43" stroke="#D94B00"/>
+    <path d="M67 43v-3a5 5 0 0 1 5-5h13a5 5 0 1 1 0 10" fill="#FFF"/>
+    <path d="M68 35a4 4 0 0 1 0-8h13a4 4 0 0 1 0 8Z" fill="#F8F5EF"/>
+    <path d="M61 48l4 17h26l4-17" fill="#FFF"/>
+    <rect x="59" y="43" width="38" height="6" rx="2" fill="#F8F5EF"/>
+    <path d="M70 54l1 6m7-6v6m8-6-1 6" stroke="#D94B00"/>
+  </symbol>
+
+  <symbol id="trash" viewBox="0 0 112 76">
+    <path d="M21 24l4 41h39l4-41M35 17v-3a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v3"/>
+    <rect x="17" y="17" width="55" height="7" rx="2.5" fill="#F8F5EF"/>
+    <g transform="translate(44.5 45)" stroke="#D94B00" stroke-width="2.4">
+      <path d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+      <path transform="rotate(120)" d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+      <path transform="rotate(240)" d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+    </g>
+    <path d="M81 29v5c0 4-6 6-6 11v17a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3V45c0-5-6-7-6-11v-5"/>
+    <rect x="79" y="24" width="11" height="5" rx="1.5" fill="#F8F5EF"/>
+    <path d="M75 46h19v11H75Z" fill="#F8F5EF"/>
+  </symbol>
+
+  <!-- House rules use the same walnut contours, gold accents and cream fills. -->
+  <symbol id="rule-list" viewBox="0 0 64 64">
+    <rect x="12" y="9" width="40" height="49" rx="5"/>
+    <path d="M24 8h3a5 5 0 0 1 10 0h3a2 2 0 0 1 2 2v5H22v-5a2 2 0 0 1 2-2Z" fill="#F8F5EF"/>
+    <path d="M32 25h12M32 36h12M32 47h12"/>
+    <path d="M19 24l3 3 5-6M19 35l3 3 5-6M19 46l3 3 5-6" stroke="#D94B00" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="rule-smoke" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="26"/>
+    <path d="M14 33h32v7H14Zm8 0v7M50 33v7"/>
+    <path d="M42 27c0-5-6-4-6-10m13 10c0-8-7-5-7-12"/>
+    <path d="M14 14l36 36" stroke="white" stroke-width="7"/>
+    <path d="M14 14l36 36" stroke="#D94B00" stroke-width="3.5"/>
+  </symbol>
+
+  <symbol id="rule-quiet" viewBox="0 0 64 64">
+    <path d="M29 8a24 24 0 1 0 27 32A24 24 0 0 1 29 8Z" fill="#F8F5EF"/>
+    <path d="M44 8c0 7-3 10-9 10 6 0 9 3 9 10 0-7 3-10 9-10-6 0-9-3-9-10ZM56 26v7m-3.5-3.5h7" stroke="#D94B00"/>
+  </symbol>
+
+  <symbol id="rule-cooking" viewBox="0 0 64 64">
+    <path d="M12 31h40v16a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7Zm0 5H5v5h7m40-5h7v5h-7"/>
+    <path d="M9 31c2-9 44-9 46 0ZM27 24a5 4 0 0 1 10 0Z" fill="#F8F5EF"/>
+    <path d="M26 14c4-5-4-6 0-10m11 10c4-5-4-6 0-10" stroke="#D94B00"/>
+    <path d="M9 11l46 46" stroke="white" stroke-width="7"/>
+    <path d="M9 11l46 46" stroke="#D94B00" stroke-width="3.5"/>
+  </symbol>
+
+  <symbol id="rule-camera" viewBox="0 0 64 64">
+    <path d="M10 18h10l4-7h14l4 7h9a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/>
+    <circle cx="30" cy="33" r="10.5" fill="#F8F5EF"/>
+    <path d="M24 33a6 6 0 0 1 6-6M46 24h4"/>
+    <circle cx="49" cy="47" r="11.5" fill="white" stroke="#D94B00"/>
+    <path d="M43 47l4 4 8-9" stroke="#D94B00" stroke-width="3"/>
+  </symbol>
+</svg>

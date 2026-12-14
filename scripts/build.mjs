@@ -1,3 +1,4 @@
+import {property,tours as destinations,locales} from '../assets/branch.js';
 import {airportLabels} from '../assets/airport.js';
 import {applianceLabels, devices} from '../assets/appliances.js';
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses} from '.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
-const files = ['assets','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
 const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
@@ -71,17 +72,37 @@ for (const place of [...restaurants,...tours]) {
   verifyLocales(place.name);
   verifyLocales(place.text);
 }
-const html = await readFile(resolve(root,'index.html'),'utf8');
-const reference = await readFile(resolve(root,'assets/reference.css'),'utf8');
+
+const template = await readFile(resolve(root,'index.html'),'utf8');
 const styles = await readFile(resolve(root,'assets/styles.css'),'utf8');
-for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) await access(resolve(root,asset.slice(1)));
-for (const [, asset] of (reference + styles).matchAll(/url\(["']?(images\/[^"'\)]+)["']?\)/g)) await access(resolve(root,'assets',asset));
+const generated = 'window.EXTAY_CHUNGMURO_DATA='+JSON.stringify(property)
+  +';window.EXTAY_CHUNGMURO_TOURS='+JSON.stringify(destinations)
+  +';window.EXTAY_CHAT_ENABLED='+Boolean(process.env.OPENAI_API_KEY)+';';
+const images = new Set();
+function checkData(value) {
+  assert.notEqual(value,undefined,'Incomplete guide data');
+  if (typeof value === 'string' && value.startsWith('/assets/')) images.add(value);
+  if (!value || typeof value !== 'object') return;
+  if ('ko' in value) for (const locale of locales) assert(value[locale], 'Missing '+locale+' translation for '+value.ko);
+  Object.values(value).forEach(checkData);
+}
+checkData([property,destinations]);
+for (const room of property.roomTypes) for (const photo of room.photos)
+  assert(property.galleryCategories.some(group=>group.items.some(([path])=>path==='/assets/images/'+photo+'.webp')),photo);
+for (const [,file] of template.matchAll(/(?:src|href)="\/?(assets\/[^"?]+)["?]/g)) if(file!=='assets/guide-data.js') images.add('/'+file);
+for (const [,file] of styles.matchAll(/url\(["']?(\/assets\/[^"')]+)/g)) images.add(file);
+for(const file of images) await access(resolve(root,file.slice(1)));
 await mkdir(output,{recursive:true});
 await Promise.all(files.map(file => cp(resolve(root,file),resolve(output,file),{recursive:true})));
-// Share the initial Korean questions with the localized client render.
-const slot = '<div id="homeContent"></div>';
-assert(html.includes(slot), 'Missing home content container');
-const faq = stayFaqContent(values => values[0]);
-const home = `<div id="homeContent"><section class="hotel-section" id="stayGuide">${faq}</section></div>`;
-await writeFile(resolve(output,'index.html'), html.replace(slot, () => home));
-console.log(`Validated ${languages.length} languages and ${Object.values(photoGroups).flat().length} gallery photos.`);
+await writeFile(resolve(output,'assets/guide-data.js'),generated);
+const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const faq = property.faqs.map(([q,a])=>'<details class="faq-item"><summary>'+escape(q.ko)+'</summary><p>'+escape(a.ko)+'</p></details>').join('');
+const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:property.faqs.map(([q,a])=>({
+  '@type':'Question',name:q.ko,acceptedAnswer:{'@type':'Answer',text:a.ko}
+}))};
+const html = template.replace('<div id="faqList"></div>',()=>'<div id="faqList">'+faq+'</div>')
+  .replace('id="faqHeading" class="getting-title"></h2>',()=> 'id="faqHeading" class="getting-title">'+escape(property.faqTitle.ko)+'</h2>')
+  .replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script></head>');
+assert(html.includes(faq));
+await writeFile(resolve(output,'index.html'), html);
+console.log('Validated',languages.length,'languages,',images.size,'assets,',property.roomTypes.length,'rooms,',property.pages.nearby.places.length,'restaurants,',destinations.places.length,'sights.');
