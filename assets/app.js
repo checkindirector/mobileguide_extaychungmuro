@@ -1513,7 +1513,7 @@ if(/규칙|rule|quiet|ルール|规则|規則/.test(s))return t(D.pages.rules.se
 if(/wifi|wi.fi|와이파이|와이 파이|ネット|网络|網路|網絡/.test(s))return t(D.pages.wifi.summary);
 if(/체크인|check.?in|입실|入住|チェックイン/.test(s))return /시간|몇 시|何時|when|time|几[点时]|幾點/.test(s)?t(D.faqs[5][1]):t(D.pages.checkin.summary);
 if(/체크아웃|check.?out|퇴실|退房|チェックアウト/.test(s))return t(D.essentials[1].display)+' · '+t(D.pages.checkout.sections[0].steps).join(' ');
-if(/주소|위치|교통|충무로|어떻게 가|station|address|交通|アクセス|地址|車站|车站|忠武路/.test(s))return t(D.pages.transport.summary)+' '+t(D.address);
+if(/주소|위치|교통|충무로|어떻게 가|찾아오|station|address|directions|location|how to get|交通|アクセス|住所|最寄り駅|行き方|地址|位置|怎么走|怎麼走|車站|车站|忠武路/.test(s))return t(D.pages.transport.summary);
 if(/세탁|건조|laundry|washer|洗濯|洗衣/.test(s))return t(D.pages.laundry.summary);
 if(/쓰레기|분리수거|trash|waste|ごみ|垃圾/.test(s))return t(D.pages.trash.summary);
 if(/예약|가격|요금|book|rate|price|予約|预订|預訂/.test(s))return t(D.faqs.at(-1)[1]);
