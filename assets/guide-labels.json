@@ -199,7 +199,7 @@
     },
     "accessLabel": {
       "ko": "비밀번호 확인",
-      "en": "How to find the password",
+      "en": "Password",
       "ja": "パスワードの確認",
       "zh": "查询密码",
       "zh-TW": "查詢密碼"
@@ -210,6 +210,20 @@
       "ja": "接続できないとき",
       "zh": "连接失败时",
       "zh-TW": "連線失敗時"
+    },
+    "access": {
+      "ko": "비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.",
+      "en": "Check the guide on site or ask us in your booking app.",
+      "ja": "パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。",
+      "zh": "密码请查看店内说明，或通过预订平台联系住宿。",
+      "zh-TW": "密碼請查看館內說明，或透過訂房平台聯繫住宿。"
+    },
+    "tip": {
+      "ko": "기기의 Wi-Fi를 껐다가 다시 켜고 네트워크 이름을 확인해 주세요.",
+      "en": "Turn Wi-Fi off and back on, then check the network name.",
+      "ja": "端末のWi-Fiを一度オフにしてからオンにし、ネットワーク名をご確認ください。",
+      "zh": "请关闭并重新开启 Wi-Fi，再确认网络名称。",
+      "zh-TW": "請關閉並重新開啟 Wi-Fi，再確認網路名稱。"
     }
   },
   "ota": {

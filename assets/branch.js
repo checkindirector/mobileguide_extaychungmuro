@@ -54,7 +54,7 @@ const rules = {
 const checkin = {title:msg(ui.checkin),summary:localized(i=>guide.checkin.title[i]+'. '+guide.checkin.steps.map(row=>row[i]).join(' ')),kioskImage:img('arrival-5'),sections:[{title:msg(guide.checkin.title),steps:list(...guide.checkin.steps)}]};
 const checkout = {title:msg(ui.checkout),summary:msg(guide.checkout.title),sections:[{title:msg(guide.checkout.title),steps:list(...guide.checkout.steps)}]};
 const assistance = {...base.assistance, issues:[...base.assistance.issues,[msg(guide.keycard.title),msg(guide.keycard.text)],[L('얼리 체크인이나 레이트 체크아웃이 가능한가요?','Can I check in early or check out late?','早めの到着や遅めの出発は可能ですか？','可以提前入住或延迟退房吗？','可以提前入住或延遲退房嗎？'),msg(g.earlyAnswer)]]};
-const wifi = {...base.wifi,title:'Wi-Fi',summary:connection,network,access:msg(ui.wifiPasswordHelp),tip:msg(guide.wifiHelp.text)};
+const wifi = {...base.wifi,title:'Wi-Fi',summary:connection,network,access:base.wifi.access,tip:base.wifi.tip};
 const walk = Object.values(entranceSteps).map(step=>({image:img(step.photo),title:msg(step.title),body:msg(step.text)}));
 const directions = localized(i=>[g.walkFirst[i],g.walkSecond[i]].join(' '));
 walk[0].body=localized(i=>directions[locales[i]]+' '+entranceSteps.landmark.text[i]);
@@ -116,7 +116,7 @@ const dining=restaurants.map((p,i)=>{
 nearby.places.unshift(...dining);
 const soup=nearby.places.find(p=>p.id==='haejang');
 if(soup) soup.text=L('이른 아침 따뜻한 국밥 한 그릇으로 시작하기 좋은 곳입니다. 진한 국물에 밥을 말아 든든하게 드세요.','A warming bowl of rice and rich broth makes a hearty start to the day.','朝にぴったりのクッパ。コクのあるスープにご飯を入れてどうぞ。','早晨来一碗热腾腾的汤饭，浓郁汤底配米饭十分暖胃。','早晨來一碗熱騰騰的湯飯，濃郁湯底配米飯十分暖胃。');
-nearby.summary=L('충무로와 을지로에서 시작하는 서울 맛집 탐방','Food and cafés around Chungmuro, Euljiro and beyond','忠武路・乙支路から巡るソウルのグルメ','从忠武路和乙支路开始的首尔美食之旅','從忠武路和乙支路出發的首爾美食之旅');
+nearby.summary=L('충무로 골목의 피자집부터 을지로의 카페까지, 취향에 맞는 20곳을 골라 보세요.','Food and cafés around Chungmuro, Euljiro and beyond','忠武路・乙支路から巡るソウルのグルメ','从忠武路和乙支路开始的首尔美食之旅','從忠武路和乙支路出發的首爾美食之旅');
 nearby.homePicks=['oooa','pildong'];
 const highlights=['hanok','n-seoul-tower','jungbu','ddp','gwangjang'];
 const tourTypes={hanok:['history','village'],'n-seoul-tower':['walk'],jungbu:['market'],ddp:['culture','shopping'],gwangjang:['market']};
@@ -133,12 +133,12 @@ tours.places.forEach((p,i)=>{
  p.route='https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:address[0],destination:p.destination,travelmode:p.mode});
  if(p.id==='cheonggyecheon')p.text=L('오간수교에서 물길을 따라 걸어 보세요. 해가 지면 다리 아래로 도심의 조명이 비칩니다.','Follow the stream from Ogansugyo Bridge. After sunset the lights of the city reflect on the water.','五間水橋から川沿いを歩くと、日が暮れて水面に街の灯りが映ります。','从五间水桥沿溪散步，日落后欣赏倒映在水面的城市灯光。','從五間水橋沿溪散步，日落後欣賞倒映在水面的城市燈光。');
 });
-tours.summary=L('남산과 한옥마을부터 서울의 시장과 궁궐까지','From Namsan and the hanok village to markets and palaces','南山や韓屋村から市場と古宮まで','从南山与韩屋村到市场和古宫','從南山與韓屋村到市場和古宮');
+tours.summary=L('충무로에서 출발하는 서울 여행 코스 4개와 주변 명소 21곳을 소개합니다.','From Namsan and the hanok village to markets and palaces','南山や韓屋村から市場と古宮まで','从南山与韩屋村到市场和古宫','從南山與韓屋村到市場和古宮');
 const faqs=[['capsule','gallery'],['bath','gallery'],['walk','transport','entrance'],['access','transport','arrivalParking'],['bags','checkin','stay-bags'],['time','checkin','stay-in'],['rate','booking']].map(([key,...target])=>[msg(g[key+'Q']),msg(g[key+'A']),...target]);
 export const property={
   brand:brand[1],address:addressText,station:msg(station),maps,contact,editorial,roomTypes,galleryCategories,
   heroSubtitle:'A TRAVEL TO EXPERIENCE ENJOY',homeGallery:['suite-3','capsule-3','lounge-2'].map(n=>[img(n),msg(categories[n.split('-')[0]])]),
-  about:{kicker:'STAY STORY',title:'EXTAY Mansion Chungmuro',body:msg(g.bookingIntro),facts:[L('객실 5종','5 room types','5タイプ','5种房型','5種房型'),L('전용·공용 욕실','Private & shared','専用・共用','独立及共用','獨立及共用'),msg(g.stationExit)]},
+  about:{kicker:'STAY STORY',title:'Extay Chungmuro',body:msg(g.bookingIntro),facts:[L('객실 5종','5 room types','5タイプ','5种房型','5種房型'),L('전용·공용 욕실','Private & shared','専用・共用','独立及共用','獨立及共用'),msg(g.stationExit)]},
   pages:{checkin,checkout,wifi,rules,transport,departure,nearby,appliances:{summary:msg(guide.kitchen.text),devices:Object.values(facilities)},laundry:{summary:msg(guide.laundry.text),sections:[facilities.laundry]},trash:{summary:entry(guide.trash),sections:[facilities.trash]}},
   facilities,assistance,navigation:{...base.navigation,storage:msg(g.bagLocation)},taxi:base.taxi,faqTitle:msg(g.bookingTitle),faqs,
   essentials:[...base.essential,{display:msg(ui.selfCheckin)},{display:msg(g.bagLocation)}],luggage:{label:msg(guide.luggage.title),value:msg(guide.luggage.text)},

@@ -512,7 +512,10 @@ function renderHouseRules() {
 }
 
 function renderBookingLinks() {
-  $$('.capsule-note').forEach(el=>el.textContent=t(D.capsuleNote));
+  $$('.capsule-note').forEach(el=>{
+    el.textContent = phrase('캡슐룸 여성 전용','Women-only capsules','カプセルは女性専用','胶囊房仅限女性','膠囊房僅限女性');
+    el.title = t(D.capsuleNote);
+  });
   const labels = bookingCopy[lang];
   const platforms = t(D.ota.hint);
   const linkMarkup = otaLinksMarkup();
@@ -521,7 +524,7 @@ function renderBookingLinks() {
   $('#homeBookingTitle').textContent = phrase('객실 예약','Book a room','客室を予約','预订客房','預訂客房');
   $('#homeBookingOptions').setAttribute('aria-label', platforms);
   $('#homeBookingOptions').innerHTML = linkMarkup;
-  $('#bookingTitle').textContent = labels.title;
+  $('#bookingTitle > span:first-child').textContent = labels.title;
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
   $('#bookingOptions').innerHTML = linkMarkup;

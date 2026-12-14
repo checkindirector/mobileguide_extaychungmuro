@@ -2717,27 +2717,47 @@ body.is-transport .app { overflow: clip; }
 .trip-facts b:lang(ko) { font-size:clamp(13px,3.7vw,15px); }
 .trip-panel .airport-route-endpoints span:lang(ja), .rail-stations:lang(ja), .rail-stations:lang(zh) { word-break:normal; }
 
-/* Chungmuro's full branch lockup and five room types. */
-body .top .brand-home .header-branch-name {font-size:clamp(8px,2.2vw,10px) !important;letter-spacing:.15em !important;white-space:nowrap}
-body .landing-hero .hero-panel .hero-title {font-size:min(10vw,47px) !important;line-height:1.12;white-space:nowrap}
-body .landing-hero .hero-panel .hero-title .hero-branch {font-size:.85em !important}
-#roomDirectory .room-grid .room-choice:first-child:nth-last-child(odd) {grid-column:1/-1}
-.room-description {margin:16px 0 12px;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
-.capsule-note {padding:10px 14px;background:#FDEDE3;color:#30302E;border-left:3px solid #D94B00;font-size:14px;font-weight:800;line-height:1.5;margin:10px 0 15px}
-.facility-sheet h4 {margin:24px 0 12px;border-top:1px solid var(--line);padding-top:20px;font-size:18px}
-
-.wifi-network-graphic .wifi-network-card:not(.featured) {grid-template-areas:'icon copy' 'name name' 'button button';align-content:space-between}
-.wifi-network-card:not(.featured) > div {display:contents}
-.wifi-network-card:not(.featured) > div > span {grid-area:copy;align-self:center}
-.wifi-network-card:not(.featured) strong {grid-area:name;text-align:center;font-size:clamp(14px,4vw,17px)}
-.wifi-network-graphic .wifi-network-card.featured {grid-template-areas:'icon copy' 'hint hint';align-content:start;align-items:center}
-.wifi-network-card.featured .wifi-access-label {display:contents}
-.wifi-network-card.featured .wifi-access-label span {grid-area:copy;margin:0}
-.wifi-network-card.featured .wifi-access-label p {grid-area:hint;margin:6px 0 0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
-@media(max-width:359px){
-  .wifi-network-graphic {grid-template-columns:1fr}
-  .wifi-network-graphic:after {display:none}
+/* Keep the shared two-column grid when there is an odd number of rooms. */
+#roomDirectory .room-grid .room-choice:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 10px) / 2);
 }
+.room-description {margin:16px 0 12px;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.facility-sheet h4 {margin:24px 0 12px;border-top:1px solid var(--line);padding-top:20px;font-size:18px}
 #entrance .airport-copy h3 {word-break:keep-all;text-wrap:balance}
 #entrance .walk-route {margin:14px 14px 0}
 a.tour-travel {text-decoration:none;color:inherit}
+
+/* Keep the full branch name clear of the language picker on narrow devices. */
+@media (max-width:360px) {
+  body.is-home .top .brand-home .header-branch-name,
+  body .top .brand-home .header-branch-name {letter-spacing:.15em !important}
+}
+
+/* Retain two cards without clipping the network name at small widths. */
+#wifiContent .wifi-network-card:not(.featured) > div {container-type:inline-size}
+#wifiContent .wifi-network-card strong {font-size:clamp(12px,14.5cqi,16px);letter-spacing:-.02em!important}
+@media (max-width:365px) {
+  #wifiContent .wifi-network-card:not(.featured) {grid-template-columns:20px minmax(0,1fr);column-gap:4px;padding-inline:6px}
+  #wifiContent .wifi-network-card:not(.featured)>.mi {width:20px;height:20px;font-size:15px}
+}
+
+/* Show capsule eligibility in the heading without adding a separate panel. */
+.booking-screen #bookingTitle {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.reservation-card header .capsule-note, #bookingTitle .capsule-note {
+  color:var(--signature);background:#FDEDE3;border:1px solid #E7BDAC;border-radius:6px;
+  padding:5px 8px;margin-left:auto;max-width:49%;font-size:12px;line-height:1.35;
+  font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-align:center;text-wrap:balance;
+}
+@media (max-width:360px) {
+  .reservation-card header {column-gap:8px;padding-inline:12px}
+  .reservation-card header .capsule-note {padding:5px}
+}
+
+#bookingTitle:lang(en) .capsule-note {max-width:39%}
+#wifiContent .wifi-access-label p:lang(en) {font-size:clamp(14px,3.8vw,17px);word-break:normal;line-height:1.5}
+@media (max-width:365px) {
+  #wifiContent .wifi-network-card.featured:lang(en) {grid-template-columns:20px minmax(0,1fr);column-gap:4px;padding-inline:6px}
+  #wifiContent .wifi-network-card.featured:lang(en)>.mi {width:20px;height:20px;font-size:15px}
+}
