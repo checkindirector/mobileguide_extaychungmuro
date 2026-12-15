@@ -4,20 +4,20 @@ export const guide = {
     steps: [
       ['15:00에 예약 메시지로 개인 출입번호를 확인하세요. 찰찰보리식빵 건물 옆 골목 안쪽의 은색 대문으로 들어오세요.','Check your booking messages at 15:00 for your access code. Enter through the silver gate in the alley beside the barley bread shop.','15:00に予約メッセージで入館コードをご確認ください。麦食パン店横の路地の奥にある銀色の門から入ります。','15:00 请在预订消息中查收个人门禁码。从大麦吐司店旁小巷内的银色大门进入。','15:00 請在訂房訊息中查收個人門禁碼。從大麥吐司店旁巷內的銀色大門進入。'],
       ['입구 키오스크에서 체크인을 선택하고 예약자 이름을 예약 내역과 똑같이 입력하세요.','Select check-in at the entrance kiosk and enter the guest name exactly as it appears on the booking.','入口の端末でチェックインを選び、予約と同じ氏名を入力してください。','在入口自助机选择入住，输入与预订记录完全一致的姓名。','在入口自助機選擇入住，輸入與訂房紀錄完全相同的姓名。'],
-      ['객실 카드를 받아 안내된 객실로 이동하세요.','Collect your keycard and go to the assigned room.','客室カードを受け取り、案内された客室へお進みください。','领取房卡后前往指定客房。','領取房卡後前往指定客房。'],
+      ["객실 카드를 받아 배정된 방으로 이동하세요. 키오스크 안내에 따라 카드키를 최대 2장까지 추가 발급할 수 있습니다.","Collect your keycard and go to your room. Follow the kiosk instructions for up to two additional cards.","カードキーを受け取り、指定の客室へお進みください。キオスクの案内に従い、追加で最大2枚まで発行できます。","领取房卡后前往指定房间。按自助机提示最多可额外领取两张房卡。","領取房卡後前往指定房間。依自助機指示最多可額外領取兩張房卡。"],
     ],
   },
   checkout: {
     title: ['11:00까지 체크아웃','Check out by 11:00','11:00までにチェックアウト','11:00 前退房','11:00 前退房'],
     steps: [
-      ['사용한 주방 물품은 원래 자리에 두고, 사용한 수건은 공용 주방의 타월 수거함에 넣어 주세요. 객실에 두신 수건은 퇴실 후 수거합니다.','Return shared kitchen items to their places. Leave used towels in the kitchen collection bin or in your room for collection after departure.','共用キッチンの備品を元の場所へ。使用済みタオルはキッチンの回収箱か、退室後に回収できるよう客室に置いてください。','请将共用厨房用品归位。用过的毛巾可放入厨房回收箱，也可留在客房供退房后回收。','將共用廚房用品歸位。用過的毛巾可放入廚房回收箱，也可留在客房供退房後回收。'],
+      ["공용 주방에서 쓴 물품은 씻어 제자리에 두세요. 사용한 수건과 침구는 주방 타월 수거함에 넣거나 객실에 두시면 됩니다.","Wash and return shared kitchen items. Leave used towels and bedding in the kitchen towel bin or in your room.","共用キッチンの備品は洗って戻し、使用済みのタオルと寝具はキッチンの回収箱か客室に置いてください。","请洗净共用厨具并归位。用过的毛巾和床品请放入厨房的毛巾回收箱或留在客房。","請洗淨共用廚具並歸位。用過的毛巾和寢具請放入廚房的毛巾回收箱或留在客房。"],
       ['에어컨 전원을 끄고 창문과 현관문이 닫혔는지 확인하세요.','Turn off the air conditioner and check that the windows and door are closed.','エアコンを切り、窓とドアが閉まっているかご確認ください。','关闭空调，并确认窗户和房门已关好。','關閉空調，並確認窗戶與房門已關好。'],
       ['키오스크에서 체크아웃을 선택하고 화면 아래 반납구에 객실 카드를 넣어 주세요.','Select check-out at the kiosk and return the room card in the slot below the screen.','端末でチェックアウトを選択し、画面下の返却口へ客室カードを入れてください。','在自助机选择退房，将房卡投入屏幕下方的回收口。','在自助機選擇退房，將房卡投入螢幕下方的回收口。'],
     ],
   },
   luggage: {
     title: ['짐 보관','Luggage storage','荷物預かり','行李寄存','行李寄存'],
-    text: ['체크인 전에는 키오스크 옆 러기지룸을 이용하세요. 체크아웃 후에는 당일에 한해 짐을 보관할 수 있습니다. 얼리 체크인과 레이트 체크아웃은 불가합니다.','Before check-in, use the luggage room next to the kiosk. After check-out, same-day storage is available. Early check-in and late check-out are unavailable.','チェックイン前は端末横の荷物室をご利用ください。チェックアウト後は当日のみ預けられます。アーリーチェックインとレイトチェックアウトはできません。','入住前可使用自助机旁的行李室。退房后仅限当天寄存。无法提前入住或延迟退房。','入住前可使用自助機旁的行李室。退房後限當天寄存。無法提前入住或延遲退房。'],
+    text: ["체크인 당일 입실 전과 체크아웃 당일 퇴실 후에는 입구 키오스크 옆 러기지룸에 무료로 짐을 맡길 수 있습니다. 귀중품은 직접 보관하세요. 얼리 체크인과 레이트 체크아웃은 불가합니다.","Free storage beside the entrance kiosk is available before check-in on arrival day and after checkout on departure day. Keep valuables with you. Early check-in and late checkout are unavailable.","到着日のチェックイン前と出発日のチェックアウト後は入口のキオスク横で荷物を無料で保管できます。貴重品は携帯してください。早めの入室・延長はできません。","入住当天办理入住前和退房当天退房后可免费使用入口自助机旁的行李房。贵重物品请随身携带。不提供提前入住或延迟退房。","入住當天辦理入住前和退房當天退房後可免費使用入口自助機旁的行李房。貴重物品請隨身攜帶。不提供提前入住或延遲退房。"],
   },
   keycard: {
     title: ['카드키 분실','Lost keycard','カードキーの紛失','房卡遗失','房卡遺失'],

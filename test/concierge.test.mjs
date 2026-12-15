@@ -91,3 +91,25 @@ test('no exposed secrets, invented room changes or results on failures', async t
   mock.mock.mockImplementation(async()=>({ok:true,json:async()=>({output:[{content:[{type:'output_text',text:'Sample reply'}]}]})}));
   assert.deepEqual((await call('안녕하세요')).data,{answer:'Sample reply',source:'openai'});
 });
+
+test('appliance slides, sources and guest instructions', () => {
+  const groups = Object.values(guide.facilities).flatMap(section => section.guides || []);
+  assert.equal(groups.length, 8);
+  for (const d of groups) {
+    assert.ok(d.slides.length >= 2);
+    assert.ok(d.slides.some(s=>!s.source));
+    for (const s of d.slides) {
+      if (s.source) assert.ok(['www.samsungsvc.co.kr','downloadcenter.samsung.com','www.lge.co.kr','cdn-img.russellhobbs.com'].includes(new URL(s.source).hostname));
+      for (const l of locales) assert.ok(s.caption[l].trim());
+    }
+  }
+  assert.match(ask('세탁기 사용법'),/표준세탁/);
+  assert.match(ask('건조기 사용법'),/표준건조/);
+  assert.match(ask('정수기 쓰는 법'),/출수/);
+  assert.match(ask('How to use the toaster?', 'en'),/lever/);
+  assert.match(ask('온도 조절'),/리모컨/);
+  assert.match(ask('전자렌지'),/출력/);
+  assert.match(ask('캡슐룸 정숙 시간'),/오전 7시/);
+  assert.match(ask('추가 카드키'),/2장/);
+  assert.match(ask('체크인 전에 짐을 맡길 수 있나요?'),/무료/);
+});

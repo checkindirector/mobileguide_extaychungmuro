@@ -5,6 +5,7 @@ import {guestUI as g,stationWalkMap} from './guest-extras.js';
 import {entranceSteps, guide, travelLabels} from './guide.js';
 import {rooms,roomLabels} from './rooms.js';
 import {devices} from './appliances.js';
+import {topics} from './guest-topics.js';
 import {airportLabels} from './airport.js';
 import {restaurants, tours as localTours, placeCategories} from './local.js';
 
@@ -22,25 +23,31 @@ const entry = o => localized(i=>(o.steps || [o.text]).map(v=>v[i]).join(' '));
 const contact = base.bookingMessage;
 const addressText = msg(address);
 const connection = localized((_,lang)=>network+' · '+base.wifi.access[lang]);
-const towelGuide=L('사용한 수건은 공용 주방의 타월 수거함에 넣거나 퇴실 시 객실에 두세요. 새 수건 안내는 예약 메시지에서 확인해 주세요.',
- 'Leave used towels in the shared kitchen bin for towels or in your room at checkout. Check your booking message for fresh towels.',
- '使用済みタオルは共用キッチンの回収箱へ入れるか、チェックアウト時に客室に置いてください。新しいタオルの案内は予約メッセージをご確認ください。',
- '旧毛巾请放入公共厨房的毛巾回收箱，或退房时留在房间。新毛巾说明请查看预订消息。',
- '舊毛巾請放入公共廚房的毛巾回收箱，或退房時留在房間。新毛巾說明請查看訂房訊息。');
-const laundryGuide=L('공용 주방에 세탁기와 건조기가 있습니다. 사용 방법은 현장 안내와 예약 메시지를 확인해 주세요.',
- 'The washer and dryer are in the shared kitchen. See the posted instructions and your booking message.',
- '洗濯機と乾燥機は共用キッチンにあります。現地の案内と予約メッセージをご確認ください。',
- '洗衣机和烘干机在公共厨房。请查看现场说明及预订消息。','洗衣機和烘乾機在公共廚房。請查看現場說明及訂房訊息。');
+const towelGuide=L('사용한 수건과 침구는 공용 주방의 타월 수거함에 넣거나 퇴실 시 객실에 두세요.',
+ 'Place used towels and bedding in the towel bin in the shared kitchen or leave them in your room at checkout.',
+ '使用済みのタオルと寝具は共用キッチンのタオル回収箱へ入れるか、退室時に客室に置いてください。',
+ '用过的毛巾和床品可放入公共厨房的毛巾回收箱，或退房时留在房内。',
+ '用過的毛巾和寢具可放入共用廚房的毛巾回收箱，或退房時留在房內。');
+const laundryGuide=L('공용 주방 냉장고 옆에 세탁기(아래)와 건조기(위)가 있습니다. 현장 안내를 확인하고 밤 10시 이후에는 세탁기 사용을 삼가 주세요.',
+ 'Find the washer below the dryer beside the shared kitchen fridge. Check posted instructions and avoid washing after 22:00.',
+ '共用キッチンの冷蔵庫横、下が洗濯機、上が乾燥機です。掲示を確認し、22時以降の洗濯はお控えください。',
+ '公共厨房冰箱旁下方是洗衣机，上方是烘干机。请查看现场提示，22:00 后请勿洗衣。',
+ '共用廚房冰箱旁下方是洗衣機，上方是烘乾機。請查看現場提示，22:00 後請勿洗衣。');
+const capsuleCare=L('여성 전용 1인 캡슐입니다. 배정된 번호를 확인하고 귀중품은 개인 라커에 넣어 잠가 주세요. 캡슐 안에서는 음식 섭취와 통화를 삼가고, 밤 10시부터 오전 7시까지는 알람 소리도 줄여 주세요. 욕실은 캡슐 투숙객끼리 함께 사용합니다.',
+ 'Each women-only capsule sleeps one. Check your assigned number and lock valuables in your locker. No food or calls inside. Keep alarms quiet from 22:00 to 07:00. The bathroom is shared by capsule guests.',
+ '女性専用の1名用カプセルです。指定番号を確認し、貴重品は個人ロッカーに入れて施錠してください。カプセル内の飲食・通話はお控えください。22時〜翌7時はアラーム音にもご配慮ください。浴室はカプセル宿泊者共用です。',
+ '女性专用单人胶囊。请核对分配的号码，将贵重物品锁入个人储物柜。舱内请勿进食或通话，22:00 至次日 07:00 请调低闹钟音量。卫浴由胶囊房住客共用。',
+ '女性專用單人膠囊。請核對分配的號碼，將貴重物品鎖入個人置物櫃。艙內請勿進食或通話，22:00 至翌日 07:00 請調低鬧鐘音量。衛浴由膠囊房住客共用。');
 const galleryCategories = Object.entries(photoGroups).map(([id,photos])=>({
-  id, label:msg(categories[id]),items:photos.map(name=>[img(name),msg(categories[id])])
+  id, label:msg(categories[id]),items:(id==='capsule'?[...photos,'manuals/locker']:photos).map(name=>[img(name),msg(categories[id])])
 }));
 const roomTypes = Object.entries(rooms).map(([id,room])=>({
-  id,title:categories[id],description:msg(room.description),capacity:room.capacity,
+  id,title:categories[id],description:id==='capsule'?capsuleCare:msg(room.description),capacity:room.capacity,
   occupancy:L(categories[id][0]+' · 최대 '+room.capacity+'인',
     categories[id][1]+' · '+room.capacity+(room.capacity===1?' guest':' guests'),
     categories[id][2]+' · 最大'+room.capacity+'名',
     categories[id][3]+' · 最多'+room.capacity+'人',categories[id][4]+' · 最多'+room.capacity+'人'),
-  photos:id==='suite'?photoGroups.suite.slice(0,4):photoGroups[id],
+  photos:id==='suite'?photoGroups.suite.slice(0,4):id==='capsule'?[...photoGroups[id],'manuals/locker']:photoGroups[id],
   bathPhotos:id==='suite'?photoGroups.suite.slice(4):id==='capsule'?photoGroups['capsule-bath']:photoGroups['room-bath'],
   bathHeading:id==='suite'?L('객실 내 욕실','Private bathroom','客室内のバスルーム','客房独立卫浴','客房獨立衛浴'):
     msg(id==='capsule'?g.sharedBath:roomLabels.bathExample)
@@ -51,17 +58,26 @@ const editorial = {
   intro: L('남산골한옥마을의 마당을 거닐다 충무로 골목에서 늦은 점심을 즐겨 보세요. 저녁에는 남산에 올라 서울의 불빛을 내려다보세요.','Wander through Namsangol Hanok Village and stop for a late lunch in Chungmuro. At dusk, head up Namsan for a view of the city lights.','南山コル韓屋村を歩いた後は忠武路の路地で遅めのランチを。夕暮れには南山からソウルの夜景を楽しめます。','逛逛南山谷韩屋村，在忠武路的小巷里享用午餐。傍晚登上南山，俯瞰首尔夜景。','漫步南山谷韓屋村，在忠武路的小巷裡享用午餐。傍晚登上南山，俯瞰首爾夜景。')
 };
 const facility = (name,image,rows)=>({name:msg(name),image:img(image),steps:list(...rows)});
+const supplies = topics.find(t=>t.id==='supplies').answer;
 const facilities = {
-  climate: facility(guide.climate.title,'manuals/ac-adjust',devices.climate.steps),
-  kitchen: facility(guide.kitchen.title,'kitchen-2',[guide.kitchen.text]),
-  facilities: facility(g.bath,'room-bath-1',[g.bathA,guide.checkout.steps[0]]),
+  climate: facility(guide.climate.title,'manuals/air',devices.climate.steps),
+  kitchen: facility(guide.kitchen.title,'manuals/sink',[guide.kitchen.text,locales.map(lang=>supplies[lang])]),
+  facilities: facility(g.bath,'room-bath-1',[g.bathA,Object.values(towelGuide)]),
   lounge: facility(categories.lounge,'lounge-2',[guide.rules.steps[1],guide.kitchen.text]),
-  laundry: facility(['세탁·건조','Laundry','洗濯・乾燥','洗衣烘干','洗衣烘乾'],'kitchen-1',[...devices.wash.steps,Object.values(laundryGuide),Object.values(towelGuide)]),
+  laundry: facility(['세탁·건조','Laundry','洗濯・乾燥','洗衣烘干','洗衣烘乾'],'kitchen-1',[Object.values(laundryGuide),Object.values(towelGuide)]),
   trash: facility(guide.trash.title,'kitchen-3',guide.trash.steps)
 };
-facilities.kitchen.guides = ['microwave','kettle','fridge'].map(id=>{
-  const d=devices[id];return facility(d.title,d.photos[0][0],d.steps);
-});
+const deviceGroups = {
+  climate:['climate'], kitchen:['microwave','toaster','water','fridge'],
+  facilities:['hair'], laundry:['wash','dry']
+};
+for (const [section, ids] of Object.entries(deviceGroups)) {
+  facilities[section].guides = ids.map(id=>{
+    const d=devices[id];
+    return {id, name:msg(d.title), steps:list(...d.steps),
+      slides:d.photos.map(([file,caption,source])=>({image:img(file),caption:msg(caption),source:source||''}))};
+  });
+}
 const rules = {
  title:L('숙소 이용 규칙','House rules','宿泊ルール','住宿须知','住宿須知'),
  summary:msg(guide.rules.title),
@@ -191,18 +207,24 @@ tours.courses = [
 ];
 for (const course of tours.courses) course.walks = course.walks.map(courseWalk);
 
-const faqs=[['capsule','gallery'],['bath','gallery'],['walk','transport','entrance'],['access','transport','arrivalParking'],['bags','checkin','stay-bags'],['time','checkin','stay-in'],['rate','booking']].map(([key,...target])=>[msg(g[key+'Q']),msg(g[key+'A']),...target]);
-const beforeBags=L('체크인 전에는 키오스크 옆 러기지룸에 짐을 맡길 수 있습니다.','Before check-in, leave bags in the luggage room by the kiosk.','チェックイン前はキオスク横の荷物室をご利用ください。','入住前可将行李寄存在自助机旁的行李房。','入住前可將行李寄存在自助機旁的行李房。');
-const afterBags=L('체크아웃 후에는 퇴실 당일에 한해 키오스크 옆 러기지룸을 이용할 수 있습니다.','The luggage room by the kiosk is available after checkout on your departure day only.','チェックアウト後は退室当日に限りキオスク横の荷物室をご利用いただけます。','退房后仅限离店当天可使用自助机旁的行李房。','退房後僅限離店當天可使用自助機旁的行李房。');
+const faqs=[['capsule','gallery'],['bath','gallery'],['walk','transport','entrance'],['access','transport','arrivalParking'],['bags','checkin','stay-bags'],['time','checkin','stay-in'],['rate','booking']].map(([key,...target])=>[msg(g[key+'Q']),key==='bags'?msg(guide.luggage.text):msg(g[key+'A']),...target]);
+const beforeBags=L('체크인 당일 입실 전에는 키오스크 옆 러기지룸에 짐을 무료로 맡기실 수 있습니다.','On arrival day, store luggage for free beside the kiosk before check-in.','到着日の入室前はキオスク横で無料で荷物を保管できます。','入住当天办理入住前可免费使用自助机旁的行李房。','入住當天辦理入住前可免費使用自助機旁的行李房。');
+const afterBags=L('체크아웃 후에는 퇴실 당일에 한해 키오스크 옆 러기지룸을 무료로 이용할 수 있습니다.','Free storage beside the kiosk is available after checkout on departure day only.','出発日の退室後は当日中に限りキオスク横で無料で荷物を保管できます。','退房后仅限当天可免费使用自助机旁的行李房。','退房後僅限當天可免費使用自助機旁的行李房。');
 const stayFaqs=[
  [beforeBags,'checkin','stay-bags'],[afterBags,'checkin','stay-bags'],
- [base.faq.early,'checkin','stay-in'],[wifi.access,'wifi'],[towelGuide],
- [laundryGuide,'laundry'],[msg(guide.parking.text),'transport','arrivalParking'],[base.faq.contact,'checkin','stay-help']
+ [base.faq.early,'checkin','stay-in'],[wifi.access,'wifi'],[localized((_,lang)=>towelGuide[lang]+' '+supplies[lang])],
+ [localized((i,lang)=>laundryGuide[lang]+' '+devices.wash.steps[2][i]),'laundry'],[msg(guide.parking.text),'transport','arrivalParking'],[base.faq.contact,'checkin','stay-help']
 ].map((row,i)=>[base.faq.questions[i],...row]);
 export const property={
   brand:brand[1],address:addressText,station:msg(station),maps,contact,editorial,roomTypes,galleryCategories,
   heroSubtitle:'A TRAVEL TO EXPERIENCE ENJOY',homeGallery:['suite-3','capsule-3','lounge-2'].map(n=>[img(n),msg(categories[n.split('-')[0]])]),
-  about:{kicker:'STAY STORY',title:'Extay Chungmuro',body:msg(g.bookingIntro),facts:[L('객실 5종','5 room types','5タイプ','5种房型','5種房型'),L('전용·공용 욕실','Private & shared','専用・共用','独立及共用','獨立及共用'),msg(g.stationExit)]},
+  about:{kicker:'STAY STORY',title:'Extay Chungmuro',body:localized(i=>g.bookingIntro[i]+' '+[
+    '1~2층에 일반 객실 6실과 여성 전용 캡슐 8개가 있으며, 숙소 전체 정원은 최대 32명입니다. 일반 객실에는 욕실이 하나씩 있고 캡슐 투숙객은 공용 욕실 한 곳을 이용합니다.',
+    'Floors 1–2 have six private rooms and eight women-only capsules, with up to 32 guests across the property. Each private room has a bathroom. Capsule guests share one bathroom.',
+    '1〜2階に個室6室と女性専用カプセル8台があり、施設全体の定員は最大32名です。個室には各1室の専用浴室があり、カプセル宿泊者は共用浴室1室を利用します。',
+    '一至二层设有6间独立客房和8个女性专用胶囊，整栋最多容纳32人。每间独立客房配有1间卫浴，胶囊房住客共用1间卫浴。',
+    '一至二樓設有6間獨立客房及8個女性專用膠囊，全館最多容納32人。每間獨立客房配有1間衛浴，膠囊房住客共用1間衛浴。'
+  ][i]),facts:[L('객실 5종','5 room types','5タイプ','5种房型','5種房型'),L('전용·공용 욕실','Private & shared','専用・共用','独立及共用','獨立及共用'),msg(g.stationExit)]},
   pages:{checkin,checkout,wifi,rules,transport,departure,nearby,appliances:{summary:msg(guide.kitchen.text),devices:Object.values(facilities)},laundry:{summary:laundryGuide,sections:[facilities.laundry]},trash:{summary:entry(guide.trash),sections:[facilities.trash]}},
   facilities,assistance,navigation:{...base.navigation,storage:msg(g.bagLocation)},taxi:base.taxi,faqTitle:base.faqTitle,faqs,stayFaqs,towelGuide,
   essentials:[...base.essential,{display:msg(ui.selfCheckin)},{display:msg(g.bagLocation)}],luggage:{label:msg(guide.luggage.title),value:msg(guide.luggage.text)},

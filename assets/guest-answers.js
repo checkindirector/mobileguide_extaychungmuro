@@ -30,8 +30,25 @@ export function guideAnswer(guide, tours, language, message) {
     if (/안나|나오지|못받|오류|오작동|notdispens|didntget|notreceived|出てこ|没有出|沒有出/.test(q)) return t(noCard[1]);
   }
   if (/예약.*조회|이름.*(안|찾|없|조회)|namenotfound|名前.*(表示|見つか)|查不到/.test(q)) return t(noName[1]);
+  if (/추가.*카드|카드.*추가|extrakeycard|additionalkeycard|カード.*追加|额外.*房卡|額外.*房卡/.test(q)) return t(pages.checkin.sections[0].steps).at(-1);
+  if (/캡슐|capsule|カプセル|胶囊|膠囊/.test(q) && /라커|사물함|정숙|알람|매너타임|통화|음식|locker|quiet|alarm|ロッカー|消灯|储物柜|置物櫃|安静|安靜/.test(q)) return t(guide.roomTypes.find(r=>r.id==='capsule').description);
+  if (/숙소전체|총정원|전체정원|전체수용|객실수|총객실|totalcapacity|numberofrooms|総定員|客室数|客房数量|客房數量/.test(q)) return t(guide.about.body);
   const selected = topics.filter(topic => topic.pattern.test(q));
   const has = id => selected.some(topic => topic.id === id);
+  const appliances = {
+    hair:/헤어드라이|드라이어|드라이기|hairdryer|ドライヤー|吹风机|吹風機/,
+    microwave:/전자레인지|전자렌지|microwave|電子レンジ|微波炉|微波爐/,
+    toaster:/토스트기|토스터|토스트굽|toaster|トースター|烤面包机|烤麵包機/,
+    water:/정수기|waterdispenser|浄水器|饮水机|飲水機/,
+    fridge:/냉장고|fridge|refrigerator|冷蔵庫|冰箱/,
+    dry:/건조기|건조방법|tumbledry|dryer|乾燥機|烘干机|烘乾機/,
+    wash:/세탁기|세제|washer|washingmachine|洗濯機|洗衣机|洗衣機/
+  };
+  const device = Object.values(facilities).flatMap(f=>f.guides||[]).find(d=>appliances[d.id]?.test(q));
+  if (device && !has('noise') && !has('supplies') && !/고장|수리|작동안|안돼|이상해|broken|notworking|故障/.test(q)) {
+    const instructions = t(device.steps).join(' ');
+    return ['wash','dry'].includes(device.id) ? t(pages.laundry.summary)+' '+instructions : instructions;
+  }
   if (selected.length) {
     const specific = selected.filter(({id}) => !(id === 'storage' && has('bagDelivery'))
       && !(id === 'bookingHelp' && (has('change') || has('pickup'))));
@@ -68,7 +85,7 @@ export function guideAnswer(guide, tours, language, message) {
   }
 
   if (/wifi|와이파이|무선인터넷|ネット|网络|網路|網絡/.test(q)) return t(pages.wifi.summary);
-  if (/수건|타월|타올|towel|タオル|毛巾/.test(q)) return t(guide.towelGuide);
+  if (/수건|타월|타올|침구수거|사용한침구|towel|usedbedding|タオル|毛巾/.test(q)) return t(guide.towelGuide);
   if (/짐|캐리어|보관|luggage|baggage|bagstorage|荷物|行李/.test(q)) return t(guide.luggage.value);
   if (/얼리|레이트|일찍|early|latecheckout|早め|提前|延迟|延遲/.test(q)) return t(early[1]);
   if (/호스트|연락|문의|환불|취소|연박|분실|contact|host|cancel|refund|連絡|联系|聯絡|取消/.test(q)) return t(guide.stayFaqs.at(-1)[1]);
@@ -85,10 +102,8 @@ export function guideAnswer(guide, tours, language, message) {
   if (/세탁|건조|laundry|washer|dryer|洗濯|洗衣/.test(q)) return t(pages.laundry.summary);
   if (/쓰레기|분리수거|분리배출|trash|waste|ごみ|垃圾/.test(q)) return t(pages.trash.summary);
   if (/라운지|공용공간|lounge|ラウンジ|休息室/.test(q)) return t(facilities.lounge.steps).join(' ');
-  if (/에어컨|난방|냉방|heating|aircon|空調|空调|冷暖/.test(q)) return t(facilities.climate.steps).join(' ');
-  const device = facilities.kitchen.guides.find(d => matches(Object.values(d.name)));
-  if (device) return t(device.steps).join(' ');
-  if (/주방|전자레인지|냉장고|포트|kitchen|fridge|kettle|microwave|キッチン|厨房|廚房/.test(q)) return t(facilities.kitchen.steps).join(' ');
+  if (/에어컨|난방|냉방|온도조절|리모컨|풍량|heating|aircon|temperaturecontrol|エアコン|空調|空调|冷暖/.test(q)) return t(facilities.climate.steps).join(' ');
+  if (/주방|kitchen|キッチン|厨房|廚房/.test(q)) return facilities.kitchen.guides.map(d=>t(d.name)).join(' · ')+'\n'+t(facilities.kitchen.steps).join(' ');
   if (/체크인|checkin|입실|入住|チェックイン|키오스크|kiosk|출입|현관|도어락|doorcode|暗証番号|门禁|門禁/.test(q)) {
     return /시간|몇시|何時|when|time|几[点时]|幾點/.test(q) ? t(guide.faqs[5][1]) : t(pages.checkin.summary);
   }

@@ -1,132 +1,116 @@
-import {categories, sections, ui} from './data.js';
 import {guide} from './guide.js';
-import {guestUI} from './guest-extras.js';
-import {photoStrip} from './photo-strip.js';
 
+// Only the controls are identifiable in the property photos. Manual links are
+// references for matching layouts, not the model numbers of installed units.
 export const applianceLabels = {
-  quick: ['자주 찾는 사용법','Common tasks','よく使う操作','常用操作','常用操作'],
-  spaces: ['공간별 가전','Appliances by space','場所別の家電','按区域查看','依空間查看'],
-  steps: ['사용 순서','How to use','使い方','使用步骤','使用步驟'],
-  example: ['LG전자 리모컨 예시입니다. 실제 버튼 위치는 다를 수 있어요.','LG remote examples. Button positions may vary.','LGのリモコンの例です。実際のボタン位置は異なる場合があります。','LG遥控器示意图，实际按键位置可能不同。','LG遙控器示意圖，實際按鍵位置可能不同。'],
-  source: ['그림 출처 보기','View illustration source','図の出典を見る','查看图片来源','查看圖片來源'],
-  adjust: ['희망 온도 조절','Temperature setting','温度調節','调节温度','調節溫度'],
-  mode: ['운전 모드 선택','Mode selection','運転モードの選択','选择模式','選擇模式'],
-  counter: ['공용 주방 조리대','Kitchen counter','共用キッチンのカウンター','公共厨房台面','共用廚房檯面'],
-  laundry: ['세탁 공간','Laundry area','ランドリー','洗衣区','洗衣區'],
-  laundryHint: ['이용 방법이 궁금하시면 예약 플랫폼 메시지로 문의해 주세요.',
-    'The washer and dryer are in the shared kitchen. Check the posted instructions or message your host on the booking platform before use.',
-    '洗濯機と乾燥機は共用キッチンにあります。利用条件は掲示または予約サイトのメッセージでご確認ください。',
-    '洗衣机和烘干机位于公共厨房。使用前请查看现场说明或通过预订平台咨询。','洗衣機和烘乾機位於共用廚房。使用前請查看現場說明或透過訂房平台詢問。'],
+  counter: ['공용 주방 창가','Kitchen window','共用キッチンの窓側','公共厨房窗边','共用廚房窗邊'],
+  laundry: ['냉장고 오른쪽 · 위는 건조기, 아래는 세탁기','Right of the fridge · dryer above, washer below','冷蔵庫の右側・上が乾燥機、下が洗濯機','冰箱右侧 · 上方烘干，下方洗衣','冰箱右側 · 上方烘乾，下方洗衣'],
 };
+const photo = (name,caption,source='') => ['manuals/'+name,caption,source];
+const air = 'https://www.samsungsvc.co.kr/solution/40515';
+const washer = 'https://downloadcenter.samsung.com/content/UM/202604/20260410073549539/WW90T3000KW_WW90T3100KW_2026-04-09.pdf';
 
-const kitchenPhotos = [['kitchen-2',applianceLabels.counter],['kitchen-1',categories.kitchen]];
 export const devices = {
   climate: {
     title: guide.climate.title,
-    quick: ['냉난방 조절','Adjust the AC','冷暖房の調節','调节空调','調節空調'],
-    photos: [['manuals/ac-adjust',applianceLabels.adjust],['manuals/ac-mode',applianceLabels.mode]],
+    photos: [
+      photo('remote-0',['모드 · 냉방 선택','Mode · cooling','モード・冷房','模式 · 制冷','模式 · 冷房'],air),
+      photo('remote-1',['온도 · 위아래로 조절','Temperature · up or down','温度・上下で調節','温度 · 上下调节','溫度 · 上下調整'],air),
+      photo('remote-2',['풍량 · 바람 세기 조절','Fan · adjust airflow','風量・強さを調節','风量 · 调节风速','風量 · 調整風速'],air),
+      photo('air',['객실 벽걸이 에어컨','In-room wall unit','客室の壁掛けエアコン','客房壁挂空调','客房壁掛式空調']),
+    ],
     steps: [
-      ['객실에 비치된 에어컨 리모컨으로 전원을 켜세요.','Turn on the AC with the remote in your room.','客室のリモコンでエアコンの電源を入れます。','用客房内的遥控器打开空调。','用客房內的遙控器開啟空調。'],
-      ['운전 모드를 확인하고 온도 버튼으로 희망 온도를 맞춰 주세요.','Check the mode and use the temperature buttons to set your preferred temperature.','運転モードを確認し、温度ボタンで希望の温度に設定します。','确认模式后，用温度键调至所需温度。','確認模式後，用溫度鍵調至所需溫度。'],
+      ['객실 리모컨을 벽걸이 에어컨 쪽으로 향하고 전원을 켜세요.','Point the room remote at the wall unit and press power.','リモコンを壁掛けエアコンに向け、電源を入れます。','将遥控器对准壁挂空调，按电源键。','將遙控器對準壁掛式空調，按電源鍵。'],
+      ['모드 버튼으로 냉방이나 난방을 선택한 뒤 온도와 풍량을 조절하세요.','Press 모드 (Mode) to select cooling or heating, then adjust 온도 (temperature) and 풍량 (fan).','モード（모드）で冷房か暖房を選び、温度（온도）と風量（풍량）を調節します。','用模式键（모드）选择制冷或制热，再调节温度（온도）和风量（풍량）。','用模式鍵（모드）選擇冷房或暖房，再調整溫度（온도）和風量（풍량）。'],
       ['체크아웃할 때 전원을 꺼 주세요.','Switch it off at check-out.','チェックアウト時は電源を切ってください。','退房时请关闭空调。','退房時請關閉空調。'],
     ],
   },
   microwave: {
     title: ['전자레인지','Microwave','電子レンジ','微波炉','微波爐'],
-    quick: ['음식 데우기','Reheat food','食品を温める','加热食物','加熱食物'],
-    photos: kitchenPhotos,
-    steps: [
-      ['공용 주방 창가 쪽 흰색 전자레인지를 사용하세요.','Find the white microwave near the kitchen window.','共用キッチンの窓側にある白い電子レンジを使います。','使用公共厨房窗边的白色微波炉。','使用共用廚房窗邊的白色微波爐。'],
-      ['음식을 전자레인지용 용기에 담고 금속이나 포일은 빼 주세요.','Use a microwave-safe dish and remove metal and foil.','電子レンジ対応の容器に移し、金属やアルミホイルを取り除きます。','请使用微波炉专用容器，去除金属及锡纸。','請使用微波爐專用容器，移除金屬及鋁箔。'],
-      ['문을 닫고 시간을 짧게 설정해 데운 뒤, 안에 튄 음식은 닦아 주세요.','Close the door and heat in short intervals. Wipe away any spills.','扉を閉め、短時間ずつ温めます。使用後は汚れを拭き取ってください。','关门后分次短时加热，用后请擦净污渍。','關門後分次短時間加熱，用後請擦拭乾淨。'],
+    photos: [
+      photo('microwave',['창가의 흰색 쿠잉 전자레인지','White Cooing microwave by the window','窓際の白いCooing電子レンジ','窗边白色 Cooing 微波炉','窗邊白色 Cooing 微波爐']),
+      photo('dials',['위는 출력, 아래는 시간','Power above, timer below','上は出力、下は時間','上方调功率，下方定时','上方調功率，下方定時']),
+      photo('sink',applianceLabels.counter),
     ],
-    note: guide.kitchen.text,
-  },
-  kettle: {
-    title: ['전기포트','Electric kettle','電気ケトル','电热水壶','電熱水壺'],
-    quick: ['물 끓이기','Boil water','お湯を沸かす','烧水','煮水'],
-    photos: kitchenPhotos,
     steps: [
-      ['싱크대 왼쪽의 흰색 전기포트를 받침대에서 들어 올리세요.','Lift the white kettle to the left of the sink off its base.','シンク左の白いケトルを台から外します。','拿起水槽左侧底座上的白色电热水壶。','拿起水槽左側底座上的白色電熱水壺。'],
-      ['물만 넣고 최대 수위선을 넘지 않도록 해 주세요.','Fill with water only, below the maximum line.','水だけを上限線以下まで入れます。','只加清水，请勿超过最高水位线。','只加清水，請勿超過最高水位線。'],
-      ['뚜껑을 닫고 받침대에 올려 전원을 켜세요. 물이 끓으면 손잡이를 잡고 따라 주세요.','Close the lid, place the kettle on its base and switch it on. Use the handle to pour.','ふたを閉じ、台に戻して電源を入れます。沸いたら取っ手を持って注ぎます。','合上壶盖，放回底座并打开开关。水开后握住手柄倒水。','蓋上壺蓋，放回底座並開啟電源。水滾後握住把手倒水。'],
+      ['음식을 전자레인지용 용기에 담고 금속이나 포일은 빼 주세요.','Use a microwave-safe dish and remove metal and foil.','電子レンジ対応の容器に移し、金属やアルミホイルを取り除きます。','请使用微波炉专用容器，去除金属及锡纸。','請使用微波爐專用容器，移除金屬及鋁箔。'],
+      ['문을 닫고 위쪽 손잡이로 출력을 고른 뒤 아래쪽 손잡이로 시간을 짧게 맞추세요.','Close the door. Set the power with the upper dial and a short time with the lower one.','扉を閉め、上のつまみで出力、下のつまみで短めの時間を設定します。','关门后用上方旋钮选火力，下方旋钮设较短时间。','關門後用上方旋鈕選火力，下方旋鈕設定較短時間。'],
+      ['사용 후 안쪽에 튄 음식은 닦아 주세요.','Wipe away any spills after use.','使用後は庫内の汚れを拭き取ってください。','用后请擦净内壁。','用後請擦淨內壁。'],
+    ],
+  },
+  toaster: {
+    title: ['토스터','Toaster','トースター','烤面包机','烤麵包機'],
+    photos: [
+      photo('toast-panel',['러셀홉스 · ② 레버, ③ 굽기 조절','Russell Hobbs · ② lever, ③ browning dial','Russell Hobbs・②レバー、③焼き加減','Russell Hobbs · ② 压杆，③ 烘烤程度','Russell Hobbs · ② 壓桿，③ 烘烤程度'],'https://cdn-img.russellhobbs.com/manager/russellhobbs_com/PDFs/N21682-56_9707_MAY18.pdf#page=2'),
+      photo('toaster',['전자레인지 왼쪽 토스터','To the left of the microwave','電子レンジの左側','微波炉左侧','微波爐左側']),
+      photo('counter',applianceLabels.counter),
+    ],
+    steps: [
+      ['윗면의 투입구에 아무것도 바르지 않은 식빵을 한 장씩 넣으세요.','Place one slice of plain bread in each slot.','何も塗っていない食パンを1枚ずつ差し込みます。','每个槽放一片未涂酱的面包。','每個槽放一片未塗醬的麵包。'],
+      ['옆면의 다이얼로 굽기 정도를 고르고 레버를 내리세요.','Set the browning dial on the side, then lower the lever.','側面のダイヤルで焼き加減を選び、レバーを下げます。','用侧面旋钮选择烘烤程度，再压下拉杆。','用側面旋鈕選擇烘烤程度，再壓下拉桿。'],
+      ['빵이 올라오면 꺼내세요. 투입구에 금속 도구를 넣지 마세요.','Wait for the toast to pop up. Keep metal utensils out of the slots.','パンが上がったら取り出します。差込口に金属製の道具を入れないでください。','面包弹起后取出。请勿将金属餐具伸入槽内。','麵包彈起後取出。請勿將金屬餐具伸入槽內。'],
+    ],
+  },
+  water: {
+    title: ['정수기','Water dispenser','浄水器','饮水机','飲水機'],
+    photos: [
+      photo('water',['전자레인지 오른쪽 LG 정수기','LG dispenser to the right of the microwave','電子レンジ右側のLG浄水器','微波炉右侧的 LG 饮水机','微波爐右側的 LG 飲水機']),
+      photo('water-panel',['LG · 정수와 용량 선택','LG · filtered water and volume','LG・浄水と水量の選択','LG · 选择常温水和水量','LG · 選擇常溫水和水量'],'https://www.lge.co.kr/support/solutions-20150256851450'),
+      photo('counter',applianceLabels.counter),
+    ],
+    steps: [
+      ['주방 창가 정수기의 출수구 아래에 컵을 놓으세요.','Place your cup under the spout by the kitchen window.','キッチンの窓側にある浄水器の注ぎ口にカップを置きます。','把杯子放在厨房窗边饮水机的出水口下方。','把杯子放在廚房窗邊飲水機的出水口下方。'],
+      ['정수를 선택하고 컵 크기에 맞게 용량을 확인한 뒤 출수 버튼을 누르세요.','Select 정수 (room temperature), check the volume for your cup and press the water button.','常温水（정수）を選び、カップに合う水量を確認して給水ボタンを押します。','选常温水（정수），确认水量适合杯子后按出水键。','選常溫水（정수），確認水量適合杯子後按出水鍵。'],
     ],
   },
   fridge: {
-    title: ['공용 냉장고','Shared fridge','共用冷蔵庫','共用冰箱','共用冰箱'],
-    photos: [['kitchen-1',categories.kitchen],['kitchen-3',categories.kitchen]],
+    title: ['냉장고','Fridge','冷蔵庫','冰箱','冰箱'],
+    photos: [
+      photo('fridge',['세탁기 왼쪽의 공용 냉장고','Shared fridge to the left of the washer','洗濯機左の共用冷蔵庫','洗衣机左侧的共用冰箱','洗衣機左側的共用冰箱']),
+      ['kitchen-1',['공용 주방 입구','Kitchen entrance','共用キッチン入口','公共厨房入口','共用廚房入口']],
+    ],
     steps: [
-      ['세탁기 왼쪽의 냉장고를 이용하세요.','The fridge is to the left of the washer.','洗濯機の左側に冷蔵庫があります。','冰箱在洗衣机左侧。','冰箱在洗衣機左側。'],
-      ['음식은 밀폐 용기에 담고, 다른 투숙객의 음식과 구분해 보관해 주세요.','Seal your food and keep it separate from other guests’ items.','食品は密閉し、ほかの方の食品と分けて保管してください。','食物请密封保存，并与其他住客的食物分开放置。','食物請密封保存，並與其他旅客的食物分開放置。'],
+      ['음식은 밀폐 용기에 담아 세탁기 왼쪽 냉장고에 다른 분의 음식과 구분해 보관하세요.','Seal your food and store it separately in the fridge left of the washer.','食品は密閉し、ほかの方の食品と分けて保管してください。','食物请密封保存，并与其他住客的食物分开放置。','食物請密封保存，並與其他旅客的食物分開放置。'],
       ['체크아웃 전에 남은 음식을 챙겨 주세요.','Take your food with you at check-out.','チェックアウト時に食品をお持ち帰りください。','退房前请带走剩余食物。','退房前請帶走剩餘食物。'],
     ],
   },
   wash: {
-    title: ['세탁기·건조기','Washer & dryer','洗濯機・乾燥機','洗衣机和烘干机','洗衣機與烘乾機'],
-    quick: ['세탁·건조하기','Wash & dry','洗濯・乾燥','洗衣和烘干','洗衣與烘乾'],
-    photos: [['kitchen-1',guestUI.washerPhoto],['kitchen-3',categories.kitchen]],
-    note: applianceLabels.laundryHint,
+    title: ['세탁기','Washer','洗濯機','洗衣机','洗衣機'],
+    photos: [
+      photo('wash-panel',['삼성 · 코스와 시작 버튼','Samsung · cycle and start buttons','Samsung・コースとスタート','三星 · 程序和启动键','三星 · 行程和啟動鍵'],washer+'#page=23'),
+      photo('washer',['아래쪽 세탁기 조작부','Lower washer controls','下段の洗濯機の操作部','下方洗衣机面板','下方洗衣機面板']),
+      photo('drawer',['세제함 · Ⅱ 표시가 본세탁 칸','Detergent · Ⅱ for the main wash','洗剤ケース・Ⅱが本洗い用','洗涤剂盒 · Ⅱ 为主洗格','洗劑盒 · Ⅱ 為主洗格'],washer+'#page=19'),
+      photo('stack',applianceLabels.laundry),
+    ],
     steps: [
-      ['냉장고 옆 아래쪽이 세탁기, 위쪽이 건조기입니다. 먼저 현장 이용 안내를 확인하세요.','Beside the fridge, the washer is below and the dryer is above. Check the posted instructions first.','冷蔵庫の横、下が洗濯機、上が乾燥機です。まず現地の案内をご確認ください。','冰箱旁下方为洗衣机，上方为烘干机。请先查看现场说明。','冰箱旁下方為洗衣機，上方為烘乾機。請先查看現場說明。'],
-      ['주머니를 비우고 세탁물을 넣은 뒤 의류 라벨에 맞는 코스를 선택해 시작하세요.','Empty your pockets, load the washer and start a cycle suited to the care labels.','ポケットを空にして洗濯物を入れ、洗濯表示に合うコースで開始します。','清空口袋，放入衣物，按洗涤标签选择程序并启动。','清空口袋，放入衣物，依洗滌標籤選擇行程並啟動。'],
-      ['세탁이 끝나면 건조기 사용이 가능한 옷만 위쪽 기기로 옮겨 건조하세요.','When the wash finishes, move only tumble-dryable items to the upper machine and start drying.','洗濯後、乾燥機対応の衣類だけを上の機器に移して乾燥します。','洗好后只将可烘干的衣物移入上方机器进行烘干。','洗好後只將可烘乾的衣物移入上方機器進行烘乾。'],
+      ['주머니를 비우고 아래쪽 세탁기에 옷을 넣은 뒤 문을 닫으세요.','Empty pockets, load the lower washer and close the door.','ポケットを空にして下段の洗濯機に衣類を入れ、扉を閉めます。','清空口袋，将衣物放入下方洗衣机，关好门。','清空口袋，將衣物放入下方洗衣機，關好門。'],
+      ['세탁기 왼쪽 서랍의 본세탁 칸(Ⅱ)에 드럼용 세제를 제품 표시량에 맞춰 넣으세요.','Add front-loader detergent to compartment Ⅱ in the left drawer. Follow the dosage on the package.','左の引き出しのⅡに、ドラム式用洗剤を容器の表示量に従って入れます。','按包装说明将滚筒专用洗涤剂放入左侧抽屉的Ⅱ格。','依包裝說明將滾筒專用洗劑放入左側抽屜的Ⅱ格。'],
+      ['전원을 켜고 다이얼로 표준세탁 등 옷에 맞는 코스를 선택한 뒤 동작/일시정지 버튼을 누르세요.','Press 전원 (Power). Turn the dial to 표준세탁 (Normal) or a suitable cycle and press ▶Ⅱ.','電源（전원）を入れ、標準（표준세탁）など衣類に合うコースを選び、▶Ⅱを押します。','按电源键（전원），旋转选择标准洗（표준세탁）等合适的程序，按 ▶Ⅱ。','按電源鍵（전원），旋轉選擇標準洗（표준세탁）等合適的行程，按 ▶Ⅱ。'],
+    ],
+  },
+  dry: {
+    title: ['건조기','Dryer','乾燥機','烘干机','烘乾機'],
+    photos: [
+      photo('dryer-panel',['삼성 · 표준건조와 시작 버튼','Samsung · normal dry and start','Samsung・標準乾燥とスタート','三星 · 标准烘干和启动键','三星 · 標準烘乾和啟動鍵'],'https://www.samsungsvc.co.kr/solution/1052607'),
+      photo('dryer',['위쪽 건조기 조작부','Upper dryer controls','上段の乾燥機の操作部','上方烘干机面板','上方烘乾機面板']),
+      photo('dry-parts',['건조기 문과 필터 위치','Door and lint filter','扉とフィルターの位置','机门和滤网位置','機門和濾網位置'],'https://downloadcenter.samsung.com/content/UM/202603/20260330085630557/WM0006_DV5000T_DV90TA040AE_KO_260206.pdf#page=21'),
+      photo('stack',applianceLabels.laundry),
+    ],
+    steps: [
+      ['세탁 표시를 확인하고 건조기 사용이 가능한 옷만 위쪽 건조기에 넣으세요.','Check care labels. Put only tumble-dryable items in the upper dryer.','洗濯表示を確認し、乾燥機対応の衣類だけを上段に入れます。','查看洗标，仅将允许滚筒烘干的衣物放入上方烘干机。','查看洗標，僅將可滾筒烘乾的衣物放入上方烘乾機。'],
+      ['문을 닫고 전원을 켜세요. 표준건조 등 옷에 맞는 코스를 선택하고 동작/일시정지 버튼을 누르세요.','Close the door and press 전원 (Power). Select 표준건조 (Normal) or a suitable cycle and press ▶Ⅱ.','扉を閉めて電源（전원）を入れ、標準（표준건조）など適切なコースを選び、▶Ⅱを押します。','关门后按电源键（전원），选择标准烘干（표준건조）等合适程序，再按 ▶Ⅱ。','關門後按電源鍵（전원），選擇標準烘乾（표준건조）等合適行程，再按 ▶Ⅱ。'],
+      ['건조가 끝나면 다음 분을 위해 세탁물을 바로 꺼내 주세요.','Collect your laundry promptly when the cycle ends.','終了後は次の方のために衣類をすぐに取り出してください。','结束后请及时取走衣物。','結束後請及時取走衣物。'],
+    ],
+  },
+  hair: {
+    title: ['헤어드라이어','Hair dryer','ヘアドライヤー','吹风机','吹風機'],
+    photos: [
+      photo('hair',['캡슐룸 공용 욕실 · 벽면 거치대','Capsule bathroom · wall holder','カプセル共用浴室・壁面ホルダー','胶囊房共用浴室 · 壁挂架','膠囊房共用浴室 · 壁掛架']),
+      photo('basin',['공용 세면대 오른쪽','Right of the shared sinks','共用洗面台の右側','共用洗手台右侧','共用洗手台右側']),
+    ],
+    steps: [
+      ['일반 객실에는 드라이어가 비치되어 있습니다. 캡슐룸에서는 공용 세면대 옆 드라이어를 사용하세요.','Private rooms have a hair dryer. Capsule guests can use the one beside the shared sinks.','個室にはドライヤーがあります。カプセルでは共用洗面台横のものをご利用ください。','独立客房内备有吹风机。胶囊房住客请使用共用洗手台旁的吹风机。','獨立客房內備有吹風機。膠囊房住客請使用共用洗手台旁的吹風機。'],
+      ['마른 손으로 물기가 없는 곳에서 사용하고, 전원을 끈 뒤 거치대에 돌려놓으세요.','Use with dry hands away from water. Switch off and return it to the holder.','濡れた手や水の近くでの使用は避け、使用後は電源を切りホルダーに戻してください。','请擦干双手并远离水源使用。用完关闭电源，放回挂架。','請擦乾雙手並遠離水源使用。用完關閉電源，放回掛架。'],
     ],
   },
 };
-
-const groups = {
-  'room-devices': {title:ui.roomAppliances, symbol:'bedroom', ids:['climate']},
-  'kitchen-devices': {title:categories.kitchen, symbol:'kitchen', ids:['microwave','kettle','fridge']},
-  'laundry-devices': {title:applianceLabels.laundry, symbol:'wash', ids:['wash']},
-};
-const shortcuts = ['wash','microwave','climate','kettle'];
-const route = id => 'appliance-' + id;
-export const applianceRoutes = [...Object.keys(groups),...Object.keys(devices).map(route)];
-
-const symbols = {
-  bedroom: '<path d="M2 18V6m0 9h20v5m-20-2v2m1-9h6v4m0-6h10a3 3 0 0 1 3 3v3"/>',
-  kitchen: '<path d="M4 4h16v16H4zM4 9h16M7 6.5h.01m3 0h.01m4 0h3M7 12h10v5H7zM7 20v1m10-1v1"/>',
-  wash: '<path d="M3 3h18v18H3zM3 8h18M6 5.5h2m8 0h1M12 11a3.5 3.5 0 1 0 .01 0zm-3 3.5q1.5-1 3 0t3 0"/>',
-  microwave: '<path d="M3 6h18v12H3zM6 9h9v6H6zm12 1h.01m0 4h.01"/>',
-  kettle: '<path d="M7 10l-4-3H2l4 8c.8 2.8 2.8 4 6 4h3c2 0 3-1 3-3v-6h-1m-9-3h8m-4-3v3M7 10h10V7m1 3h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M8 21h10"/>',
-  climate: '<path d="M3 5h18v10H3zM6 12h12m-9 5v3m6-3v3m3-12h.01"/>',
-  fridge: '<path d="M5 3h14v18H5zM5 10h14M8 6v2m0 5v3"/>'
-};
-
-function symbol(id) {
-  return `<svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${symbols[id]}</svg>`;
-}
-
-export function appliancePage(page,t,icon,img) {
-  const labels = applianceLabels;
-  const heading = (title,kicker='') => `<header class="ap-heading">${kicker ? `<p>${kicker}</p>` : ''}
-    <h2 id="appliancesTitle" tabindex="-1">${t(title)}</h2></header>`;
-  const back = (id,title) => `<a class="ap-back" href="#${id}" data-go="${id}">${icon('arrow_back')}${t(title)}</a>`;
-  const row = (id,key,title,note='') => `<a class="ap-row" href="#${id}" data-go="${id}">
-    <span class="ap-sym">${symbol(key)}</span><span><strong>${t(title)}</strong>${note ? `<small>${note}</small>` : ''}</span>${icon('chevron_right')}</a>`;
-  if (page === 'appliances') {
-    const quick = shortcuts.map(id => `<a class="ap-shortcut" href="#${route(id)}" data-go="${route(id)}">
-      ${symbol(id)}<strong>${t(devices[id].quick)}</strong>${icon('chevron_right')}</a>`).join('');
-    const spaces = Object.entries(groups).map(([id,group]) =>
-      row(id,group.symbol,group.title,group.ids.map(key => t(devices[key].title)).join(' · '))).join('');
-    return `${heading(sections.appliances[2],sections.appliances[1])}
-      <nav class="ap-block" aria-label="${t(labels.quick)}"><h3>${t(labels.quick)}</h3><div class="ap-shortcuts">${quick}</div></nav>
-      <nav class="ap-block" aria-label="${t(labels.spaces)}"><h3>${t(labels.spaces)}</h3>${spaces}</nav>`;
-  }
-  const group = groups[page];
-  if (group) {
-    return back('appliances',sections.appliances[2]) + heading(group.title)
-      + group.ids.map(id => row(route(id),id,devices[id].title)).join('');
-  }
-  const id = page.slice('appliance-'.length);
-  const device = devices[id];
-  const [spaceId,space] = Object.entries(groups).find(([,item]) => item.ids.includes(id));
-  const photos = [[device.photos[0][0],id === 'climate' ? device.photos[0][1] : device.title],device.photos[1]];
-  const credit = id === 'climate' ? `<p class="ap-source">${t(labels.example)}
-    <a href="https://www.lge.co.kr/support/solutions-20152966563275" target="_blank" rel="noopener noreferrer">${t(labels.source)} ↗</a></p>` : '';
-  return `${back(spaceId,space.title)}${heading(device.title)}
-    <section class="ap-block"><h3>${t(labels.steps)}</h3>
-      <ol class="ap-steps">${device.steps.map(step => `<li>${t(step)}</li>`).join('')}</ol></section>
-    ${device.note ? `<p class="ap-note">${t(device.note)}</p>` : ''}
-    <div class="ap-photos ap-${id}">${photoStrip(photos,t,img)}</div>${credit}`;
-}

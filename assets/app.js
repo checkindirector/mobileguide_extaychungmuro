@@ -1017,18 +1017,98 @@ function facilityItems() {
   }));
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
+function renderDeviceGuide(root, guides) {
+  const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
+  const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
+  const enlarge = phrase('크게 보기','Enlarge','拡大','放大','放大');
+  const manual = phrase('제조사 도해 보기','Manufacturer’s guide','メーカーの資料','厂商说明','廠商說明');
+  const example = phrase('제조사 예시로, 실제 버튼 위치는 다를 수 있어요.',
+    'Manufacturer example. Button positions may vary.',
+    'メーカーの例です。実際のボタンの位置は異なる場合があります。',
+    '厂商示意图，实际按键位置可能不同。','廠商示意圖，實際按鍵位置可能不同。');
+  const hint = phrase('좌우로 넘기거나 눌러서 확대하세요.','Swipe or tap to enlarge.',
+    '左右にスワイプ、タップで拡大。','左右滑动，点击放大。','左右滑動，點選放大。');
+  const nav = document.createElement('div');
+  nav.className = 'manual-picks';
+  const content = document.createElement('div');
+  content.className = 'manual-content';
+  if (guides.length > 1) {
+    nav.innerHTML = guides.map(d=>`<button type="button" data-manual="${d.id}">${esc(t(d.name))}</button>`).join('');
+    root.append(nav);
+    nav.onclick = e => {
+      const button = e.target.closest('[data-manual]');
+      if (button && button.getAttribute('aria-pressed') !== 'true') show(guides.find(d=>d.id===button.dataset.manual));
+    };
+  }
+  root.append(content);
+  function show(device) {
+    const {id, slides} = device;
+    for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.manual === id));
+    const photos = slides.map(s=>[s.image,t(s.caption)]);
+    const name = t(device.name);
+    const count = slides.length;
+    const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
+    content.innerHTML = `
+      ${id==='hair'?'<h4>'+esc(name)+'</h4>':''}
+      <div class="manual-gallery" role="group" aria-label="${esc(name)}">
+        <div class="manual-track">
+          ${slides.map(({image,caption,source},i)=>`
+            <button type="button" class="manual-image ${source?'manual-diagram':''} manual-${id}" data-slide="${i}"
+              aria-label="${esc(t(caption))} · ${esc(enlarge)}" tabindex="${i ? -1:0}">
+              <img src="${esc(image)}" alt="${esc(t(caption))}" draggable="false" decoding="async">
+              <span class="manual-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+            </button>`).join('')}
+        </div>
+        <div class="manual-switch">
+          ${arrows(-1,previous,'chevron_left')}
+          <div aria-live="polite" aria-atomic="true"><span></span><strong></strong></div>
+          ${arrows(1,next,'chevron_right')}
+        </div>
+      </div>
+      <p class="manual-hint">${esc(hint)}</p>
+      ${steps(device.steps)}
+      <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} ↗</a></div>`;
+    const track = content.querySelector('.manual-track');
+    const credit = content.querySelector('.manual-source');
+    const position = content.querySelector('.manual-switch div span');
+    const caption = content.querySelector('.manual-switch strong');
+    let index = -1;
+    function update(i) {
+      if (index === i) return;
+      index = i;
+      const mark = slides[i].source ? phrase('제조사 예시','Manufacturer example','メーカー例','厂商示例','廠商範例') : phrase('숙소 사진','On site','現地写真','实拍','實拍');
+      position.textContent = mark+' · '+(i+1)+' / '+count;
+      caption.textContent = photos[i][1];
+      credit.hidden = !slides[i].source;
+      if (slides[i].source) credit.querySelector('a').href = slides[i].source;
+      Array.from(track.children).forEach((button,n)=>{button.tabIndex=n===i?0:-1;});
+    }
+    const move = (delta,focus) => {
+      const i = (index+delta+count)%count;
+      if (focus) track.children[i].focus({preventScroll:true});
+      track.scrollTo({left:track.clientWidth*i,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    update(0);
+    track.onscroll = () => {
+      if (track.clientWidth) update(Math.max(0, Math.min(count-1,Math.round(track.scrollLeft/track.clientWidth))));
+    };
+    track.onkeydown = e => {
+      if (e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+      e.preventDefault();
+      move(e.key==='ArrowRight'?1:-1,true);
+    };
+    content.onclick = e => {
+      const turn = e.target.closest('[data-turn]');
+      if (turn) return move(Number(turn.dataset.turn), false);
+      const slide = e.target.closest('[data-slide]');
+      if (slide) {
+        const i = Number(slide.dataset.slide);
+        openImageLightbox(...photos[i],photos,i);
+      }
+    };
+  }
+  show(guides[0]);
+}
 
 function renderFacilityPanel(items = facilityItems()) {
   const panel = $('#facilityDetail');
@@ -1055,10 +1135,11 @@ function renderFacilityPanel(items = facilityItems()) {
     </nav>
     <article class="facility-sheet" aria-labelledby="facilityTitle">
       <header>${guideDrawing(currentFacility)}<h3 id="facilityTitle">${esc(item.title)}</h3></header>
-      ${steps(item.steps)}
-      ${imageFigure(item.image, item.title)}
-      ${(item.guides || []).map(device => '<h4>'+esc(t(device.name))+'</h4>'+steps(device.steps)+imageFigure(device.image,t(device.name))).join('')}
+      ${item.guides ? (currentFacility==='climate'?'':'<p class="manual-landing">'+esc(item.steps[0])+'</p>') +
+        '<div class="device-manuals"></div>' + (item.steps.length>1?'<p class="manual-landing">'+esc(item.steps[1])+'</p>':'') :
+        steps(item.steps) + imageFigure(item.image,item.title)}
     </article>`;
+  if (item.guides) renderDeviceGuide(panel.querySelector('.device-manuals'),item.guides);
 }
 
 function renderGuides() {
@@ -1095,7 +1176,7 @@ const galleryGroups = D.galleryCategories;
 
 
 const galleryPhotos = new Map(galleryGroups.flatMap(group => group.items)
-  .map(item => [item[0].split('/').pop().split('.')[0],item]));
+  .map(item => [item[0].replace('/assets/images/', '').replace(/\.webp$/, ''),item]));
 // Every viewer and swipe sequence belongs to exactly one album.
 const sharedSpaces = galleryGroups.filter(group => ['lounge','kitchen','arrival'].includes(group.id))
   .map(group => group.id==='arrival' ? {...group,items:[...group.items,...galleryGroups.find(g=>g.id==='hall').items]} : group);

@@ -37,7 +37,7 @@ export function knowledge(language) {
     ...guide.faqs.map(([q,a])=>t(q)+' '+t(a)),
     ...guide.assistance.issues.map(([q,a])=>t(q)+' '+t(a)),
     ...guide.roomTypes.map(room => [t(room.occupancy),t(room.description),t(room.bathHeading)].join(' | ')),
-    ...guide.facilities.kitchen.guides.flatMap(item=>[t(item.name),...t(item.steps)]),
+    ...Object.values(guide.facilities).flatMap(f=>(f.guides||[]).flatMap(item=>[t(item.name),...t(item.steps)])),
     t(guide.about.body), t(guide.luggage.value),
     t(guide.parking.onSite), t(guide.parking.intro),
     ...guide.parking.places.map(place => [t(place.name), t(place.address), t(place.note)].join(' | ')),
