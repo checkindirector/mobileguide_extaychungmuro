@@ -2844,6 +2844,16 @@ body.is-tours .app { overflow:clip; }
 .manual-terms dl > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:8px; padding:9px 0; border-top:1px solid #e4e1dc; font-size:14px; line-height:1.45; overflow-wrap:anywhere; }
 .manual-terms dt { margin:0; font-weight:650; }
 .manual-terms dd { margin:0; color:#434343; }
-@media(max-width:380px){
-  #imageLightboxStage.illustrated .image-lightbox-nav {width:35px;height:35px;}
+#imageLightboxStage.illustrated + .image-lightbox-meta .image-lightbox-caption {
+  padding-inline:50px;
+  overflow-wrap:anywhere;
 }
+.image-lightbox-meta .image-lightbox-nav {
+  position:static;
+  transform:none;
+  grid-row:1;
+  width:44px;
+  height:44px;
+}
+.image-lightbox-meta .image-lightbox-prev {grid-column:1;justify-self:start}
+.image-lightbox-meta .image-lightbox-next {grid-column:3;justify-self:end}

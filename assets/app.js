@@ -1305,6 +1305,18 @@ function updateLightbox(){
   const stage=$('#imageLightboxStage');
   stage.querySelector('.control-art')?.remove();
   const artwork=typeof item[2]==='string' && item[2].startsWith('<span class="control-art"') ? item[2] : '';
+  // Keep the next and previous controls clear of the annotated panel.
+  const viewer=$('#imageLightbox'), prev=$('#lightboxPrev'), next=$('#lightboxNext');
+  viewer.setAttribute('aria-label', phrase('사진 크게 보기','Enlarged image','画像の拡大','查看大图','檢視大圖'));
+  prev.setAttribute('aria-label', phrase('이전 사진','Previous image','前の画像','上一张','上一張'));
+  next.setAttribute('aria-label', phrase('다음 사진','Next image','次の画像','下一张','下一張'));
+  $('#closeImageLightbox').setAttribute('aria-label',phrase('닫기','Close','閉じる','关闭','關閉'));
+  const meta=viewer.querySelector('.image-lightbox-meta');
+  if(artwork && prev.parentElement!==meta) meta.append(prev,next);
+  if(!artwork && prev.parentElement!==stage) {
+    stage.prepend(prev);
+    stage.append(next);
+  }
   stage.classList.toggle('illustrated',Boolean(artwork));
   if(artwork) stage.insertAdjacentHTML('beforeend',artwork);
   const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
