@@ -17,7 +17,7 @@ export const devices = {
       photo('remote-0',['모드 · 냉방 선택','Mode · cooling','モード・冷房','模式 · 制冷','模式 · 冷房'],air),
       photo('remote-1',['온도 · 위아래로 조절','Temperature · up or down','温度・上下で調節','温度 · 上下调节','溫度 · 上下調整'],air),
       photo('remote-2',['풍량 · 바람 세기 조절','Fan · adjust airflow','風量・強さを調節','风量 · 调节风速','風量 · 調整風速'],air),
-      photo('air',['객실 벽걸이 에어컨','In-room wall unit','客室の壁掛けエアコン','客房壁挂空调','客房壁掛式空調']),
+      photo('air',["벽걸이 에어컨을 향해 조작하세요.","Point the remote at the wall unit.","壁掛けエアコンに向けて操作します。","请将遥控器对准壁挂空调。","請將遙控器對準壁掛式空調。"]),
     ],
     steps: [
       ['객실 리모컨을 벽걸이 에어컨 쪽으로 향하고 전원을 켜세요.','Point the room remote at the wall unit and press power.','リモコンを壁掛けエアコンに向け、電源を入れます。','将遥控器对准壁挂空调，按电源键。','將遙控器對準壁掛式空調，按電源鍵。'],
@@ -29,12 +29,12 @@ export const devices = {
     title: ['전자레인지','Microwave','電子レンジ','微波炉','微波爐'],
     photos: [
       photo('microwave',['창가의 흰색 쿠잉 전자레인지','White Cooing microwave by the window','窓際の白いCooing電子レンジ','窗边白色 Cooing 微波炉','窗邊白色 Cooing 微波爐']),
-      photo('dials',['위는 출력, 아래는 시간','Power above, timer below','上は出力、下は時間','上方调功率，下方定时','上方調功率，下方定時']),
+      photo('dials',["위는 시간, 아래는 출력","Time above, power below","上は時間、下は出力","上方定时，下方调功率","上方定時，下方調功率"]),
       photo('sink',applianceLabels.counter),
     ],
     steps: [
       ['음식을 전자레인지용 용기에 담고 금속이나 포일은 빼 주세요.','Use a microwave-safe dish and remove metal and foil.','電子レンジ対応の容器に移し、金属やアルミホイルを取り除きます。','请使用微波炉专用容器，去除金属及锡纸。','請使用微波爐專用容器，移除金屬及鋁箔。'],
-      ['문을 닫고 위쪽 손잡이로 출력을 고른 뒤 아래쪽 손잡이로 시간을 짧게 맞추세요.','Close the door. Set the power with the upper dial and a short time with the lower one.','扉を閉め、上のつまみで出力、下のつまみで短めの時間を設定します。','关门后用上方旋钮选火力，下方旋钮设较短时间。','關門後用上方旋鈕選火力，下方旋鈕設定較短時間。'],
+      ["문을 닫고 아래쪽 손잡이로 출력을 고른 뒤, 위쪽 손잡이로 시간을 짧게 맞추세요.","Close the door. Set the power with the lower dial, then set a short time with the upper dial.","扉を閉め、下のつまみで出力を選び、上のつまみで短めの時間を設定します。","关好门，先用下方旋钮选火力，再用上方旋钮设置较短的加热时间。","關好門，先用下方旋鈕選火力，再用上方旋鈕設定較短的加熱時間。"],
       ['사용 후 안쪽에 튄 음식은 닦아 주세요.','Wipe away any spills after use.','使用後は庫内の汚れを拭き取ってください。','用后请擦净内壁。','用後請擦淨內壁。'],
     ],
   },

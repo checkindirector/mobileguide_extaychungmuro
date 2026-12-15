@@ -21,7 +21,7 @@ export const roomLabels = {
   shared: ['공용','Shared','共用','共用','共用'],
   private: ['전용','Private','専用','独立','獨立'],
   pod: ['1인 캡슐','Single capsule','1名用カプセル','单人胶囊','單人膠囊'],
-  bathExample: ['객실 전용 욕실 예시','Example private bathroom','客室専用バスルームの一例','客房独立浴室示例','客房獨立浴室範例'],
+  privateBath: ['객실 전용 욕실','Private bathroom','客室専用バスルーム','客房独立浴室','客房獨立浴室'],
 };
 
 export const rooms = {
@@ -138,5 +138,5 @@ export function galleryContent(group, t, icon, img) {
   return `${back}${roomSummary(room,shared,t)}
     <div class="room-filters">${filters.map((name,i) =>
       `<button type="button" data-category="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
-    ${sections.map(([title,names],i) => photoSection(i === 1 && !shared && group !== 'suite' ? t(roomLabels.bathExample) : title,names,img,t)).join('')}`;
+    ${sections.map(([title,names],i) => photoSection(i === 1 && !shared && group !== 'suite' ? t(roomLabels.privateBath) : title,names,img,t)).join('')}`;
 }

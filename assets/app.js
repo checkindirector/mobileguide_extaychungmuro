@@ -1,3 +1,4 @@
+import {controlFigure, controlTerms} from './manual-graphics.js';
 import {guideAnswer} from './guest-answers.js';
 (()=>{
 'use strict';
@@ -1002,14 +1003,30 @@ function renderRestaurants() {
 function renderWifi() {
   const wifi = D.pages.wifi;
   $('#wifiTitle').textContent = pageLabel('wifi');
-  $('#wifiContent').innerHTML = '<article class="wifi-card wifi-network-section">' +
-    '<div class="wifi-network-graphic"><div class="wifi-network-card"><span class="mi">router</span><div><span>' +
-    esc(t(wifi.networkLabel)) + '</span><strong>' + esc(wifi.network) + '</strong></div><button class="mini-btn" data-copy="' +
-    esc(wifi.network) + '">' + esc(t(D.ui.copy)) + '</button></div><div class="wifi-network-card featured"><span class="mi">vpn_key</span>' +
-    '<div class="wifi-access-label"><span>' + esc(t(wifi.accessLabel)) + '</span><p>' + esc(t(wifi.access)) +
-    '</p></div></div><div class="wifi-visual-grid wifi-network-tips"><div class="wifi-visual-card"><span class="mi">wifi</span><div><strong>' +
-    esc(t(wifi.tipLabel)) + '</strong><span>' + esc(t(wifi.tip)) + '</span></div></div></div></div></article>';
+  const credential = (icon,label,value,featured='') => `
+    <div class="wifi-network-card ${featured}">
+      ${menuIcon(icon,'')}
+      <div><span>${esc(t(label))}</span><strong dir="ltr">${esc(value)}</strong></div>
+      <button type="button" class="mini-btn" data-copy="${esc(value)}"
+        aria-label="${esc(t(label)+' '+t(D.ui.copy))}">${esc(t(D.ui.copy))}</button>
+    </div>`;
+  const detail = (icon,label,body) => `
+    <div class="wifi-visual-card">${menuIcon(icon,'')}
+      <div><strong>${esc(t(label))}</strong><span>${esc(t(body))}</span></div>
+    </div>`;
+  $('#wifiContent').innerHTML = `
+    <article class="wifi-card wifi-network-section" data-nosnippet>
+      <div class="wifi-network-graphic">
+        ${credential('router',wifi.networkLabel,wifi.network)}
+        ${credential('vpn_key',wifi.accessLabel,wifi.password,'featured')}
+        <div class="wifi-visual-grid wifi-network-tips">
+          ${detail('location_on',wifi.routerLabel,wifi.router)}
+          ${detail('wifi',wifi.tipLabel,wifi.tip)}
+        </div>
+      </div>
+    </article>`;
 }
+
 function facilityItems() {
   return Object.fromEntries(facilityKeys.map(id=>{
     const item=D.facilities[id];
@@ -1021,7 +1038,7 @@ function renderDeviceGuide(root, guides) {
   const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
   const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
   const enlarge = phrase('크게 보기','Enlarge','拡大','放大','放大');
-  const manual = phrase('제조사 도해 보기','Manufacturer’s guide','メーカーの資料','厂商说明','廠商說明');
+  const manual = phrase('제조사 원문','Original guide','メーカー原文','厂商原文','廠商原文');
   const example = phrase('제조사 예시로, 실제 버튼 위치는 다를 수 있어요.',
     'Manufacturer example. Button positions may vary.',
     'メーカーの例です。実際のボタンの位置は異なる場合があります。',
@@ -1044,7 +1061,9 @@ function renderDeviceGuide(root, guides) {
   function show(device) {
     const {id, slides} = device;
     for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.manual === id));
-    const photos = slides.map(s=>[s.image,t(s.caption)]);
+    const photos = slides.map(s=>[s.image,t(s.caption),controlFigure(s,phrase,esc,t(s.caption))]);
+    const sourceLanguage = id==='toaster' ? phrase('다국어','Multilingual','多言語','多语言','多語言') :
+      phrase('한국어','Korean','韓国語','韩语','韓文');
     const name = t(device.name);
     const count = slides.length;
     const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
@@ -1055,7 +1074,7 @@ function renderDeviceGuide(root, guides) {
           ${slides.map(({image,caption,source},i)=>`
             <button type="button" class="manual-image ${source?'manual-diagram':''} manual-${id}" data-slide="${i}"
               aria-label="${esc(t(caption))} · ${esc(enlarge)}" tabindex="${i ? -1:0}">
-              <img src="${esc(image)}" alt="${esc(t(caption))}" draggable="false" decoding="async">
+              ${photos[i][2] || `<img src="${esc(image)}" alt="${esc(t(caption))}" draggable="false" decoding="async">`}
               <span class="manual-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
             </button>`).join('')}
         </div>
@@ -1067,7 +1086,8 @@ function renderDeviceGuide(root, guides) {
       </div>
       <p class="manual-hint">${esc(hint)}</p>
       ${steps(device.steps)}
-      <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} ↗</a></div>`;
+      ${controlTerms(id,lang,phrase,esc)}
+      <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} (${esc(sourceLanguage)}) ↗</a></div>`;
     const track = content.querySelector('.manual-track');
     const credit = content.querySelector('.manual-source');
     const position = content.querySelector('.manual-switch div span');
@@ -1103,7 +1123,7 @@ function renderDeviceGuide(root, guides) {
       const slide = e.target.closest('[data-slide]');
       if (slide) {
         const i = Number(slide.dataset.slide);
-        openImageLightbox(...photos[i],photos,i);
+        openImageLightbox(photos[i][0],photos[i][1],photos,i);
       }
     };
   }
@@ -1268,13 +1288,26 @@ function renderGallery() {
 }
 
 function clampLightbox(value,min,max){return Math.max(min,Math.min(max,value));}
-function applyLightboxTransform(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image||!lightbox||!stage||!lightboxBaseWidth||!lightboxBaseHeight)return;const width=lightboxBaseWidth*lightboxScale,height=lightboxBaseHeight*lightboxScale,maxX=Math.max(0,(width-stage.clientWidth)/2),maxY=Math.max(0,(height-stage.clientHeight)/2);lightboxOffsetX=clampLightbox(lightboxOffsetX,-maxX,maxX);lightboxOffsetY=clampLightbox(lightboxOffsetY,-maxY,maxY);image.style.setProperty('--lightbox-width',width.toFixed(1)+'px');image.style.setProperty('--lightbox-height',height.toFixed(1)+'px');image.style.setProperty('--lightbox-x',lightboxOffsetX.toFixed(1)+'px');image.style.setProperty('--lightbox-y',lightboxOffsetY.toFixed(1)+'px');lightbox.classList.toggle('is-zoomed',lightboxScale>1.01);}
-function measureLightboxImage(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image?.naturalWidth||!image.naturalHeight||!stage?.clientWidth||!stage.clientHeight)return;const fit=Math.min(stage.clientWidth/image.naturalWidth,stage.clientHeight/image.naturalHeight);lightboxBaseWidth=image.naturalWidth*fit;lightboxBaseHeight=image.naturalHeight*fit;applyLightboxTransform();lightbox.classList.add('is-image-ready');}
+function applyLightboxTransform(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image||!lightbox||!stage||!lightboxBaseWidth||!lightboxBaseHeight)return;const width=lightboxBaseWidth*lightboxScale,height=lightboxBaseHeight*lightboxScale,maxX=Math.max(0,(width-stage.clientWidth)/2),maxY=Math.max(0,(height-stage.clientHeight)/2);lightboxOffsetX=clampLightbox(lightboxOffsetX,-maxX,maxX);lightboxOffsetY=clampLightbox(lightboxOffsetY,-maxY,maxY);image.style.setProperty('--lightbox-width',width.toFixed(1)+'px');image.style.setProperty('--lightbox-height',height.toFixed(1)+'px');image.style.setProperty('--lightbox-x',lightboxOffsetX.toFixed(1)+'px');image.style.setProperty('--lightbox-y',lightboxOffsetY.toFixed(1)+'px');const figure=stage.querySelector('.control-art');
+  if(figure) figure.style.cssText=image.style.cssText;
+  lightbox.classList.toggle('is-zoomed',lightboxScale>1.01);
+}
+function measureLightboxImage(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image?.naturalWidth||!image.naturalHeight||!stage?.clientWidth||!stage.clientHeight)return;
+  const [w,h]=stage.classList.contains('illustrated')?[420,300]:[image.naturalWidth,image.naturalHeight];
+  const fit=Math.min(stage.clientWidth/w,stage.clientHeight/h);
+  lightboxBaseWidth=w*fit;lightboxBaseHeight=h*fit;
+  applyLightboxTransform();lightbox.classList.add('is-image-ready');}
 function resetLightboxZoom(){lightboxScale=1;lightboxOffsetX=0;lightboxOffsetY=0;lightboxBaseWidth=0;lightboxBaseHeight=0;lightboxGesture=null;lightboxGestureMoved=false;lightboxPointers.clear();const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox');image?.style.removeProperty('--lightbox-width');image?.style.removeProperty('--lightbox-height');image?.style.setProperty('--lightbox-x','0px');image?.style.setProperty('--lightbox-y','0px');lightbox?.classList.remove('is-zoomed','is-image-ready');}
 function updateLightbox(){
   $('#swipeHint').textContent = phrase('좌우로 밀기','Swipe left or right','左右にスワイプ','左右滑动','左右滑動');
   $('.image-lightbox-zoom-hint span:last-child').textContent = phrase('두 손가락으로 확대','Pinch to zoom','ピンチで拡大','双指缩放','雙指縮放');
-  const item=lightboxItems[lightboxIndex];if(!item)return;resetLightboxZoom();const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
+  const item=lightboxItems[lightboxIndex];if(!item)return;resetLightboxZoom();
+  const stage=$('#imageLightboxStage');
+  stage.querySelector('.control-art')?.remove();
+  const artwork=typeof item[2]==='string' && item[2].startsWith('<span class="control-art"') ? item[2] : '';
+  stage.classList.toggle('illustrated',Boolean(artwork));
+  if(artwork) stage.insertAdjacentHTML('beforeend',artwork);
+  const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
 function openImageLightbox(src,title,items=[],index=0){lightboxItems=items.length?items:[[src,title||'']];lightboxIndex=Math.max(0,Math.min(Number(index)||0,lightboxItems.length-1));updateLightbox();$('#imageLightbox').classList.add('open');$('#imageLightboxBackdrop').classList.add('open');document.body.classList.add('image-lightbox-open');requestAnimationFrame(measureLightboxImage);}
 function closeImageLightbox(){$('#imageLightbox').classList.remove('open');$('#imageLightboxBackdrop').classList.remove('open');document.body.classList.remove('image-lightbox-open');resetLightboxZoom();}
 function moveLightbox(delta){if(lightboxItems.length<2)return;lightboxIndex=(lightboxIndex+delta+lightboxItems.length)%lightboxItems.length;updateLightbox();}

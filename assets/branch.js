@@ -1,6 +1,6 @@
 // One branch data model for HTML, browser rendering and concierge responses.
 import {readFileSync} from 'node:fs';
-import {address, brand, station, maps, network, ui, categories, photoGroups, booking, rail} from './data.js';
+import {address, brand, station, maps, network, guestWifiPassword, ui, categories, photoGroups, booking, rail} from './data.js';
 import {guestUI as g,stationWalkMap} from './guest-extras.js';
 import {entranceSteps, guide, travelLabels} from './guide.js';
 import {rooms,roomLabels} from './rooms.js';
@@ -22,7 +22,7 @@ const img = name => '/assets/images/'+name+'.webp';
 const entry = o => localized(i=>(o.steps || [o.text]).map(v=>v[i]).join(' '));
 const contact = base.bookingMessage;
 const addressText = msg(address);
-const connection = localized((_,lang)=>network+' · '+base.wifi.access[lang]);
+const connection = localized((_,lang)=>[base.wifi.networkLabel[lang]+' · '+network,base.wifi.accessLabel[lang]+' · '+guestWifiPassword].join('\n'));
 const towelGuide=L('사용한 수건과 침구는 공용 주방의 타월 수거함에 넣거나 퇴실 시 객실에 두세요.',
  'Place used towels and bedding in the towel bin in the shared kitchen or leave them in your room at checkout.',
  '使用済みのタオルと寝具は共用キッチンのタオル回収箱へ入れるか、退室時に客室に置いてください。',
@@ -50,7 +50,7 @@ const roomTypes = Object.entries(rooms).map(([id,room])=>({
   photos:id==='suite'?photoGroups.suite.slice(0,4):id==='capsule'?[...photoGroups[id],'manuals/locker']:photoGroups[id],
   bathPhotos:id==='suite'?photoGroups.suite.slice(4):id==='capsule'?photoGroups['capsule-bath']:photoGroups['room-bath'],
   bathHeading:id==='suite'?L('객실 내 욕실','Private bathroom','客室内のバスルーム','客房独立卫浴','客房獨立衛浴'):
-    msg(id==='capsule'?g.sharedBath:roomLabels.bathExample)
+    msg(id==='capsule'?g.sharedBath:roomLabels.privateBath)
 }));
 const editorial = {
   title: L('충무로에서 보내는 하루','A day in Chungmuro','忠武路で過ごす一日','忠武路的一天','忠武路的一天'),
@@ -86,7 +86,7 @@ const rules = {
 const checkin = {title:msg(ui.checkin),summary:localized(i=>guide.checkin.title[i]+'. '+guide.checkin.steps.map(row=>row[i]).join(' ')),kioskImage:img('arrival-5'),sections:[{title:msg(guide.checkin.title),steps:list(...guide.checkin.steps)}]};
 const checkout = {title:msg(ui.checkout),summary:msg(guide.checkout.title),sections:[{title:msg(guide.checkout.title),steps:list(...guide.checkout.steps)}]};
 const assistance = {...base.assistance, issues:[...base.assistance.issues,[msg(guide.keycard.title),msg(guide.keycard.text)],[base.faq.questions[2],base.faq.early]]};
-const wifi = {...base.wifi,title:'Wi-Fi',summary:connection,network,access:base.wifi.access,tip:base.wifi.tip};
+const wifi = {...base.wifi,title:'Wi-Fi',summary:connection,network,password:guestWifiPassword};
 const walk = Object.values(entranceSteps).map(step=>({image:img(step.photo),title:msg(step.title),body:msg(step.text)}));
 const directions = localized(i=>[g.walkFirst[i],g.walkSecond[i]].join(' '));
 walk[0].body=localized(i=>directions[locales[i]]+' '+entranceSteps.landmark.text[i]);

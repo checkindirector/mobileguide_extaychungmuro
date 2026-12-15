@@ -13,6 +13,6 @@ npm start
 - `assets/guide.js`와 `assets/local.js`에서 투숙 안내와 주변 장소를 수정합니다.
 - `assets/reference.css`는 어나더하우스 레이아웃입니다. 충무로 색상과 사진 설정은 `assets/styles.css`에 있습니다.
 - 컨시어지는 사이트에 수록된 안내에서 답변을 찾습니다.
-- 출입 코드와 Wi-Fi 비밀번호는 예약 메시지 또는 현장 안내를 사용합니다.
+- 출입 코드는 예약 메시지로만 안내합니다. 게스트용 Wi-Fi 정보는 와이파이 메뉴에 표시하며 검색용 FAQ와 외부 모델 프롬프트에는 비밀번호를 넣지 않습니다.
 
 Vercel 프로젝트는 `extaychungmuro-guide`이며 `main`의 `npm run build` 결과를 배포합니다.

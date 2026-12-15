@@ -13,7 +13,7 @@ import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses} from '.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
-const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/guest-answers.js','assets/guest-topics.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/manual-graphics.js','assets/guest-answers.js','assets/guest-topics.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
 const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));

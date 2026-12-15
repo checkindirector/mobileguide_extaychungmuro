@@ -191,18 +191,18 @@
   },
   "wifi": {
     "networkLabel": {
-      "ko": "네트워크 이름",
+      "ko": "Wi-Fi 이름",
       "en": "Network name",
       "ja": "ネットワーク名",
       "zh": "网络名称",
       "zh-TW": "網路名稱"
     },
     "accessLabel": {
-      "ko": "비밀번호 확인",
+      "ko": "비밀번호",
       "en": "Password",
-      "ja": "パスワードの確認",
-      "zh": "查询密码",
-      "zh-TW": "查詢密碼"
+      "ja": "パスワード",
+      "zh": "密码",
+      "zh-TW": "密碼"
     },
     "tipLabel": {
       "ko": "연결이 안 될 때",
@@ -212,11 +212,11 @@
       "zh-TW": "連線失敗時"
     },
     "access": {
-      "ko": "Wi-Fi 비밀번호는 예약 메시지에서 확인해 주세요.",
-      "en": "Check your booking message for the Wi-Fi password.",
-      "ja": "Wi-Fiのパスワードは予約メッセージでご確認ください。",
-      "zh": "请在预订消息中查看 Wi-Fi 密码。",
-      "zh-TW": "請在訂房訊息中查看 Wi-Fi 密碼。"
+      "ko": "와이파이 안내에서 네트워크 이름과 비밀번호를 각각 복사할 수 있습니다.",
+      "en": "Open the Wi-Fi guide to copy the network name and password.",
+      "ja": "Wi-Fi案内でネットワーク名とパスワードをそれぞれコピーできます。",
+      "zh": "打开 Wi-Fi 指南即可分别复制网络名称和密码。",
+      "zh-TW": "開啟 Wi-Fi 指南即可分別複製網路名稱和密碼。"
     },
     "tip": {
       "ko": "기기의 Wi-Fi를 껐다가 다시 켜고 네트워크 이름을 확인해 주세요.",
@@ -224,6 +224,20 @@
       "ja": "端末のWi-Fiを一度オフにしてからオンにし、ネットワーク名をご確認ください。",
       "zh": "请关闭并重新开启 Wi-Fi，再确认网络名称。",
       "zh-TW": "請關閉並重新開啟 Wi-Fi，再確認網路名稱。"
+    },
+    "routerLabel": {
+      "ko": "공유기 위치",
+      "en": "Router location",
+      "ja": "ルーターの場所",
+      "zh": "路由器位置",
+      "zh-TW": "路由器位置"
+    },
+    "router": {
+      "ko": "러기지룸 점검구 안에 있습니다.",
+      "en": "Inside the access hatch in the luggage room.",
+      "ja": "荷物保管室の点検口の中にあります。",
+      "zh": "位于行李房的检修口内。",
+      "zh-TW": "位於行李房的檢修口內。"
     }
   },
   "ota": {

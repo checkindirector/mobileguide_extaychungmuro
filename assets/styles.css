@@ -1535,7 +1535,7 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .place-details a { overflow-wrap:anywhere; }
 .route-sources { display: flex; flex-wrap: wrap; gap: 7px; }
 .route-sources .transport-source-link { margin: 6px 0 0; }
-.wifi-network-card .wifi-access-label { grid-column: 2 / -1; }
+#wifiContent .wifi-network-tips .wifi-visual-card {grid-column:1/-1; min-height:80px; padding:14px 8px;}
 .concierge-launcher img { object-fit: contain; }
 
 /* The two sides of Chungmuro, set in the guide's display face. */
@@ -2747,12 +2747,6 @@ body.is-tours .app { overflow:clip; }
 .sights-directory :is(a,summary,button):focus-visible { outline:2px solid var(--signature); outline-offset:2px; }
 .sights-directory .discovery-item :is(a,summary,button) { scroll-margin-top:calc(200px + var(--safe-top)); }
 
-/* Keep the shared two-column grid when there is an odd number of rooms. */
-#roomDirectory .room-grid .room-choice:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc((100% - 10px) / 2);
-}
 .room-description {margin:16px 0 12px;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
 .facility-sheet h4 {margin:24px 0 12px;border-top:1px solid var(--line);padding-top:20px;font-size:18px}
 #entrance .airport-copy h3 {word-break:keep-all;text-wrap:balance}
@@ -2765,11 +2759,11 @@ body.is-tours .app { overflow:clip; }
 }
 
 /* Retain two cards without clipping the network name at small widths. */
-#wifiContent .wifi-network-card:not(.featured) > div {container-type:inline-size}
+#wifiContent .wifi-network-card > div {container-type:inline-size}
 #wifiContent .wifi-network-card strong {font-size:clamp(12px,14.5cqi,16px);letter-spacing:-.02em!important}
 @media (max-width:365px) {
-  #wifiContent .wifi-network-card:not(.featured) {grid-template-columns:20px minmax(0,1fr);column-gap:4px;padding-inline:6px}
-  #wifiContent .wifi-network-card:not(.featured)>.mi {width:20px;height:20px;font-size:15px}
+  #wifiContent .wifi-network-card {grid-template-columns:20px minmax(0,1fr);column-gap:4px;padding-inline:6px}
+  #wifiContent .wifi-network-card>.mi {width:20px;height:20px;font-size:15px}
 }
 
 /* Show capsule eligibility in the heading without adding a separate panel. */
@@ -2785,7 +2779,6 @@ body.is-tours .app { overflow:clip; }
 }
 
 #bookingTitle:lang(en) .capsule-note {max-width:39%}
-#wifiContent .wifi-access-label p:lang(en) {font-size:clamp(14px,3.8vw,17px);word-break:normal;line-height:1.5}
 @media (max-width:365px) {
   #wifiContent .wifi-network-card.featured:lang(en) {grid-template-columns:20px minmax(0,1fr);column-gap:4px;padding-inline:6px}
   #wifiContent .wifi-network-card.featured:lang(en)>.mi {width:20px;height:20px;font-size:15px}
@@ -2828,3 +2821,29 @@ body.is-tours .app { overflow:clip; }
 .manual-source .mi { font-size:16px; }
 .manual-content button:focus-visible,.manual-picks button:focus-visible {outline:2px solid #d94b00;outline-offset:-3px}
 .manual-landing { margin:12px 0; font-size:15px; line-height:1.6; color:#434343; word-break:keep-all; overflow-wrap:anywhere; }
+
+/* Keep the callouts and their original diagram on a common coordinate system. */
+.manual-track .manual-image { aspect-ratio:420/300; }
+.control-art { position:absolute; inset:0; display:block; width:100%; height:100%; background:white; overflow:hidden; pointer-events:none; }
+.control-art > svg { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.control-art text { font-family:Arial, 'Noto Sans KR', sans-serif; letter-spacing:0 !important; }
+.manual-image .control-art > img, #imageLightboxStage .control-art > img {
+  position:absolute; max-width:none; max-height:none; object-fit:fill; margin:0; padding:0; transform:none;
+  box-shadow:none; border-radius:0; transition:none; opacity:1;
+}
+#imageLightboxStage.illustrated #imageLightboxImg {visibility:hidden}
+#imageLightboxStage > .control-art {
+  inset:50% auto auto 50%; transform:translate(-50%,-50%) translate3d(var(--lightbox-x,0),var(--lightbox-y,0),0);
+  width:var(--lightbox-width,0); height:var(--lightbox-height,0); border-radius:12px;
+  box-shadow:0 18px 70px rgba(0,0,0,.35);
+}
+#imageLightbox:not(.is-image-ready) .control-art {opacity:0}
+.manual-terms { margin:8px 0 16px; padding:0 14px; border:1px solid #e4e1dc; border-radius:10px; background:#f8f5ef; color:#30302e; }
+.manual-terms summary { cursor:pointer; padding:14px 0; font-size:15px; font-weight:750; }
+.manual-terms dl { margin:0; padding-bottom:6px; }
+.manual-terms dl > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:8px; padding:9px 0; border-top:1px solid #e4e1dc; font-size:14px; line-height:1.45; overflow-wrap:anywhere; }
+.manual-terms dt { margin:0; font-weight:650; }
+.manual-terms dd { margin:0; color:#434343; }
+@media(max-width:380px){
+  #imageLightboxStage.illustrated .image-lightbox-nav {width:35px;height:35px;}
+}

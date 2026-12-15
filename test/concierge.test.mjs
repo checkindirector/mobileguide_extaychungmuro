@@ -1,3 +1,4 @@
+import {controlFigure, controlTerms} from '../assets/manual-graphics.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {property as guide, tours, locales} from '../assets/branch.js';
@@ -37,7 +38,7 @@ test('card, luggage, capsule and common guest questions', () => {
     ['카드키 반납',/반납구/],['캡슐룸 남자 가능해요?',/여성 전용/],
     ['입실 전에 짐을 맡길 수 있나요?',/무료/],['짐 배송도 가능해요?',/배송을 맡아드리기 어렵/],
     ['조용한 방 배정과 짐 보관',/확정.*\n.*러기지룸/],['추가 수건 있어요?',/GUESTBOX/],
-    ['심야 체크인 되나요?',/밤늦게/],['와이파이 비밀번호',/예약 메시지/],
+    ['심야 체크인 되나요?',/밤늦게/],['와이파이 비밀번호',/\[EXTAY\]_WIFI/],
     ['미성년자인데 동의서가 있으면 되나요?',/성인 보호자/],['공항 픽업 가능?',/셔틀은 없습니다/],
     ['체크인 전 택배 수령',/투숙 중에만/],['예약 취소 환불',/예약 플랫폼/],
     ['공용주방에서 세탁할 수 있나요?',/세탁기/],['카페 추천',/청수당.*어니언/],
@@ -112,4 +113,36 @@ test('appliance slides, sources and guest instructions', () => {
   assert.match(ask('캡슐룸 정숙 시간'),/오전 7시/);
   assert.match(ask('추가 카드키'),/2장/);
   assert.match(ask('체크인 전에 짐을 맡길 수 있나요?'),/무료/);
+});
+
+test('Wi-Fi guide uses the guest network without putting the password in FAQs or the model prompt', () => {
+  const wifi=guide.pages.wifi;
+  assert.equal(wifi.network,'[EXTAY]_WIFI');
+  assert.ok(wifi.password.length);
+  for(const lang of locales) {
+    assert.ok(ask('Wi-Fi',lang).includes(wifi.password));
+    assert.ok(ask('router',lang).includes(wifi.router[lang]));
+    assert.ok(!knowledge(lang).includes(wifi.password));
+    assert.ok(!JSON.stringify(guide.stayFaqs).includes(wifi.password));
+  }
+  assert.match(ask('공유기 위치'), /러기지룸 점검구/);
+});
+
+test('localized control guides retain all four climate markers and correct microwave dials', () => {
+  const devices=Object.values(guide.facilities).flatMap(f=>f.guides||[]);
+  for (const [i,lang] of locales.entries()) {
+    const select=(...v)=>v[i];
+    for(const d of devices){
+      if(lang!=='ko' && ['wash','dry','climate','microwave','water'].includes(d.id))
+        assert.match(controlTerms(d.id,lang,select,String),/<dd>[^<]+<\/dd>/);
+      for(const s of d.slides) {
+        const art=controlFigure(s,select,String,s.caption[lang]);
+        if(s.source) assert.match(art,/class="control-art"/);
+        if(d.id==='climate') assert.match(art,/control-arrow/);
+        assert.doesNotMatch(art,/undefined|NaN/);
+      }
+    }
+  }
+  assert.match(ask('전자레인지'),/아래쪽 손잡이로 출력.*위쪽 손잡이로 시간/);
+  assert.match(ask('microwave','en'),/power with the lower dial/);
 });

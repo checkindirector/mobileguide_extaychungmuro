@@ -102,6 +102,10 @@ export default async function chat(req, res) {
     if (answer) return res.status(200).json({ answer, source: 'guide' });
     return res.status(status).json({ code });
   };
+  if (/wi[\s-]*fi|와이파이|무선인터넷|공유기|router|ルーター|路由器/i.test(message)) {
+    const answer=guideAnswer(guide,tours,language,message);
+    if (answer) return res.status(200).json({answer,source:'guide'});
+  }
   if (!key) return fallback(503, 'not_configured');
 
   const instructions = [

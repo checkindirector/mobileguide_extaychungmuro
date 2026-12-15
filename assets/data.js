@@ -4,6 +4,7 @@ export const brand = ['익스테이 맨션 충무로', 'EXTAY Mansion Chungmuro'
 export const address = ['서울특별시 중구 퇴계로 238', '238 Toegye-ro, Jung-gu, Seoul', 'ソウル特別市 中区 退渓路238', '首尔特别市中区退溪路238号', '首爾特別市中區退溪路238號'];
 export const station = ['충무로역 3·4호선 · 을지로4가역 2·5호선', 'Chungmuro (Lines 3 & 4) · Euljiro 4-ga (Lines 2 & 5)', '忠武路駅 3・4号線 ／ 乙支路4街駅 2・5号線', '忠武路站3、4号线 · 乙支路4街站2、5号线', '忠武路站3、4號線 · 乙支路4街站2、5號線'];
 export const network = '[EXTAY]_WIFI';
+export const guestWifiPassword = 'EXTAY1234';
 export const maps = {
   naver: 'https://naver.me/5FEYavQz',
   google: 'https://www.google.com/maps?cid=8614989874332049909',
@@ -109,8 +110,8 @@ export const ui = {
   copied: ['복사했습니다.','Copied.','コピーしました。','已复制。','已複製。'],
   copyFailed: ['길게 눌러 복사해 주세요.','Press and hold to copy.','長押ししてコピーしてください。','请长按复制。','請長按複製。'],
   password: ['Wi-Fi 비밀번호','Wi-Fi password','Wi-Fiパスワード','Wi-Fi 密码','Wi-Fi 密碼'],
-  wifiPasswordHelp: ['현장 안내를 확인하거나 예약 메시지로 문의해 주세요.','Check the on-site notice or ask through your booking platform.','館内案内をご確認いただくか、予約サイトでお問い合わせください。','请查看现场指引或通过预订平台咨询。','請查看現場指引或透過訂房平台詢問。'],
-  chatNote: ['출입번호는 예약 메시지에서, Wi-Fi 비밀번호는 현장 안내 또는 예약 메시지로 확인해 주세요.','Check your booking message for the access code. For the Wi-Fi password, check the on-site notice or ask through your booking platform.','入館コードは予約メッセージで、Wi-Fiのパスワードは館内案内または予約メッセージでご確認ください。','门禁码请查看预订消息，Wi-Fi 密码请查看现场指引或通过预订平台咨询。','門禁碼請查看訂房訊息，Wi-Fi 密碼請查看現場指引或透過訂房平台詢問。'],
+  wifiPasswordHelp: ["와이파이 안내에서 네트워크 이름과 비밀번호를 각각 복사할 수 있습니다.","Open the Wi-Fi guide to copy the network name and password.","Wi-Fi案内でネットワーク名とパスワードをそれぞれコピーできます。","打开 Wi-Fi 指南即可分别复制网络名称和密码。","開啟 Wi-Fi 指南即可分別複製網路名稱和密碼。"],
+  chatNote: ['출입번호는 예약 메시지에서, Wi-Fi 비밀번호는 와이파이 안내에서 확인해 주세요.','Find your entry code in your booking message and the Wi-Fi password in the Wi-Fi guide.','入館コードは予約メッセージで、Wi-FiのパスワードはWi-Fi案内でご確認ください。','门禁码请查看预订消息，Wi-Fi 密码请查看 Wi-Fi 指南。','門禁碼請查看訂房訊息，Wi-Fi 密碼請查看 Wi-Fi 指南。'],
   unknown: ['예약 플랫폼 메시지로 문의해 주세요. 아래 메뉴에서 숙소 안내를 찾아볼 수 있어요.','Please message us on your booking platform. You can also browse the guest guide below.','予約サイトのメッセージからお問い合わせください。下のメニューで滞在案内もご覧いただけます。','请通过预订平台咨询，也可在下方菜单查看住客指南。','請透過訂房平台詢問，也可在下方選單查看住客指南。'],
   print: ['가이드 인쇄','Print guide','ガイドを印刷','打印指南','列印指南'],
   roomKitchen: ['객실·주방','Rooms & kitchen','客室・キッチン','客房与厨房','客房與廚房'],

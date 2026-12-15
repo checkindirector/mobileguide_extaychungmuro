@@ -84,6 +84,7 @@ export function guideAnswer(guide, tours, language, message) {
     return (routesFound.length ? routesFound : [routes[0]]).map(r => t(r.text || r.path)).join('\n');
   }
 
+  if (/공유기|router|ルーター|路由器/.test(q)) return t(pages.wifi.routerLabel)+' · '+t(pages.wifi.router);
   if (/wifi|와이파이|무선인터넷|ネット|网络|網路|網絡/.test(q)) return t(pages.wifi.summary);
   if (/수건|타월|타올|침구수거|사용한침구|towel|usedbedding|タオル|毛巾/.test(q)) return t(guide.towelGuide);
   if (/짐|캐리어|보관|luggage|baggage|bagstorage|荷物|行李/.test(q)) return t(guide.luggage.value);
