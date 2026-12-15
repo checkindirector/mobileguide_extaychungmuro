@@ -41,7 +41,7 @@ export const devices = {
   toaster: {
     title: ['토스터','Toaster','トースター','烤面包机','烤麵包機'],
     photos: [
-      photo('toast-panel',['러셀홉스 · ② 레버, ③ 굽기 조절','Russell Hobbs · ② lever, ③ browning dial','Russell Hobbs・②レバー、③焼き加減','Russell Hobbs · ② 压杆，③ 烘烤程度','Russell Hobbs · ② 壓桿，③ 烘烤程度'],'https://cdn-img.russellhobbs.com/manager/russellhobbs_com/PDFs/N21682-56_9707_MAY18.pdf#page=2'),
+      photo('toast-panel',["굽기 정도를 고른 뒤 레버를 내리세요.","Set the browning level, then lower the lever.","焼き加減を選んでからレバーを下げます。","先选烘烤程度，再压下拉杆。","先選擇烘烤程度，再壓下拉桿。"],'https://cdn-img.russellhobbs.com/manager/russellhobbs_com/PDFs/N21682-56_9707_MAY18.pdf#page=2'),
       photo('toaster',['전자레인지 왼쪽 토스터','To the left of the microwave','電子レンジの左側','微波炉左侧','微波爐左側']),
       photo('counter',applianceLabels.counter),
     ],
@@ -55,12 +55,12 @@ export const devices = {
     title: ['정수기','Water dispenser','浄水器','饮水机','飲水機'],
     photos: [
       photo('water',['전자레인지 오른쪽 LG 정수기','LG dispenser to the right of the microwave','電子レンジ右側のLG浄水器','微波炉右侧的 LG 饮水机','微波爐右側的 LG 飲水機']),
-      photo('water-panel',['LG · 정수와 용량 선택','LG · filtered water and volume','LG・浄水と水量の選択','LG · 选择常温水和水量','LG · 選擇常溫水和水量'],'https://www.lge.co.kr/support/solutions-20150256851450'),
+      photo('water-panel',["정수 → 용량 선택 → 출수","Filtered water → Volume → Dispense","常温水 → 水量 → 給水","常温水 → 水量 → 出水","常溫水 → 水量 → 出水"],'https://www.lge.co.kr/support/solutions-20150256851450'),
       photo('counter',applianceLabels.counter),
     ],
     steps: [
-      ['주방 창가 정수기의 출수구 아래에 컵을 놓으세요.','Place your cup under the spout by the kitchen window.','キッチンの窓側にある浄水器の注ぎ口にカップを置きます。','把杯子放在厨房窗边饮水机的出水口下方。','把杯子放在廚房窗邊飲水機的出水口下方。'],
-      ['정수를 선택하고 컵 크기에 맞게 용량을 확인한 뒤 출수 버튼을 누르세요.','Select 정수 (room temperature), check the volume for your cup and press the water button.','常温水（정수）を選び、カップに合う水量を確認して給水ボタンを押します。','选常温水（정수），确认水量适合杯子后按出水键。','選常溫水（정수），確認水量適合杯子後按出水鍵。'],
+      ["주방 창가 정수기의 출수구 아래에 컵을 놓으세요.","Place your cup under the spout by the kitchen window.","キッチンの窓際にある浄水器の注ぎ口の下にカップを置きます。","把杯子放在厨房窗边饮水机的出水口下方。","把杯子放在廚房窗邊飲水機的出水口下方。"],
+      ["정수를 선택하고 컵 크기에 맞게 용량을 확인한 뒤 출수 버튼을 누르세요.","Select 정수 (filtered water), choose a volume that fits your cup, then press the dispense button.","常温水（정수）を選び、カップに合わせて水量を選んでから給水ボタンを押します。","选常温水（정수），根据杯子大小选择水量，再按出水键。","選常溫水（정수），依杯子大小選擇水量，再按出水鍵。"],
     ],
   },
   fridge: {
@@ -70,14 +70,14 @@ export const devices = {
       ['kitchen-1',['공용 주방 입구','Kitchen entrance','共用キッチン入口','公共厨房入口','共用廚房入口']],
     ],
     steps: [
-      ['음식은 밀폐 용기에 담아 세탁기 왼쪽 냉장고에 다른 분의 음식과 구분해 보관하세요.','Seal your food and store it separately in the fridge left of the washer.','食品は密閉し、ほかの方の食品と分けて保管してください。','食物请密封保存，并与其他住客的食物分开放置。','食物請密封保存，並與其他旅客的食物分開放置。'],
+      ["음식은 밀폐 용기에 담아 세탁기 왼쪽 냉장고에 다른 분의 음식과 구분해 보관하세요.","Seal your food and store it separately in the fridge to the left of the washer.","食品は密閉し、洗濯機の左にある冷蔵庫にほかの方の食品と分けて保管してください。","请将食物密封后放入洗衣机左侧的冰箱，与其他住客的食物分开存放。","請將食物密封後放入洗衣機左側的冰箱，與其他住客的食物分開存放。"],
       ['체크아웃 전에 남은 음식을 챙겨 주세요.','Take your food with you at check-out.','チェックアウト時に食品をお持ち帰りください。','退房前请带走剩余食物。','退房前請帶走剩餘食物。'],
     ],
   },
   wash: {
     title: ['세탁기','Washer','洗濯機','洗衣机','洗衣機'],
     photos: [
-      photo('wash-panel',['삼성 · 코스와 시작 버튼','Samsung · cycle and start buttons','Samsung・コースとスタート','三星 · 程序和启动键','三星 · 行程和啟動鍵'],washer+'#page=23'),
+      photo('wash-panel',["전원 → 세탁 코스 선택 → 동작","Power → Wash cycle → Start","電源 → 洗濯コース → スタート","电源 → 洗涤程序 → 启动","電源 → 洗衣行程 → 啟動"],washer+'#page=23'),
       photo('washer',['아래쪽 세탁기 조작부','Lower washer controls','下段の洗濯機の操作部','下方洗衣机面板','下方洗衣機面板']),
       photo('drawer',['세제함 · Ⅱ 표시가 본세탁 칸','Detergent · Ⅱ for the main wash','洗剤ケース・Ⅱが本洗い用','洗涤剂盒 · Ⅱ 为主洗格','洗劑盒 · Ⅱ 為主洗格'],washer+'#page=19'),
       photo('stack',applianceLabels.laundry),
@@ -91,7 +91,7 @@ export const devices = {
   dry: {
     title: ['건조기','Dryer','乾燥機','烘干机','烘乾機'],
     photos: [
-      photo('dryer-panel',['삼성 · 표준건조와 시작 버튼','Samsung · normal dry and start','Samsung・標準乾燥とスタート','三星 · 标准烘干和启动键','三星 · 標準烘乾和啟動鍵'],'https://www.samsungsvc.co.kr/solution/1052607'),
+      photo('dryer-panel',["전원 → 건조 코스 선택 → 동작","Power → Drying cycle → Start","電源 → 乾燥コース → スタート","电源 → 烘干程序 → 启动","電源 → 烘乾行程 → 啟動"],'https://www.samsungsvc.co.kr/solution/1052607'),
       photo('dryer',['위쪽 건조기 조작부','Upper dryer controls','上段の乾燥機の操作部','上方烘干机面板','上方烘乾機面板']),
       photo('dry-parts',['건조기 문과 필터 위치','Door and lint filter','扉とフィルターの位置','机门和滤网位置','機門和濾網位置'],'https://downloadcenter.samsung.com/content/UM/202603/20260330085630557/WM0006_DV5000T_DV90TA040AE_KO_260206.pdf#page=21'),
       photo('stack',applianceLabels.laundry),
@@ -105,7 +105,7 @@ export const devices = {
   hair: {
     title: ['헤어드라이어','Hair dryer','ヘアドライヤー','吹风机','吹風機'],
     photos: [
-      photo('hair',['캡슐룸 공용 욕실 · 벽면 거치대','Capsule bathroom · wall holder','カプセル共用浴室・壁面ホルダー','胶囊房共用浴室 · 壁挂架','膠囊房共用浴室 · 壁掛架']),
+      photo('hair',["공용 욕실 드라이어 손잡이 조작 버튼","Controls on the hair dryer handle","共用ドライヤーの持ち手のボタン","共用吹风机手柄上的按键","共用吹風機握把上的按鍵"]),
       photo('basin',['공용 세면대 오른쪽','Right of the shared sinks','共用洗面台の右側','共用洗手台右侧','共用洗手台右側']),
     ],
     steps: [

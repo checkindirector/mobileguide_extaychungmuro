@@ -15,11 +15,6 @@ export function controlFigure(slide, phrase, esc, title) {
       <path fill="${red}" stroke="white" stroke-width="2" d="M0 0 -23 -13 -23 -5 H-${len} v10 H-23 V13 Z"/></g>`;
   };
   const pin = (x,y,n)=>`<circle cx="${x}" cy="${y}" r="14" fill="${red}" stroke="white" stroke-width="2"/>`+text(x,y+6,String(n),17,'white');
-  const label = (x,y,s,w=136)=>rect(x-w/2,y-23,w,34,9,'#fff',red,2)+text(x,y,s,18,red);
-  const legend = rows => rows.map(([num,word],i)=>{
-    const x=rows.length===2?115+185*i:78+133*i;
-    return pin(x,239,num)+text(x,280,word,word.length>12?15:18);
-  }).join('');
   const figure = (x,y,w,h,overlay) =>
     `<span class="control-art" aria-hidden="true">
       <img alt="${esc(title)}" src="${esc(slide.image)}" draggable="false" decoding="async"
@@ -50,30 +45,103 @@ export function controlFigure(slide, phrase, esc, title) {
   }
   if (file==='air') return figure(18,0,384,300,
     focus(119,59,176,161,14)+arrow(363,37,298,79));
+  // Mark handles and actual controls without covering their printed legends.
+  const tag = (x, y, word, width=134, number='') => {
+    const left=x-width/2;
+    const length=width-(number?45:20);
+    const font=Math.min(21,Math.floor(length/(word.length*(/^[ -~Ⅱ]+$/.test(word) ? 0.54 : 1))));
+    return rect(left,y-21,width,42,12,'#fff8f6',red,2.5)+
+      (number?pin(left+22,y,number):'')+text(x+(number?15:0),y+7,word,font,red,800);
+  };
+  const washer=phrase('세탁기','Washer','洗濯機','洗衣机','洗衣機');
+  const dryer=phrase('건조기','Dryer','乾燥機','烘干机','烘乾機');
+  const timer=phrase('시간','Time','時間','时间','時間');
+  const output=phrase('출력','Power','出力','功率','功率');
+  const toaster=phrase('토스터','Toaster','トースター','烤面包机','烤麵包機');
+  const water=phrase('정수기','Dispenser','浄水器','饮水机','飲水機');
+  const fridge=phrase('냉장고','Fridge','冷蔵庫','冰箱','冰箱');
+  if (file==='microwave') return figure(0,14,420,272,
+    focus(370,94,41,103,15)+arrow(292,63,365,105));
   if (file==='dials') return figure(32,0,202,300,
-    focus(157,46,50,74,24)+focus(157,132,50,74,24)+arrow(267,83,211,83)+arrow(267,169,211,169)+
-    label(332,89,phrase('시간','Time','時間','时间','時間'),115)+
-    label(332,175,phrase('출력','Power','出力','功率','功率'),115));
+    focus(157,46,50,74,24)+focus(157,132,50,74,24)+arrow(264,83,211,83)+arrow(264,169,211,169)+
+    tag(336,83,timer,137,2)+tag(336,169,output,137,1));
+  if (file==='sink') return figure(0,10,420,280,
+    focus(258,144,51,35)+arrow(226,78,266,140));
   if (file==='drawer') return figure(0,0,400,300,
-    rect(294,33,123,198,2)+text(351,81,phrase('예비세탁','Prewash','予洗い','预洗','預洗'),17)+
+    rect(294,33,123,198,2)+
+    text(351,81,phrase('예비세탁','Prewash','予洗い','预洗','預洗'),17)+
     text(351,131,phrase('유연제','Softener','柔軟剤','柔顺剂','柔軟精'),17)+
-    text(351,187,phrase('본세탁','Main wash','本洗い','主洗','主洗'),17,red)+focus(66,44,48,132,6));
-  if (file==='wash-panel'||file==='dryer-panel') {
-    const wash=file==='wash-panel';
-    const normal=wash?phrase('표준세탁','Normal wash','標準洗濯','标准洗','標準洗'):phrase('표준건조','Normal dry','標準乾燥','标准烘干','標準烘乾');
-    const cycle=wash?focus(18,67,40,19)+pin(34,45,2):focus(6,87,37,20)+pin(30,64,2);
-    const power=wash?pin(366,80,1):pin(367,116,1);
-    const start=wash?pin(366,133,3):pin(367,158,3);
-    return figure(5,wash?28:81,410,wash?185:120,cycle+power+start+
-      legend([[1,phrase('전원','Power','電源','电源','電源')],[2,normal],[3,phrase('시작','Start','スタート','启动','啟動')]]));
+    text(351,187,phrase('본세탁','Main wash','本洗い','主洗','主洗'),18,red)+
+    focus(66,44,48,132,8)+arrow(160,232,106,180)+
+    tag(244,241,phrase('Ⅱ 본세탁','Ⅱ Main wash','Ⅱ 本洗い','Ⅱ 主洗','Ⅱ 主洗'),149));
+  if (['wash-panel','dryer-panel','washer','dryer'].includes(file)) {
+    const wash=file==='wash-panel'||file==='washer';
+    const normal=wash ? phrase('표준세탁','Normal wash','標準洗濯','标准洗','標準洗') :
+      phrase('표준건조','Normal dry','標準乾燥','标准烘干','標準烘乾');
+    // The appliance photos and the manufacturer's diagrams use different scales.
+    // Each target is the centre of a button, except the dial which includes its radius.
+    const [frame,dial,power,start]={
+      'wash-panel': [[18,61,384,173],[116,151,43],[384,110],[384,158]],
+      'dryer-panel': [[14,92,392,115],[114,151,44],[387,126],[387,166]],
+      washer: [[6,95,408,111],[217,151,42],[375,135],[375,168]],
+      dryer: [[6,95,408,110],[222,149,39],[375,135],[378,165]],
+    }[file];
+    const [x,y,r]=dial;
+    const real=!file.endsWith('panel');
+    const [px,py]=power, [sx,sy]=start;
+    const startH=file==='wash-panel'?46:real?25:30;
+    const field=focus(x-r,y-r,r*2,r*2,r)+
+      focus(px-15,py-(real?12:15),30,real?24:30,8)+
+      focus(sx-15,sy-startH/2,30,startH,8);
+    return figure(...frame,field+
+      arrow(real?149:x,58,real?x-31:x,real?y-r+6:y-r-5)+
+      arrow(318,58,px-16,py-17)+arrow(318,242,sx-16,sy+startH/2+2)+
+      tag(310,35,phrase('전원','Power','電源','电源','電源'),155,1)+
+      tag(110,35,normal,190,2)+
+      tag(283,265,phrase('동작','Start','スタート','启动','啟動'),155,3));
   }
-  if (file==='dry-parts') return figure(58,0,304,234,
-    rect(40,206,340,30,0)+legend([[2,phrase('문','Door','ドア','机门','機門')],[3,phrase('먼지 필터','Lint filter','フィルター','绒毛滤网','棉絮濾網')]]));
-  if (file==='water-panel') return figure(4,0,412,208,
-    rect(0,0,204,20,0)+pin(284,39,1)+pin(206,101,2)+pin(309,152,3)+
-    legend([[1,phrase('정수','Filtered water','常温水','常温水','常溫水')],[2,phrase('용량','Volume','水量','水量','水量')],[3,phrase('출수','Dispense','給水','出水','出水')]]));
-  if (file==='toast-panel') return figure(77,4,266,218,
-    legend([[1,phrase('투입구','Slots','差込口','面包槽','麵包槽')],[2,phrase('레버','Lever','レバー','压杆','壓桿')],[3,phrase('굽기 조절','Browning','焼き加減','烘烤程度','烘烤程度')]]));
+  if (file==='dry-parts') return figure(50,6,316,244,
+    rect(33,222,360,31,0)+
+    focus(112,94,58,68,29)+focus(180,127,47,26,13)+
+    arrow(83,220,118,165)+arrow(295,216,229,150)+
+    tag(83,245,phrase('문','Door','ドア','机门','機門'),122)+
+    tag(271,241,phrase('먼지 필터','Lint filter','フィルター','绒毛滤网','棉絮濾網'),168));
+  if (file==='stack') return figure(67,0,115,300,
+    focus(71,5,106,20,5)+focus(71,154,106,24,5)+
+    arrow(258,60,184,19)+arrow(258,208,184,173)+
+    tag(326,63,dryer,134)+tag(326,211,washer,134));
+  if (file==='water-panel') return figure(6,49,408,206,
+    rect(0,49,202,20,0)+
+    focus(264,98,31,33,15)+focus(234,133,32,33,15)+focus(261,173,37,38,18)+
+    arrow(306,54,284,95)+arrow(173,149,229,149)+arrow(279,242,279,215)+
+    tag(301,31,phrase('정수','Filtered water','常温水','常温水','常溫水'),208,1)+
+    tag(93,149,phrase('용량','Volume','水量','水量','水量'),154,2)+
+    tag(279,265,phrase('출수','Dispense','給水','出水','出水'),168,3));
+  if (file==='water') return figure(0,0,300,300,
+    focus(181,88,51,33,8)+arrow(327,94,237,105)+
+    tag(333,69,phrase('출수구','Spout','注ぎ口','出水口','出水口'),136));
+  if (file==='toast-panel') return figure(0,34,303,248,
+    focus(82,81,163,27,12)+focus(232,121,38,30,12)+focus(226,222,32,35,10)+
+    arrow(88,54,119,79)+arrow(322,104,274,128)+arrow(315,210,263,233)+
+    tag(88,31,phrase('투입구','Bread slots','差込口','面包槽','麵包槽'),156)+
+    tag(348,81,phrase('레버','Lever','レバー','压杆','壓桿'),117)+
+    tag(338,188,phrase('굽기 조절','Browning','焼き加減','烘烤程度','烘烤程度'),147));
+  if (file==='toaster') return figure(10,0,400,300,
+    focus(41,44,332,250,24)+arrow(200,8,200,39));
+  if (file==='counter') return figure(0,10,420,280,
+    focus(55,161,99,87,12)+focus(233,96,132,137,12)+
+    arrow(106,86,106,156)+arrow(301,54,301,91)+
+    tag(106,63,toaster,148)+tag(301,32,water,151));
+  if (file==='fridge') return figure(34,0,201,300,
+    focus(39,162,95,26,8)+arrow(264,141,141,173)+
+    tag(325,122,phrase('손잡이','Handle','取っ手','门把手','門把手'),142));
+  if (file==='kitchen-1') return figure(0,10,420,280,
+    focus(16,17,118,263,12)+arrow(214,91,140,122)+tag(261,68,fridge,136));
+  if (file==='hair') return figure(0,0,330,300,
+    focus(158,130,32,34,12)+arrow(267,159,195,148)+
+    tag(325,184,phrase('조작 버튼','Controls','操作ボタン','控制按键','控制按鍵'),150));
+  if (file==='basin') return figure(0,10,420,280,
+    focus(275,135,33,46,10)+arrow(230,83,271,135));
   return '';
 }
 
@@ -89,6 +157,11 @@ const panelTerms = {
   microwave: [
     ['TIME','Time (upper dial)','時間（上）','时间（上方）','時間（上方）'],
     ['POWER','Power (lower dial)','出力（下）','功率（下方）','功率（下方）'],
+  ],
+  toaster: [
+    ['①','Bread slots','パンの差込口','面包槽','麵包槽'],
+    ['②','Lever','レバー','压杆','壓桿'],
+    ['③','Browning dial','焼き加減ダイヤル','烘烤程度旋钮','烘烤程度旋鈕'],
   ],
   water: [
     ['정수','Filtered water','常温水','常温水','常溫水'],
@@ -142,7 +215,7 @@ export function controlTerms(id, lang, phrase, esc) {
     ['전원','Power','電源','电源','電源'],
     ['동작/일시정지','Start / pause','スタート / 一時停止','启动 / 暂停','啟動 / 暫停']
   );
-  const label = phrase('버튼 이름','Control labels','ボタンとコースの対訳','按键和程序对照','按鍵和行程對照');
+  const label = id==='toaster' ? phrase('도해 번호','Diagram key','図の番号','图中编号说明','圖中編號說明') : phrase('버튼 이름','Control labels','ボタンとコースの対訳','按键和程序对照','按鍵和行程對照');
   return `<details class="manual-terms"><summary>${esc(label)}</summary><dl>${rows.map(row=>
     '<div><dt lang="'+(id==='microwave'?'en':'ko')+'">'+esc(row[0])+'</dt><dd>'+esc(phrase(...row))+'</dd></div>'
   ).join('')}</dl></details>`;

@@ -128,18 +128,24 @@ test('Wi-Fi guide uses the guest network without putting the password in FAQs or
   assert.match(ask('공유기 위치'), /러기지룸 점검구/);
 });
 
-test('localized control guides retain all four climate markers and correct microwave dials', () => {
+test('all appliance figures have localized controls and point to the relevant parts', () => {
   const devices=Object.values(guide.facilities).flatMap(f=>f.guides||[]);
   for (const [i,lang] of locales.entries()) {
     const select=(...v)=>v[i];
     for(const d of devices){
-      if(lang!=='ko' && ['wash','dry','climate','microwave','water'].includes(d.id))
+      if(lang!=='ko' && ['wash','dry','climate','microwave','water','toaster'].includes(d.id))
         assert.match(controlTerms(d.id,lang,select,String),/<dd>[^<]+<\/dd>/);
       for(const s of d.slides) {
         const art=controlFigure(s,select,String,s.caption[lang]);
-        if(s.source) assert.match(art,/class="control-art"/);
-        if(d.id==='climate') assert.match(art,/control-arrow/);
+        assert.match(art,/class="control-art"/);
+        const photo=s.image.split('/').pop().split('.')[0];
+        const count={'wash-panel':3,washer:3,'dryer-panel':3,dryer:3,'water-panel':3,'toast-panel':3,
+          dials:2,'dry-parts':2,counter:2,stack:2}[photo]||1;
+        assert.equal(art.match(/class="control-arrow"/g)?.length,count,lang+' '+photo);
+        assert.ok(s.caption[lang].trim());
+        if(i>0) assert.notEqual(s.caption[lang],s.caption.ko);
         assert.doesNotMatch(art,/undefined|NaN/);
+        if(i>0 && d.id!=='climate') assert.doesNotMatch(art,/[가-힣]/);
       }
     }
   }
