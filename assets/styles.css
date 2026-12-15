@@ -1516,13 +1516,11 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
   letter-spacing: -.055em;
   white-space: nowrap;
 }
-.hero-title .hero-mansion,
-.hero-title .hero-branch {
-  font-size: .85em;
-}
 .hero-title .hero-branch {
   display: block;
-  margin-top: .1em;
+  font-size: min(.65em, 38px);
+  letter-spacing: -.02em;
+  margin-top: .16em;
   line-height: 1.08;
 }
 .landing-hero::after {
