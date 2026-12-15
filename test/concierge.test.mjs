@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {property as guide, tours, locales} from '../assets/branch.js';
+import {guideAnswer} from '../assets/guest-answers.js';
+import {topics} from '../assets/guest-topics.js';
+import chat, {knowledge} from '../api/chat.js';
+
+const ask = (msg, lang='ko') => guideAnswer(guide, tours, lang, msg);
+
+for (const lang of locales) {
+  test('matches FAQs, itineraries and places in '+lang, () => {
+    for (const [q,a] of [...guide.stayFaqs,...guide.faqs,...guide.assistance.issues]) {
+      assert.equal(ask(q[lang],lang), a[lang]);
+    }
+    for (const course of tours.courses) {
+      const route = ask(course.name[lang],lang);
+      for (const id of course.stops) assert.ok(route.includes(tours.places.find(p=>p.id===id).name[lang]),id);
+      for (const leg of course.walks) assert.ok(route.includes(leg[lang]));
+    }
+    for (const place of [...guide.pages.nearby.places,...tours.places]) {
+      const answer=ask(place.name[lang],lang);
+      assert.ok(answer.includes(place.name[lang]),place.id);
+      assert.ok(answer.includes(place.address || guide.pages.nearby.info[place.id].address),place.id);
+    }
+  });
+  test('current branch only, localized public answers in '+lang, () => {
+    const text = knowledge(lang);
+    assert.doesNotMatch(text,/undefined|[[]object Object\]|EXTAY Dongdaemun|Q0\d\d/);
+    for(const topic of topics) assert.ok(topic.answer[lang] && text.includes(topic.answer[lang]), topic.id);
+    for(const course of tours.courses) assert.ok(text.includes(course.name[lang]));
+    for(const room of guide.roomTypes) assert.ok(text.includes(room.description[lang]));
+  });
+}
+test('card, luggage, capsule and common guest questions', () => {
+  for(const [msg,expected] of [
+    ['카드키를 잃어버렸어요',/20,000원/],['카드키가 안 나와요',/받지 못/],
+    ['카드키 반납',/반납구/],['캡슐룸 남자 가능해요?',/여성 전용/],
+    ['입실 전에 짐을 맡길 수 있나요?',/무료/],['짐 배송도 가능해요?',/배송을 맡아드리기 어렵/],
+    ['조용한 방 배정과 짐 보관',/확정.*\n.*러기지룸/],['추가 수건 있어요?',/GUESTBOX/],
+    ['심야 체크인 되나요?',/밤늦게/],['와이파이 비밀번호',/예약 메시지/],
+    ['미성년자인데 동의서가 있으면 되나요?',/성인 보호자/],['공항 픽업 가능?',/셔틀은 없습니다/],
+    ['체크인 전 택배 수령',/투숙 중에만/],['예약 취소 환불',/예약 플랫폼/],
+    ['공용주방에서 세탁할 수 있나요?',/세탁기/],['카페 추천',/청수당.*어니언/],
+    ['남산타워 주소',/N서울타워/],['추천 코스',/한옥마을/],['숙소에서 공항으로 버스',/8번 출구/],
+    ['인천공항에서 6015번',/5B-2/],['인천공항에서 6001번',/5B-4/],
+    ['김포공항에서 숙소',/공항철도/],['찾아오는 길',/충무로역 1번/],
+  ]) assert.match(ask(msg),expected,msg);
+  assert.match(ask('디럭스룸은 최대 몇 명인가요?'), /최대 4인/);
+  assert.match(ask('객실 정원'), /더블룸 · 최대 2인/);
+  assert.match(ask('얼리 체크인과 짐 보관'), /불가.*\n.*무료/);
+  assert.equal(ask(''), '');
+  assert.equal(ask('전혀 관계없는 질문'), '');
+});
+test('guide fallback when the model is not configured or offline', async t => {
+  const key=process.env.OPENAI_API_KEY;
+  delete process.env.OPENAI_API_KEY;
+  t.after(()=>{if(key)process.env.OPENAI_API_KEY=key;else delete process.env.OPENAI_API_KEY});
+  const call=async(message,language='ko')=>{
+    const res={setHeader(){},status(code){this.code=code;return this},json(data){this.data=data;return this}};
+    await chat({method:'POST',headers:{},body:{message,language}},res);
+    return res;
+  };
+  const reply=await call('남산타워');
+  assert.equal(reply.data.source,'guide');
+  assert.match(reply.data.answer,/N서울타워/);
+  assert.equal((await call('')).code,400);
+  assert.equal((await call('not a guide question')).code,503);
+  t.mock.method(globalThis,'fetch',async()=>{throw new Error('offline')});
+  process.env.OPENAI_API_KEY='mock-for-local-test';
+  assert.match((await call('카드키 분실')).data.answer,/20,000원/);
+  assert.equal((await call('Extra towels','en')).data.source,'guide');
+});
+
+test('no exposed secrets, invented room changes or results on failures', async t => {
+  const previous=process.env.OPENAI_API_KEY;
+  t.after(()=>{if(previous)process.env.OPENAI_API_KEY=previous;else delete process.env.OPENAI_API_KEY});
+  process.env.OPENAI_API_KEY='local-test-only';
+  const mock=t.mock.method(globalThis,'fetch', async()=>({ok:false}));
+  async function call(message,headers={}) {
+    const res={setHeader(){},status(code){this.code=code;return this},json(data){this.data=data;return this}};
+    await chat({method:'POST',headers,body:{message,language:'ko'}},res);
+    return res;
+  }
+  assert.equal((await call('abc',{host:'stay.test',origin:'https://example.com'})).code,403);
+  assert.equal((await call('a'.repeat(651))).code,400);
+  assert.equal(mock.mock.callCount(),0);
+  assert.match((await call('예약 날짜 변경')).data.answer,/플랫폼/);
+  mock.mock.mockImplementation(async()=>({ok:true,json:async()=>({output:[]})}));
+  assert.equal((await call('청수당')).data.source,'guide');
+  assert.equal((await call('unknown question')).code,502);
+  mock.mock.mockImplementation(async()=>({ok:true,json:async()=>({output:[{content:[{type:'output_text',text:'Sample reply'}]}]})}));
+  assert.deepEqual((await call('안녕하세요')).data,{answer:'Sample reply',source:'openai'});
+});

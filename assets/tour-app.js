@@ -16,44 +16,7 @@
 
   const phrases = (ko, en, ja, zh, tw) => ({ ko, en, ja, zh, 'zh-TW': tw });
 
-  const courses = [
-    {
-      name: phrases('한옥마을과 남산 야경','Hanok village and Namsan','韓屋村と南山の夜景','韩屋村与南山夜景','韓屋村與南山夜景'),
-      meta: phrases('남산 · 산책·전망','Namsan · Walk & views','南山 · 散策・眺望','南山 · 漫步观景','南山 · 漫步觀景'),
-      cover: 'n-seoul-tower', mode: 'walk',
-      walks: ['uphill'],
-      stops: ['hanok','n-seoul-tower'],
-
-
-
-
-    },
-    {
-      name: phrases('성곽길 따라 대학로까지','City wall to Daehangno','城郭沿いに大学路へ','沿城墙走到大学路','沿城牆走到大學路'),
-      meta: phrases('낙산 · 대중교통·도보','Naksan · Transit & walk','駱山 · 公共交通・徒歩','骆山 · 公交及步行','駱山 · 大眾運輸及步行'),
-      cover: 'naksan', mode: 'transit',
-      walks: [22, 4, 14],
-      stops: ['wall-museum', 'naksan', 'ihwa', 'daehangno'],
-    },
-    {
-      name: phrases('시장 골목부터 DDP까지','Market lanes to DDP','市場からDDPへ','从市场到DDP','從市場到DDP'),
-      meta: phrases('을지로 · 도보','Euljiro · Walk','乙支路 · 徒歩','乙支路 · 步行','乙支路 · 步行'),
-      cover: 'gwangjang', mode: 'walk',
-      walks: [12, 22],
-      stops: ['jungbu','gwangjang','ddp'],
-
-
-
-
-    },
-    {
-      name: phrases('창덕궁과 한옥 골목','Changdeokgung and hanok lanes','昌徳宮と韓屋の路地','昌德宫与韩屋小巷','昌德宮與韓屋巷弄'),
-      meta: phrases('종로 · 대중교통·도보','Jongno · Transit & walk','鐘路 · 公共交通・徒歩','钟路 · 公交及步行','鐘路 · 大眾運輸及步行'),
-      cover: 'changdeokgung', mode: 'transit',
-      walks: [10, 5, 5],
-      stops: ['changdeokgung', 'seosulla', 'ikseon', 'insadong'],
-    },
-  ];
+  const courses = DATA.courses;
   const placesById = new Map(DATA.places.map(place => [place.id, place]));
   const local = (...values) => t(phrases(...values));
   let courseCardTop = 0;
@@ -112,6 +75,7 @@
         </dl>
         ${link(place.google,local('구글 지도','Google Maps','Googleマップ','谷歌地图','Google 地圖'))}
         ${link(place.official,local('공식 소개 보기','Official information','公式案内を見る','查看官方介绍','查看官方介紹'))}
+        ${place.creditUrl ? link(place.creditUrl, local('사진 출처','Photo credit','写真の出典','图片来源','圖片來源')+' · '+place.credit) : ''}
       </details>
     </article>`;
   }
@@ -191,9 +155,6 @@
     const map = local('지도','Map','地図','地图','地圖');
     const close = local('코스 다시 고르기','Choose again','コースを選び直す','重选路线','重選路線');
     const enlarge = local('코스 사진 확대','Enlarge course photo','コース写真を拡大','放大路线照片','放大路線照片');
-    const walk = m => m === 'uphill'
-      ? local('도보 약 52분 · 오르막 구간, 순환버스 이용 가능','52 min uphill on foot · Shuttle bus available','徒歩約52分の上り坂 · 循環バスも利用可能','上坡步行约52分钟 · 可乘循环巴士','上坡步行約52分鐘 · 可搭循環巴士')
-      : local(`도보 약 ${m}분`,`Walk ${m} min`,`徒歩約${m}分`,`步行约${m}分钟`,`步行約${m}分鐘`);
     const stops = course.stops.map((id, i) => {
       const place = placesById.get(id);
       const name = esc(t(place.name));
@@ -201,7 +162,7 @@
       return `<li><a href="${esc(place.naver)}" target="_blank" rel="noopener noreferrer" aria-label="${name} · ${map}">
         <span class="course-sequence" aria-hidden="true">${i+1}</span><span>${name}</span>
         <span class="course-map-label"><span class="mi" aria-hidden="true">location_on</span>${map}</span></a>
-        ${leg ? `<span class="course-leg">${walk(leg)}</span>` : ''}</li>`;
+        ${leg ? `<span class="course-leg">${esc(t(leg))}</span>` : ''}</li>`;
     }).join('');
     detail.innerHTML = `<header><h3 tabindex="-1">${esc(t(course.name))}</h3>
       <button type="button" class="course-close"><span aria-hidden="true">↑</span>${close}</button></header>

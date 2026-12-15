@@ -1,3 +1,4 @@
+import {guideAnswer} from './guest-answers.js';
 (()=>{
 'use strict';
 const D = window.EXTAY_CHUNGMURO_DATA;
@@ -333,20 +334,6 @@ function placeMedia(place, loading = 'lazy') {
   return `<img src="${esc(place.image)}" alt="${esc(t(place.name))}" loading="${loading}" decoding="async">`;
 }
 
-function renderPhotoSources() {
-  const heading = phrase('사진 출처', 'Photo credits', '写真の出典', '图片来源', '圖片來源');
-  const sources = {restaurants:D.pages.nearby.places, tours:window.EXTAY_CHUNGMURO_TOURS.places};
-  for (const [screen, places] of Object.entries(sources)) {
-    const details = $('.photo-credits', screens.get(screen));
-    const credits = places.filter(place => place.creditUrl);
-    details.hidden = !credits.length;
-    $('summary', details).textContent = heading;
-    $('ul', details).innerHTML = credits.map(place =>
-      `<li><a href="${esc(place.creditUrl)}" rel="noopener noreferrer" target="_blank">${esc(t(place.name))} · ${esc(place.credit)}</a></li>`
-    ).join('');
-  }
-}
-
 function renderEditorial() {
   $('#homeEditorialTitle').textContent = t(D.editorial.headline);
   $('#homeEditorialIntro').textContent = t(D.editorial.intro);
@@ -376,7 +363,7 @@ $('#homeNearby').innerHTML = picks.map(place =>
   esc(t(place.text)) + '</p><span class="mi">arrow_forward</span></span></button>'
 ).join('');
 renderFaq();
-renderPhotoSources();
+
 }
 
 function renderFaq() {
@@ -954,6 +941,7 @@ function restaurantDetails(place) {
         <div><dt>${esc(hours)}</dt><dd>${info.hours ? esc(t(info.hours)) : ''}<small>${esc(t(nearby.hoursNote))}</small></dd></div>
       </dl>
       ${link(place.google,c().googleMap)}${link(info.source,source)}
+      ${place.creditUrl ? link(place.creditUrl, phrase('사진 출처','Photo credit','写真の出典','图片来源','圖片來源')+' · '+place.credit) : ''}
     </details>
   </article>`;
 }
@@ -1488,37 +1476,6 @@ function closeMenu() {
   $('#menuTop').setAttribute('aria-expanded', 'false');
 }
 function openChat(){dismissChatGreeting();const panel=$('#chatPanel');if(!panel.classList.contains('open'))chatReturnFocus=document.activeElement;panel.inert=false;panel.classList.add('open');$('#chatBackdrop').classList.add('open');$('#openChatFab').setAttribute('aria-expanded','true');setTimeout(()=>{if(panel.classList.contains('open'))$('#chatInput').focus()},80)}function closeChat(){const panel=$('#chatPanel');if(!panel.classList.contains('open'))return;panel.classList.remove('open');panel.inert=true;$('#chatBackdrop').classList.remove('open');$('#openChatFab').setAttribute('aria-expanded','false');if(chatReturnFocus?.isConnected)chatReturnFocus.focus();chatReturnFocus=null;}
-function answer(q){const s=q.toLowerCase();
-if(/수건|타월|타올|towel|タオル|毛巾/.test(s))return t(D.towelGuide);
-if(/호스트|연락|contact|host|連絡|联系|聯絡/.test(s))return t(D.stayFaqs.at(-1)[1]);
-if(/얼리|레이트|일찍|early|late check|早め|提前|延迟|延遲/.test(s))return t(D.assistance.issues.at(-1)[1]);
-if(/카드키|분실|lost.*key|key.*lost|紛失|遗失|遺失/.test(s))return t(D.assistance.issues.at(-2)[1]);
-if(/욕실|화장실|샤워|shower|bath|toilet|シャワー|浴室|淋浴/.test(s))return t(D.faqs[1][1]);
-if(/캡슐|여성|capsule|カプセル|胶囊|膠囊/.test(s))return t(D.faqs[0][1]);
-if(/공항|인천|김포|6015|6001|airport|icn|gmp|機場|机场|空港/.test(s)){
-  const airport=/김포|gimpo|gmp|金浦/.test(s)?1:0;
-  const outbound=/숙소에서|공항으로|to (the )?airport|空港へ|去机场|去機場/.test(s);
-  const {routes}=outbound?D.pages.departure.groups[airport]:D.pages.transport.sections[airport];
-  if(/6015|6001/.test(s)&&!outbound){const line=routes.find(r=>r.mode==='bus'&&s.includes(t(r.title)));if(line)return t(line.text)}
-  const mode=/택시|taxi|タクシー|出租车|計程車/.test(s)?'taxi':/버스|6015|6001|bus|バス|巴士/.test(s)?'bus':'rail';
-  return routes.filter(r=>r.mode===mode).map(r=>t(r.text)).join(' ') || t(routes[0].text);
-}
-if(/맛집|식당|카페|food|cafe|restaurant|グルメ|美食/.test(s))return D.pages.nearby.places.slice(0,3).map(p=>t(p.name)+' · '+t(p.walk)).join(' / ');
-if(/에어컨|난방|냉방|heating|air.?con|空調|空调|冷暖/.test(s))return t(D.facilities.climate.steps).join(' ');
-if(/주방|전자레인지|냉장고|kitchen|fridge|kettle|microwave|キッチン|厨房|廚房/.test(s))return t(D.facilities.kitchen.steps).join(' ');
-if(/엘리베이터|계단|lift|stairs|elevator|エレベーター|电梯|電梯/.test(s))return t(D.faqs[3][1]);
-if(/짐|캐리어|보관|luggage|baggage|bag storage|荷物|行李/.test(s))return t(D.luggage.value);
-if(/주차|parking|駐車|停车|停車/.test(s))return t(D.parking.onSite)+' '+t(D.parking.intro);
-if(/규칙|rule|quiet|ルール|规则|規則/.test(s))return t(D.pages.rules.sections[0].steps).join(' ');
-if(/wifi|wi.fi|와이파이|와이 파이|ネット|网络|網路|網絡/.test(s))return t(D.pages.wifi.summary);
-if(/체크인|check.?in|입실|入住|チェックイン/.test(s))return /시간|몇 시|何時|when|time|几[点时]|幾點/.test(s)?t(D.faqs[5][1]):t(D.pages.checkin.summary);
-if(/체크아웃|check.?out|퇴실|退房|チェックアウト/.test(s))return t(D.essentials[1].display)+' · '+t(D.pages.checkout.sections[0].steps).join(' ');
-if(/주소|위치|교통|충무로|어떻게 가|찾아오|station|address|directions|location|how to get|交通|アクセス|住所|最寄り駅|行き方|地址|位置|怎么走|怎麼走|車站|车站|忠武路/.test(s))return t(D.pages.transport.summary);
-if(/세탁|건조|laundry|washer|洗濯|洗衣/.test(s))return t(D.pages.laundry.summary);
-if(/쓰레기|분리수거|trash|waste|ごみ|垃圾/.test(s))return t(D.pages.trash.summary);
-if(/예약|가격|요금|book|rate|price|予約|预订|預訂/.test(s))return t(D.faqs.at(-1)[1]);
-return t(D.ui.noAnswer);
-}
 document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){
   if (go.matches('a[href]')) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1679,12 +1636,12 @@ async function ask(question) {
   log.scrollTop = log.scrollHeight;
   $('#chatInput').value = '';
   button.disabled = true;
-  let result = answer(message);
+  let result = guideAnswer(D, window.EXTAY_CHUNGMURO_TOURS, lang, message) || t(D.ui.noAnswer);
   try {
-    const api = window.EXTAY_CHAT_ENABLED && await fetch('/api/chat', {
+    const api = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, language: lang, history: chatHistory }),
+      body: JSON.stringify({ message, language: lang, history: window.EXTAY_CHAT_ENABLED ? chatHistory : [] }),
       signal: AbortSignal.timeout(14_000),
     });
     if (api?.ok) {

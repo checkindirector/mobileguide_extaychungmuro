@@ -13,7 +13,7 @@ import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses} from '.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
-const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/guest-answers.js','assets/guest-topics.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
 const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
@@ -87,6 +87,12 @@ function checkData(value) {
   Object.values(value).forEach(checkData);
 }
 checkData([property,destinations]);
+assert.equal(destinations.courses.length, 4);
+const stopIds = new Set(destinations.places.map(p => p.id));
+for (const course of destinations.courses) {
+  assert(stopIds.has(course.cover) && course.stops.every(id => stopIds.has(id)), course.name.ko);
+  assert.equal(course.walks.length, course.stops.length - 1, course.name.ko);
+}
 assert.equal(new Set(destinations.places.map(p=>p.id)).size,21);
 for(const p of destinations.places) {
   assert(p.area && p.address && p.point && p.official && p.naver && p.google,p.id);

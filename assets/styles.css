@@ -1534,15 +1534,7 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .hero-photo-primary { background-position: 53% center; }
 .hero-photo-secondary { background-position: 55% center; }
 .hero-photo-tertiary { background-position: 53% center; }
-.photo-credits {
-  margin: 20px 0 0;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--secondary);
-}
-.photo-credits summary { padding: 14px 0; cursor: pointer; }
-.photo-credits ul { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
-.photo-credits a { display: block; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.place-details a { overflow-wrap:anywhere; }
 .route-sources { display: flex; flex-wrap: wrap; gap: 7px; }
 .route-sources .transport-source-link { margin: 6px 0 0; }
 .wifi-network-card .wifi-access-label { grid-column: 2 / -1; }
