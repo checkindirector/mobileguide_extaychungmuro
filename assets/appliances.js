@@ -21,7 +21,7 @@ export const devices = {
     ],
     steps: [
       ['객실 리모컨을 벽걸이 에어컨 쪽으로 향하고 전원을 켜세요.','Point the room remote at the wall unit and press power.','リモコンを壁掛けエアコンに向け、電源を入れます。','将遥控器对准壁挂空调，按电源键。','將遙控器對準壁掛式空調，按電源鍵。'],
-      ['모드 버튼으로 냉방이나 난방을 선택한 뒤 온도와 풍량을 조절하세요.','Press 모드 (Mode) to select cooling or heating, then adjust 온도 (temperature) and 풍량 (fan).','モード（모드）で冷房か暖房を選び、温度（온도）と風量（풍량）を調節します。','用模式键（모드）选择制冷或制热，再调节温度（온도）和风量（풍량）。','用模式鍵（모드）選擇冷房或暖房，再調整溫度（온도）和風量（풍량）。'],
+      ['모드 버튼으로 냉방이나 난방을 선택한 뒤 온도와 풍량을 조절하세요.','Press Mode to select cooling or heating, then adjust the temperature and fan speed.','モードで冷房か暖房を選び、温度と風量を調節します。','用模式键选择制冷或制热，再调节温度和风量。','用模式鍵選擇冷房或暖房，再調整溫度和風量。'],
       ['체크아웃할 때 전원을 꺼 주세요.','Switch it off at check-out.','チェックアウト時は電源を切ってください。','退房时请关闭空调。','退房時請關閉空調。'],
     ],
   },
@@ -60,7 +60,7 @@ export const devices = {
     ],
     steps: [
       ["주방 창가 정수기의 출수구 아래에 컵을 놓으세요.","Place your cup under the spout by the kitchen window.","キッチンの窓際にある浄水器の注ぎ口の下にカップを置きます。","把杯子放在厨房窗边饮水机的出水口下方。","把杯子放在廚房窗邊飲水機的出水口下方。"],
-      ["정수를 선택하고 컵 크기에 맞게 용량을 확인한 뒤 출수 버튼을 누르세요.","Select 정수 (filtered water), choose a volume that fits your cup, then press the dispense button.","常温水（정수）を選び、カップに合わせて水量を選んでから給水ボタンを押します。","选常温水（정수），根据杯子大小选择水量，再按出水键。","選常溫水（정수），依杯子大小選擇水量，再按出水鍵。"],
+      ["정수를 선택하고 컵 크기에 맞게 용량을 확인한 뒤 출수 버튼을 누르세요.","Select filtered water, choose a volume that fits your cup, then press the dispense button.","常温水を選び、カップに合わせて水量を選んでから給水ボタンを押します。","选常温水，根据杯子大小选择水量，再按出水键。","選常溫水，依杯子大小選擇水量，再按出水鍵。"],
     ],
   },
   fridge: {
@@ -85,7 +85,7 @@ export const devices = {
     steps: [
       ['주머니를 비우고 아래쪽 세탁기에 옷을 넣은 뒤 문을 닫으세요.','Empty pockets, load the lower washer and close the door.','ポケットを空にして下段の洗濯機に衣類を入れ、扉を閉めます。','清空口袋，将衣物放入下方洗衣机，关好门。','清空口袋，將衣物放入下方洗衣機，關好門。'],
       ['세탁기 왼쪽 서랍의 본세탁 칸(Ⅱ)에 드럼용 세제를 제품 표시량에 맞춰 넣으세요.','Add front-loader detergent to compartment Ⅱ in the left drawer. Follow the dosage on the package.','左の引き出しのⅡに、ドラム式用洗剤を容器の表示量に従って入れます。','按包装说明将滚筒专用洗涤剂放入左侧抽屉的Ⅱ格。','依包裝說明將滾筒專用洗劑放入左側抽屜的Ⅱ格。'],
-      ['전원을 켜고 다이얼로 표준세탁 등 옷에 맞는 코스를 선택한 뒤 동작/일시정지 버튼을 누르세요.','Press 전원 (Power). Turn the dial to 표준세탁 (Normal) or a suitable cycle and press ▶Ⅱ.','電源（전원）を入れ、標準（표준세탁）など衣類に合うコースを選び、▶Ⅱを押します。','按电源键（전원），旋转选择标准洗（표준세탁）等合适的程序，按 ▶Ⅱ。','按電源鍵（전원），旋轉選擇標準洗（표준세탁）等合適的行程，按 ▶Ⅱ。'],
+      ['전원을 켜고 다이얼로 표준세탁 등 옷에 맞는 코스를 선택한 뒤 동작/일시정지 버튼을 누르세요.','Press Power. Turn the dial to Normal wash or a suitable cycle and press ▶Ⅱ.','電源を入れ、標準など衣類に合うコースを選び、▶Ⅱを押します。','按电源键，旋转选择标准洗等合适的程序，按 ▶Ⅱ。','按電源鍵，旋轉選擇標準洗等合適的行程，按 ▶Ⅱ。'],
     ],
   },
   dry: {
@@ -98,7 +98,7 @@ export const devices = {
     ],
     steps: [
       ['세탁 표시를 확인하고 건조기 사용이 가능한 옷만 위쪽 건조기에 넣으세요.','Check care labels. Put only tumble-dryable items in the upper dryer.','洗濯表示を確認し、乾燥機対応の衣類だけを上段に入れます。','查看洗标，仅将允许滚筒烘干的衣物放入上方烘干机。','查看洗標，僅將可滾筒烘乾的衣物放入上方烘乾機。'],
-      ['문을 닫고 전원을 켜세요. 표준건조 등 옷에 맞는 코스를 선택하고 동작/일시정지 버튼을 누르세요.','Close the door and press 전원 (Power). Select 표준건조 (Normal) or a suitable cycle and press ▶Ⅱ.','扉を閉めて電源（전원）を入れ、標準（표준건조）など適切なコースを選び、▶Ⅱを押します。','关门后按电源键（전원），选择标准烘干（표준건조）等合适程序，再按 ▶Ⅱ。','關門後按電源鍵（전원），選擇標準烘乾（표준건조）等合適行程，再按 ▶Ⅱ。'],
+      ['문을 닫고 전원을 켜세요. 표준건조 등 옷에 맞는 코스를 선택하고 동작/일시정지 버튼을 누르세요.','Close the door and press Power. Select Normal dry or a suitable cycle and press ▶Ⅱ.','扉を閉めて電源を入れ、標準など適切なコースを選び、▶Ⅱを押します。','关门后按电源键，选择标准烘干等合适程序，再按 ▶Ⅱ。','關門後按電源鍵，選擇標準烘乾等合適行程，再按 ▶Ⅱ。'],
       ['건조가 끝나면 다음 분을 위해 세탁물을 바로 꺼내 주세요.','Collect your laundry promptly when the cycle ends.','終了後は次の方のために衣類をすぐに取り出してください。','结束后请及时取走衣物。','結束後請及時取走衣物。'],
     ],
   },

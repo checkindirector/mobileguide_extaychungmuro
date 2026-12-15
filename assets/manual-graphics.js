@@ -20,12 +20,88 @@ export function controlFigure(slide, phrase, esc, title) {
       <img alt="${esc(title)}" src="${esc(slide.image)}" draggable="false" decoding="async"
         style="left:${100*x/420}%;top:${100*y/300}%;width:${100*w/420}%;height:${100*h/300}%">
       <svg viewBox="0 0 420 300" focusable="false">${overlay}</svg></span>`;
+  const locale = phrase('ko','en','ja','zh','zh-TW');
+  const translated = locale!=='ko';
+  const compact = (x,y,word,width,size,ink='#242423')=>{
+    const units=Array.from(word).reduce((sum,c)=>sum+(c.charCodeAt(0)<128?0.57:1),0);
+    return text(x,y,word,Math.min(size,Math.max(6,width/units)).toFixed(1),ink);
+  };
+  // Localized faceplates are rendered as SVG text at the original
+  // control positions. The physical appliance photos stay available to match.
+  function remoteFace() {
+    const cool=phrase('냉방','Cool','冷房','制冷','冷房');
+    const options=phrase('부가기능','Options','設定','选项','選項');
+    const ok=phrase('확인','OK','決定','确认','確認');
+    return rect(77,62,78,28,0,'#050505')+text(116,81,cool,15,'white')+
+      rect(104,128,26,27,13,'white','#333',1)+compact(117,145,mode,23,10)+
+      rect(134,149,24,21,10)+compact(146,162,phrase('무풍','WindFree','無風','无风','無風'),23,10)+
+      rect(91,210,51,21,2)+compact(116,219,options,48,10)+text(116,229,ok,9)+
+      rect(77,261,80,15,0)+
+      compact(97,272,phrase('온도','Temp','温度','温度','溫度'),37,11)+
+      compact(136,272,phrase('풍량','Fan','風量','风量','風量'),37,11);
+  }
+
+  function laundryFace(wash){
+    const terms = panelTerms[wash?'wash':'dry'].map(row=>phrase(...row));
+    const bg=wash?'#fdfdfc':'#30302e', ink=wash?'#30302e':'#fff';
+    const y=wash?81:91;
+    const cx=wash?116:98, cy=wash?151:148, radius=wash?40:34;
+    // Reveal only the original selector knob through the circular cutout.
+    const mask = '<path fill-rule="evenodd" fill="'+bg+'" d="M11 '+y+'H411V216H11Z M'+
+      `${cx-radius} ${cy}a${radius} ${radius} 0 1 0 ${radius*2} 0a${radius} ${radius} 0 1 0 -${radius*2} 0Z"/>`;
+    const extra=wash ? '' : terms.slice(17,20).map((word,i)=>
+      compact(246+i*46,110,word,43,8.5,ink)).join('');
+    const display=rect(226,97,137,70,6,wash?'#eeeae5':'#151514')+extra+
+      text(296,135,'–:––',22,ink)+
+      compact(297,154,phrase('남은 시간','Time remaining','残り時間','剩余时间','剩餘時間'),111,11,ink);
+    const start=rect(369,wash?95:111,30,30,6,bg)+
+      '<g transform="translate('+(wash?384:387)+' '+(wash?110:126)+')" stroke="'+ink+'" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-4 -7 A8 8 0 1 0 4 -7 M0 -10V-1"/></g>'+
+      '<path fill="'+ink+'" d="M-8 -6l8 6 -8 6Z M3 -6h3v12h-3Z" transform="translate('+(wash?384:387)+' '+(wash?158:166)+')"/>';
+    const slots=terms.slice(0,12);
+    const lines=slots.map((word,i)=>{
+      const x=i<6?(wash?41:36):(wash?194:183), top=wash?101:106, gap=wash?20:18;
+      const primary=i===0;
+      const label=word.split(/\s*\/\s*/);
+      const baseline=top+(i%6)*gap;
+      const color=primary?(wash?red:'#ffc6b5'):ink, width=i<6?(wash?54:48):(wash?62:74);
+      if (label.length===2 && word.length>10) return compact(x,baseline-5,label[0],width,9,color)+compact(x,baseline+4,label[1],width,9,color);
+      return compact(x,baseline,word,width,10.5,color);
+    }).join('');
+    const buttons = wash ? [
+      phrase('물온도','Temp','水温','水温','水溫'),phrase('헹굼','Rinse','すすぎ','漂洗','漂洗'),phrase('예약','Delay','予約','预约','預約')
+    ]:[
+      phrase('시간','Time','時間','时间','時間'),phrase('건조','Level','乾燥度','程度','程度'),
+      phrase('다림질','Iron','アイロン','熨烫','熨燙'),phrase('구김방지','Crease','しわ防止','防皱','防皺'),phrase('알림','Sound','通知音','提示音','提示音')
+    ];
+    const options=buttons.map((word,i)=>{
+      const width=wash?42:27, x=(wash?233:225)+i*width;
+      return rect(x,174,width-2,21,3,bg,wash?'#a09e99':'#777',.8)+compact(x+(width-2)/2,188,word,width-5,10,ink);
+    }).join('');
+    return rect(10,58,402,23,0)+rect(9,216,402,23,0)+mask+lines+display+options+start;
+  }
+
+  function dispenserFace(){
+    const hot=phrase('온수','Hot','温水','热水','熱水'),filtered=phrase('정수','Water','常温','常温','常溫'),cold=phrase('냉수','Cold','冷水','冷水','冷水');
+    const names=[
+      [249,121,hot],[279,121,filtered],[310,121,cold],
+      [250,160,phrase('용량','Vol.','水量','水量','水量')],
+      [310,160,phrase('연속','Flow','連続','连续','連續')]
+    ];
+    const key=(x,y,s)=>'<circle cx="'+x+'" cy="'+(y-10)+'" r="12" fill="#ffffff" stroke="#888" stroke-width="1.5"/>'+compact(x,y-7,s,22,9);
+    return '<circle fill="#f1f0ee" cx="279" cy="147" r="81"/>'+
+      names.map(row=>key(...row)).join('')+
+      text(250,177,'mL',8,'#62605e')+
+      [1000,500,120].map((v,i)=>text(222,118+i*9,String(v),7)).join('')+
+      [85,75,40].map((v,i)=>text(228,90+i*9,v+'°',7)).join('')+
+      '<path fill="#434343" d="M279 181Q291 196 279 201Q267 196 279 181Z"/>';
+  }
+
   const mode=phrase('모드','Mode','モード','模式','模式');
   const temp=phrase('온도','Temperature','温度','温度','溫度');
   const fan=phrase('풍량','Fan speed','風量','风量','風量');
   if (file.startsWith('remote-')) {
     const n=Number(file.at(-1));
-    const key=['모드','온도','풍량'][n];
+    const key=[mode,phrase('온도','Temp','温度','温度','溫度'),phrase('풍량','Fan','風量','风量','風量')][n];
     const name=[mode,temp,fan][n];
     const detail=[
       phrase('냉방 / 난방','Cool / Heat','冷房 / 暖房','制冷 / 制热','冷房 / 暖房'),
@@ -34,13 +110,14 @@ export function controlFigure(slide, phrase, esc, title) {
     ][n];
     const cx = [117,96,137][n], cy = n===0 ? 141 : 254;
     const mark = rect(cx-24,cy-18,48,36,12,'white','white',9)+
-      rect(cx-24,cy-18,48,36,12,'white',red,5)+text(cx,cy+6,key,16,red,800)+
+      rect(cx-24,cy-18,48,36,12,'white',red,5)+compact(cx,cy+5,key,40,16,red)+
       (n===0?arrow(218,142,146,142):arrow(218,191,cx+27,cy-15));
     const center=n===0?142:169;
     return figure(65,10,102,280,
-      mark+rect(219,center-71,176,142,18,'#fff7f4',red,2.5)+
-      text(307,center-31,key,30,red,800)+
-      text(307,center+7,name===key?['MODE','TEMP','FAN'][n]:name,22)+
+      (translated?remoteFace():'')+mark+rect(219,center-71,176,142,18,'#fff7f4',red,2.5)+
+      (translated ? compact(307,center-21,name,154,25,red)+
+        text(307,center+10,n===0?phrase('선택','Select','選択','选择','選擇'):phrase('조절','Adjust','調節','调节','調整'),17) :
+        text(307,center-31,key,30,red,800)+text(307,center+7,['MODE','TEMP','FAN'][n],22))+
       text(307,center+44,detail,17,'#434343',600));
   }
   if (file==='air') return figure(18,0,384,300,
@@ -82,7 +159,7 @@ export function controlFigure(slide, phrase, esc, title) {
     // Each target is the centre of a button, except the dial which includes its radius.
     const [frame,dial,power,start]={
       'wash-panel': [[18,61,384,173],[116,151,43],[384,110],[384,158]],
-      'dryer-panel': [[14,92,392,115],[114,151,44],[387,126],[387,166]],
+      'dryer-panel': [[14,92,392,115],[100,148,36],[387,126],[387,166]],
       washer: [[6,95,408,111],[217,151,42],[375,135],[375,168]],
       dryer: [[6,95,408,110],[222,149,39],[375,135],[378,165]],
     }[file];
@@ -93,9 +170,11 @@ export function controlFigure(slide, phrase, esc, title) {
     const field=focus(x-r,y-r,r*2,r*2,r)+
       focus(px-15,py-(real?12:15),30,real?24:30,8)+
       focus(sx-15,sy-startH/2,30,startH,8);
-    return figure(...frame,field+
+    return figure(...frame,(translated&&!real?laundryFace(wash):'')+field+
       arrow(real?149:x,58,real?x-31:x,real?y-r+6:y-r-5)+
-      arrow(318,58,px-16,py-17)+arrow(318,242,sx-16,sy+startH/2+2)+
+      (translated&&!real ?
+        arrow(366,58,px,py-20)+arrow(348,242,sx,sy+startH/2+5) :
+        arrow(318,58,px-16,py-17)+arrow(318,242,sx-16,sy+startH/2+2))+
       tag(310,35,phrase('전원','Power','電源','电源','電源'),155,1)+
       tag(110,35,normal,190,2)+
       tag(283,265,phrase('동작','Start','スタート','启动','啟動'),155,3));
@@ -111,7 +190,7 @@ export function controlFigure(slide, phrase, esc, title) {
     arrow(258,60,184,19)+arrow(258,208,184,173)+
     tag(326,63,dryer,134)+tag(326,211,washer,134));
   if (file==='water-panel') return figure(6,49,408,206,
-    rect(0,49,202,20,0)+
+    rect(0,49,202,20,0)+(translated?dispenserFace():'')+
     focus(264,98,31,33,15)+focus(234,133,32,33,15)+focus(261,173,37,38,18)+
     arrow(306,54,284,95)+arrow(173,149,229,149)+arrow(279,242,279,215)+
     tag(301,31,phrase('정수','Filtered water','常温水','常温水','常溫水'),208,1)+
@@ -162,6 +241,8 @@ const panelTerms = {
     ['①','Bread slots','パンの差込口','面包槽','麵包槽'],
     ['②','Lever','レバー','压杆','壓桿'],
     ['③','Browning dial','焼き加減ダイヤル','烘烤程度旋钮','烘烤程度旋鈕'],
+    ['④','Crumb tray','パンくずトレイ','面包屑托盘','集屑盤'],
+    ['⑦','Countdown gauge','残り時間の目盛り','倒计时表','倒數計時表'],
   ],
   water: [
     ['정수','Filtered water','常温水','常温水','常溫水'],
@@ -205,6 +286,10 @@ const panelTerms = {
     ['시간설정','Set time','時間設定','设置时间','設定時間'],
     ['구김방지','Wrinkle prevention','しわ防止','防皱','防皺'],
     ['다림질알림','Ironing alert','アイロン通知','熨烫提醒','熨燙提醒'],
+    ['알림음','Sound','通知音','提示音','提示音'],
+    ['우리집코스','My cycle','お気に入り','常用程序','常用行程'],
+    ['드럼라이트','Drum light','庫内灯','筒灯','筒燈'],
+    ['스마트컨트롤','Smart control','スマート操作','智能控制','智慧控制'],
   ],
 };
 

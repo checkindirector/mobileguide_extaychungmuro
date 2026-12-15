@@ -2857,3 +2857,18 @@ body.is-tours .app { overflow:clip; }
 }
 .image-lightbox-meta .image-lightbox-prev {grid-column:1;justify-self:start}
 .image-lightbox-meta .image-lightbox-next {grid-column:3;justify-self:end}
+
+.manual-reading { margin:18px 0 0; }
+.manual-reading .manual-pdf {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:52px; border-radius:11px; padding:12px 15px;
+  background:#30302e; color:#fff; font-size:16px; font-weight:750; line-height:1.4;
+  text-decoration:none; overflow-wrap:anywhere;
+}
+.manual-pdf span + span { color:#fdede3; font-size:13px; white-space:nowrap; }
+.manual-notes { margin:10px 0; color:#30302e; padding:0 14px; border:1px solid #e4e1dc; border-radius:10px; }
+.manual-notes summary,.manual-source summary { cursor:pointer; padding:14px 0; font-size:15px; font-weight:750; }
+.manual-notes p { margin:0; padding:12px 0 14px; border-top:1px solid #e4e1dc; font-size:15px; line-height:1.65; overflow-wrap:anywhere; }
+.manual-source summary { font-size:13px; }
+.manual-source a { padding-block:6px; overflow-wrap:anywhere; }
+.manual-reading :is(summary,a):focus-visible { outline:2px solid #d94b00; outline-offset:2px; }

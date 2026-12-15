@@ -1,4 +1,4 @@
-const key = 'extay-chungmuro-v32';
+const key = 'extay-chungmuro-v33';
 const shell = [
   '/', '/assets/styles.css', '/assets/app.js', '/assets/manual-graphics.js', '/assets/guest-answers.js', '/assets/guest-topics.js', '/assets/guide-data.js', '/assets/tour-app.js',
   '/assets/images/facility-drawings.svg?v=3',
@@ -24,6 +24,8 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode !== 'navigate' && !url.pathname.startsWith('/assets/')) return;
 
+  // Opening a guide PDF in a new tab must never replace the offline homepage.
+  if (url.pathname.startsWith('/assets/manuals/')) return;
   const offlineKey = request.mode === 'navigate' ? '/' : request;
   event.respondWith((async () => {
     const cache = await caches.open(key);

@@ -1,5 +1,6 @@
 import {property,tours as destinations,locales} from '../assets/branch.js';
 import {airportLabels} from '../assets/airport.js';
+import {operatingNotes} from '../assets/operating-notes.js';
 import {applianceLabels, devices} from '../assets/appliances.js';
 import assert from 'node:assert/strict';
 import {access, cp, mkdir, readFile, writeFile} from 'node:fs/promises';
@@ -13,7 +14,7 @@ import {guestUI, stayFaqContent, checkinLabels, checkoutLabels, courses} from '.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = resolve(root,'dist');
-const files = ['assets/images','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/manual-graphics.js','assets/guest-answers.js','assets/guest-topics.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
+const files = ['assets/images','assets/manuals','assets/font','assets/icons','assets/favicon.svg','assets/app.js','assets/manual-graphics.js','assets/guest-answers.js','assets/guest-topics.js','assets/tour-app.js','assets/styles.css','manifest.webmanifest','sw.js','robots.txt','sitemap.xml'];
 const verifyLocales = list => {
   assert.equal(list.length,languages.length);
   assert(list.every(value => typeof value === 'string' && value.trim()));
@@ -23,7 +24,9 @@ for (const [name, href, logo] of booking) {
   await access(resolve(root, 'assets/images/platforms',logo));
 }
 for (const value of [...Object.values(ui), ...Object.values(roomLabels), ...Object.values(applianceLabels), ...Object.values(guestUI), ...checkinLabels, ...checkoutLabels]) verifyLocales(value);
-for (const device of Object.values(devices)) {
+for (const [id, device] of Object.entries(devices)) {
+  operatingNotes[id].forEach(verifyLocales);
+  for (const locale of locales) await access(resolve(root,`assets/manuals/${locale}/${id}.pdf`));
   verifyLocales(device.title);
   if (device.quick) verifyLocales(device.quick);
   if (device.note) verifyLocales(device.note);

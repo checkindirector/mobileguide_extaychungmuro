@@ -135,6 +135,11 @@ test('all appliance figures have localized controls and point to the relevant pa
     for(const d of devices){
       if(lang!=='ko' && ['wash','dry','climate','microwave','water','toaster'].includes(d.id))
         assert.match(controlTerms(d.id,lang,select,String),/<dd>[^<]+<\/dd>/);
+      assert.ok(d.notes[lang].length>=2);
+      for(const line of [...d.steps[lang], ...d.notes[lang]]) {
+        assert.ok(line?.trim());
+        if(i>0) assert.doesNotMatch(line,/[가-힣]/);
+      }
       for(const s of d.slides) {
         const art=controlFigure(s,select,String,s.caption[lang]);
         assert.match(art,/class="control-art"/);
@@ -145,7 +150,7 @@ test('all appliance figures have localized controls and point to the relevant pa
         assert.ok(s.caption[lang].trim());
         if(i>0) assert.notEqual(s.caption[lang],s.caption.ko);
         assert.doesNotMatch(art,/undefined|NaN/);
-        if(i>0 && d.id!=='climate') assert.doesNotMatch(art,/[가-힣]/);
+        if(i>0) assert.doesNotMatch(art,/[가-힣]/);
       }
     }
   }

@@ -1038,11 +1038,6 @@ function renderDeviceGuide(root, guides) {
   const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
   const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
   const enlarge = phrase('크게 보기','Enlarge','拡大','放大','放大');
-  const manual = phrase('제조사 원문','Original guide','メーカー原文','厂商原文','廠商原文');
-  const example = phrase('제조사 예시로, 실제 버튼 위치는 다를 수 있어요.',
-    'Manufacturer example. Button positions may vary.',
-    'メーカーの例です。実際のボタンの位置は異なる場合があります。',
-    '厂商示意图，实际按键位置可能不同。','廠商示意圖，實際按鍵位置可能不同。');
   const hint = phrase('좌우로 넘기거나 눌러서 확대하세요.','Swipe or tap to enlarge.',
     '左右にスワイプ、タップで拡大。','左右滑动，点击放大。','左右滑動，點選放大。');
   const nav = document.createElement('div');
@@ -1064,6 +1059,33 @@ function renderDeviceGuide(root, guides) {
     const photos = slides.map(s=>[s.image,t(s.caption),controlFigure(s,phrase,esc,t(s.caption))]);
     const sourceLanguage = id==='toaster' ? phrase('다국어','Multilingual','多言語','多语言','多語言') :
       phrase('한국어','Korean','韓国語','韩语','韓文');
+    const sources = [...new Set(slides.map(slide=>slide.source).filter(Boolean))];
+    const title = phrase('상세 사용법','Detailed instructions','詳しい使い方','详细使用说明','詳細使用說明');
+    const pdf = phrase('한국어 사용설명서','English instructions','日本語の説明書','简体中文说明书','繁體中文說明書');
+    const credit = phrase('제조사 참고 자료','Manufacturer sources','メーカー参考資料','厂商参考资料','廠商參考資料');
+    const reference = phrase('제조사 예시를 바탕으로 익스테이가 정리했습니다. 실제 기기와 버튼 위치나 기능이 다를 수 있어요.',
+      'EXTAY adapted these instructions from manufacturer examples. Controls and features may vary.',
+      'メーカー資料の例をもとにEXTAYが翻訳・編集しました。実際の機種によってボタンの位置や機能が異なります。',
+      '本指南由 EXTAY 根据厂商示例翻译整理。实际按键位置及功能可能有所不同。',
+      '本指南由 EXTAY 依廠商範例翻譯整理。實際按鍵位置及功能可能有所不同。');
+    const guideLinks = `
+      <section class="manual-reading">
+        <a class="manual-pdf" href="/assets/manuals/${lang}/${id}.pdf" target="_blank" rel="noopener noreferrer" hreflang="${lang}"
+          aria-label="${esc(t(device.name))} · ${esc(pdf)} (PDF)">
+          <span>${esc(pdf)}</span><span>PDF ↗</span>
+        </a>
+        <details class="manual-notes">
+          <summary>${esc(title)}</summary>
+          ${t(device.notes).map(text=>'<p>'+esc(text)+'</p>').join('')}
+        </details>
+        ${controlTerms(id,lang,phrase,esc)}
+        ${sources.length?`<div class="manual-source">
+          <span>${esc(reference)}</span>
+          <details><summary>${esc(credit)} · ${esc(sourceLanguage)}</summary>
+            ${sources.map(href=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(t(slides.find(item=>item.source===href).caption))+' ↗</a>').join('')}
+          </details>
+        </div>`:''}
+      </section>`;
     const name = t(device.name);
     const count = slides.length;
     const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
@@ -1086,21 +1108,17 @@ function renderDeviceGuide(root, guides) {
       </div>
       <p class="manual-hint">${esc(hint)}</p>
       ${steps(device.steps)}
-      ${controlTerms(id,lang,phrase,esc)}
-      <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} (${esc(sourceLanguage)}) ↗</a></div>`;
+      ${guideLinks}`;
     const track = content.querySelector('.manual-track');
-    const credit = content.querySelector('.manual-source');
     const position = content.querySelector('.manual-switch div span');
     const caption = content.querySelector('.manual-switch strong');
     let index = -1;
     function update(i) {
       if (index === i) return;
       index = i;
-      const mark = slides[i].source ? phrase('제조사 예시','Manufacturer example','メーカー例','厂商示例','廠商範例') : phrase('숙소 사진','On site','現地写真','实拍','實拍');
+      const mark = slides[i].source ? phrase('제조사 예시','Translated example','翻訳図（例）','翻译示意图','翻譯示意圖') : phrase('숙소 사진','On site','現地写真','实拍','實拍');
       position.textContent = mark+' · '+(i+1)+' / '+count;
       caption.textContent = photos[i][1];
-      credit.hidden = !slides[i].source;
-      if (slides[i].source) credit.querySelector('a').href = slides[i].source;
       Array.from(track.children).forEach((button,n)=>{button.tabIndex=n===i?0:-1;});
     }
     const move = (delta,focus) => {

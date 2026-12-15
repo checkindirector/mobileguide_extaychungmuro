@@ -5,6 +5,7 @@ import {guestUI as g,stationWalkMap} from './guest-extras.js';
 import {entranceSteps, guide, travelLabels} from './guide.js';
 import {rooms,roomLabels} from './rooms.js';
 import {devices} from './appliances.js';
+import {operatingNotes} from './operating-notes.js';
 import {topics} from './guest-topics.js';
 import {airportLabels} from './airport.js';
 import {restaurants, tours as localTours, placeCategories} from './local.js';
@@ -74,7 +75,7 @@ const deviceGroups = {
 for (const [section, ids] of Object.entries(deviceGroups)) {
   facilities[section].guides = ids.map(id=>{
     const d=devices[id];
-    return {id, name:msg(d.title), steps:list(...d.steps),
+    return {id, name:msg(d.title), steps:list(...d.steps), notes:list(...operatingNotes[id]),
       slides:d.photos.map(([file,caption,source])=>({image:img(file),caption:msg(caption),source:source||''}))};
   });
 }
