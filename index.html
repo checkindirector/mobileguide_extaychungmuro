@@ -58,6 +58,18 @@
   </div>
 </div></section>
 
+<section class="hotel-section local-events" id="localEvents" aria-labelledby="localEventsTitle" hidden>
+  <header class="events-heading">
+    <div><p class="getting-kicker" lang="en">WHAT’S ON</p><h2 class="getting-title" id="localEventsTitle"></h2></div>
+    <div class="events-nav">
+      <button type="button" data-event-step="-1"><span class="mi" aria-hidden="true">chevron_left</span></button>
+      <span class="events-count" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-event-step="1"><span class="mi" aria-hidden="true">chevron_right</span></button>
+    </div>
+  </header>
+  <div class="events-deck"></div>
+</section>
+
 <section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Chungmuro</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://naver.me/5FEYavQz" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=8614989874332049909" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div></section>
 
 <section class="hotel-section home-editorial" id="homeEditorial" aria-labelledby="homeEditorialTitle">
@@ -193,6 +205,7 @@
 </div>
 <div class="chat-backdrop" id="chatBackdrop"></div><section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="EXTAY CHUNGMURO CONCIERGE" inert><header class="chat-head"><div><h2>EXTAY CHUNGMURO CONCIERGE</h2><p>숙소 이용 안내만 답변합니다.</p></div><button class="chat-close" id="closeChat" type="button" aria-label="상담창 닫기"><span class="mi">close</span></button></header><div class="chat-log" id="chatLog"><div class="msg bot">안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.</div></div><div><div class="chat-suggestions"><button class="suggestion">체크인은 몇 시야?</button><button class="suggestion">와이파이 알려줘</button><button class="suggestion">충무로역에서 어떻게 가?</button></div><div class="chat-note">비밀번호와 출입 코드는 예약 메시지에서 확인해 주세요.</div><form class="chat-form" id="chatForm"><textarea id="chatInput" rows="1" placeholder="질문을 입력하세요"></textarea><button class="send-btn"><span class="mi">arrow_upward</span></button></form></div></section><div class="toast" id="toast">복사했습니다</div>
 <script src="/assets/guide-data.js"></script>
+<script src="/assets/local-events.js"></script>
 <script src="/assets/tour-app.js"></script>
 <script type="module" src="/assets/app.js"></script>
 </body>
